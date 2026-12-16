@@ -95,6 +95,124 @@
     font-family: inherit;
   }
 
+  /* Splash Intro Screen */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255, 115, 76, 0.28), transparent 48%),
+      radial-gradient(circle at 18% 82%, rgba(96, 165, 250, 0.24), transparent 50%),
+      var(--bg);
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+  }
+  .splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .splash-mark {
+    width: 54px; height: 54px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 28px rgba(255, 77, 40, 0.28);
+  }
+  .splash-title {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .splash-sub {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+  .splash-bar {
+    width: 90px;
+    height: 2px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 22px;
+  }
+  .splash-bar > div {
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    animation: splashLoad 1.2s ease forwards;
+    transform-origin: left;
+  }
+  @keyframes splashLoad {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Editorial Hero Slogan Banner */
+  .hero-slogan {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 22px 22px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 88% 18%, rgba(255, 115, 76, 0.22), transparent 46%),
+      radial-gradient(circle at 12% 85%, rgba(96, 165, 250, 0.18), transparent 48%),
+      var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .hero-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+    margin: 0;
+  }
+  .hero-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+  .hero-graphic {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero-graphic { background: rgba(255, 255, 255, 0.06); }
+  }
+
   /* Profile Strip */
   .profile-strip {
     display: flex;
@@ -166,8 +284,8 @@
     content: '';
     position: absolute;
     left: 0; right: 0; bottom: -1px;
-    height: 2px;
-    background: var(--ink);
+    height: 2.5px;
+    background: var(--accent);
   }
 
   .panel { display: none; animation: fade .18s ease; }
@@ -508,18 +626,29 @@
     flex: 1;
     text-align: center;
     text-decoration: none;
-    background: var(--ink);
-    color: var(--bg);
-    font-weight: 600;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
     font-size: 13.5px;
     padding: 13px 18px;
     border-radius: 12px;
     letter-spacing: -0.01em;
+    box-shadow: 0 6px 18px rgba(255, 77, 40, 0.24);
   }
   .cta-sub { font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
 </style>
 </head>
 <body>
+<div class="splash" id="splashScreen" onclick="this.classList.add('hide')">
+  <div class="splash-mark" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+    </svg>
+  </div>
+  <h2 class="splash-title" id="splashTitle">네발로 걷는 지구,<br>TRIP DOG</h2>
+  <div class="splash-sub">Pet Air Concierge</div>
+  <div class="splash-bar"><div></div></div>
+</div>
 <div class="wrap">
   <header class="topbar">
     <div class="brand-lockup">
@@ -528,6 +657,20 @@
     </div>
     <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">EN</button>
   </header>
+
+  <section class="hero-slogan">
+    <div>
+      <div class="hero-kicker" id="heroKicker">ONE-STOP PET AIR TRAVEL</div>
+      <h1 class="hero-title" id="heroTitle">네발로 걷는 지구, TRIP DOG</h1>
+      <div class="hero-sub" id="heroSub">항공권 · 검역 서류 · 맞춤 이동장까지 한 번에</div>
+    </div>
+    <div class="hero-graphic" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" opacity="0.3"/>
+        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+      </svg>
+    </div>
+  </section>
 
   <div class="profile-strip">
     <span class="strip-label">내 강아지</span>
@@ -1365,6 +1508,8 @@ function renderAll() {
 let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : (localStorage.getItem('td_lang') || 'ko');
 
 const I18N_EN = {
+  heroTitle: 'Walk the Earth on Four Paws, TRIP DOG',
+  heroSub: 'Flights, quarantine documents, and crate rental in one place',
   sub: 'Pet Air Concierge',
   myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
   tabs: ['AI Planner', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
@@ -1405,6 +1550,12 @@ function applyLang() {
   if (currentLang === 'ko') { document.documentElement.lang = 'ko'; return; }
   document.documentElement.lang = 'en';
   const t = I18N_EN;
+  const ht = document.getElementById('heroTitle');
+  const st = document.getElementById('splashTitle');
+  const hs = document.getElementById('heroSub');
+  if (ht) ht.textContent = t.heroTitle;
+  if (st) st.textContent = t.heroTitle;
+  if (hs) hs.textContent = t.heroSub;
   const labels = document.querySelectorAll('.strip-label');
   if (labels[0]) labels[0].textContent = t.myDog;
   if (labels[1]) labels[1].textContent = t.sizeEx;
@@ -1469,6 +1620,10 @@ document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle(
 document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === state.cageType));
 renderAll();
 applyLang();
+setTimeout(() => {
+  const sp = document.getElementById('splashScreen');
+  if (sp) sp.classList.add('hide');
+}, 1250);
 </script>
 <script>
 function updateLiveFlightUrl() {
