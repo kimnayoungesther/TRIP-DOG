@@ -8,60 +8,40 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="TRIPDOG">
 <link rel="manifest" href="manifest.webmanifest">
-<title>🐶 트립독 TRIPDOG</title>
+<title>TRIPDOG</title>
 <style>
   :root {
-    --bg: #F5F6F8;
+    --bg: #F9F9F8;
     --surface: #FFFFFF;
-    --surface-2: #F0F2F5;
-    --surface-3: #E6E9EF;
-    --ink: #111827;
-    --ink-2: #374151;
-    --ink-muted: #6B7280;
-    --line: rgba(17, 24, 39, 0.08);
-    --line-strong: rgba(17, 24, 39, 0.14);
-    --accent: #FF5A36;
-    --accent-grad: linear-gradient(135deg, #FF6B47 0%, #FF4626 100%);
-    --accent-soft: rgba(255, 90, 54, 0.10);
-    --navy: #0F172A;
-    --ok: #0F9D68;
-    --ok-bg: rgba(15, 157, 104, 0.10);
-    --cargo: #2563EB;
-    --cargo-bg: rgba(37, 99, 235, 0.10);
-    --warn: #D97706;
-    --warn-bg: rgba(217, 119, 6, 0.11);
-    --no: #E11D48;
-    --no-bg: rgba(225, 29, 72, 0.09);
-    --radius: 20px;
-    --radius-sm: 14px;
-    --shadow: 0 4px 20px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
-    --glass: rgba(255, 255, 255, 0.82);
+    --surface-2: #F3F3F1;
+    --ink: #111111;
+    --ink-2: #444444;
+    --ink-muted: #888885;
+    --line: #E8E8E4;
+    --line-strong: #D4D4CE;
+    --accent: #FF4D28;
+    --accent-soft: rgba(255, 77, 40, 0.08);
+    --ok: #111111;
+    --ok-dot: #10B981;
+    --cargo-dot: #2563EB;
+    --warn-dot: #F59E0B;
+    --no-dot: #E11D48;
+    --glass: rgba(249, 249, 248, 0.88);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0B0F17;
-      --surface: #131A26;
-      --surface-2: #1B2434;
-      --surface-3: #243044;
-      --ink: #F9FAFB;
-      --ink-2: #D1D5DB;
-      --ink-muted: #9CA3AF;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.15);
-      --accent: #FF6E4E;
-      --accent-grad: linear-gradient(135deg, #FF7B5C 0%, #FF5232 100%);
-      --accent-soft: rgba(255, 110, 78, 0.15);
-      --navy: #F9FAFB;
-      --ok: #34D399;
-      --ok-bg: rgba(52, 211, 153, 0.14);
-      --cargo: #60A5FA;
-      --cargo-bg: rgba(96, 165, 250, 0.15);
-      --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.14);
-      --no: #FB7185;
-      --no-bg: rgba(251, 113, 133, 0.14);
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-      --glass: rgba(19, 26, 38, 0.84);
+      --bg: #0D0D0D;
+      --surface: #161616;
+      --surface-2: #202020;
+      --ink: #F5F5F4;
+      --ink-2: #C7C7C4;
+      --ink-muted: #80807D;
+      --line: #262626;
+      --line-strong: #3A3A3A;
+      --accent: #FF6242;
+      --accent-soft: rgba(255, 98, 66, 0.14);
+      --ok: #F5F5F4;
+      --glass: rgba(13, 13, 13, 0.88);
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -72,524 +52,510 @@
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
-  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
   .wrap {
-    max-width: 980px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 16px 16px calc(104px + env(safe-area-inset-bottom));
+    padding: 18px 18px calc(108px + env(safe-area-inset-bottom));
   }
 
-  /* Editorial Boarding Pass Header with Ticket Notches */
-  .bp-header {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 18px 20px 16px;
-    box-shadow: var(--shadow);
-    position: relative;
-    margin-bottom: 14px;
-  }
-  .bp-top {
+  /* Minimal Editorial Top Bar */
+  .topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 16px;
-    border-bottom: 1.5px dashed var(--line-strong);
-    position: relative;
+    padding: 4px 0 18px;
   }
-  .bp-top::before, .bp-top::after {
-    content: '';
-    position: absolute;
-    bottom: -9px;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 1px solid var(--line);
+  .brand-lockup { display: flex; align-items: baseline; gap: 10px; }
+  .brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
   }
-  .bp-top::before { left: -29px; }
-  .bp-top::after { right: -29px; }
-
-  .bp-logo { display: flex; align-items: center; gap: 12px; }
-  .bp-badge {
-    width: 42px; height: 42px;
-    border-radius: 14px;
-    background: var(--accent-grad);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    box-shadow: 0 6px 14px rgba(255, 90, 54, 0.28);
-  }
-  .bp-title { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
-  .bp-sub { font-size: 11px; color: var(--ink-muted); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
-  .bp-tag {
+  .brand-sub {
     font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .lang-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
     padding: 5px 11px;
     border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    font-size: 11px;
     font-weight: 700;
-    white-space: nowrap;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    font-family: inherit;
   }
 
-  .bp-presets {
+  /* Profile Strip */
+  .profile-strip {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-top: 14px;
     flex-wrap: wrap;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 4px;
   }
-  .bp-presets-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; margin-right: 2px; }
+  .strip-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-right: 4px;
+  }
   .chip {
     border: 1px solid var(--line);
-    background: var(--surface-2);
+    background: var(--surface);
     color: var(--ink-2);
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     font-family: inherit;
-    transition: all .16s ease;
+    transition: all .15s ease;
   }
-  .chip:hover { border-color: var(--line-strong); }
-  .chip:active { transform: scale(0.96); }
+  .chip:hover { border-color: var(--ink); }
   .chip.active {
-    background: var(--navy);
+    background: var(--ink);
     color: var(--bg);
-    border-color: var(--navy);
-    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+    border-color: var(--ink);
+    font-weight: 600;
+  }
+  .chip.add {
+    border-style: dashed;
+    background: transparent;
+    color: var(--ink);
   }
 
-  /* Segmented Pill Tabs */
-  .tabs-wrap { min-width: 0; margin-bottom: 16px; }
+  /* Clean Underline Tabs */
+  .tabs-wrap { min-width: 0; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 4px;
-    background: var(--surface-2);
-    padding: 4px;
-    border-radius: 16px;
-    border: 1px solid var(--line);
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
     border: none;
     background: transparent;
     color: var(--ink-muted);
-    padding: 10px 4px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 13px 2px;
+    font-size: 13.5px;
+    font-weight: 500;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: all .18s ease;
+    position: relative;
+    transition: color .15s;
   }
   .tab-btn.active {
-    background: var(--surface);
     color: var(--ink);
     font-weight: 700;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--ink);
   }
 
-  .panel { display: none; animation: fadeUp .2s ease; }
+  .panel { display: none; animation: fade .18s ease; }
   .panel.active { display: block; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-  /* Cards & Controls */
+  /* Editorial Surface */
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 18px;
+    border-radius: 16px;
+    padding: 20px;
     margin-bottom: 14px;
-    box-shadow: var(--shadow);
   }
   .card-title {
     font-size: 15px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    margin: 0 0 12px;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
+  .muted-note { font-size: 12.5px; color: var(--ink-muted); margin: 0 0 14px; line-height: 1.55; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
   @media (min-width: 740px) {
-    .grid-2 { grid-template-columns: 350px 1fr; align-items: start; }
+    .grid-2 { grid-template-columns: 330px 1fr; align-items: start; }
   }
 
-  .field { margin-bottom: 15px; }
+  .field { margin-bottom: 18px; }
   .field:last-child { margin-bottom: 0; }
   .field-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--ink-muted);
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
-  .field-val { font-size: 16px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .field-val { font-size: 16px; font-weight: 700; color: var(--ink); }
 
   input[type="range"] {
     -webkit-appearance: none;
     width: 100%;
-    height: 6px;
-    background: var(--surface-3);
+    height: 3px;
+    background: var(--line-strong);
     border-radius: 999px;
     outline: none;
     cursor: pointer;
   }
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 22px; height: 22px;
+    width: 18px; height: 18px;
     border-radius: 50%;
-    background: var(--surface);
-    border: 3px solid var(--accent);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    background: var(--ink);
+    border: 3px solid var(--surface);
+    box-shadow: 0 1px 6px rgba(0,0,0,0.22);
   }
 
   input[type="date"], select, input[type="text"], input[type="number"], textarea {
     width: 100%;
     padding: 10px 12px;
-    border-radius: 12px;
+    border-radius: 10px;
     border: 1px solid var(--line);
-    background: var(--surface-2);
+    background: var(--bg);
     color: var(--ink);
     font-size: 13.5px;
     font-family: inherit;
-    transition: border-color .15s, background .15s;
+    transition: border-color .15s;
   }
   input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--ink);
     background: var(--surface);
   }
 
   .seg {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 4px;
     background: var(--surface-2);
-    padding: 4px;
-    border-radius: 13px;
+    padding: 3px;
+    border-radius: 10px;
   }
   .seg button {
     border: none;
     background: transparent;
     color: var(--ink-muted);
-    padding: 9px 6px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 8px 4px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 500;
     cursor: pointer;
     font-family: inherit;
     line-height: 1.3;
-    transition: all .15s ease;
   }
   .seg button.active {
     background: var(--surface);
     color: var(--ink);
     font-weight: 700;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
   }
 
   .dim-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .dim-box {
-    background: var(--surface-2);
+    background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 8px 10px;
   }
-  .dim-box label { display: block; font-size: 10.5px; font-weight: 600; color: var(--ink-muted); margin-bottom: 2px; }
+  .dim-box label { display: block; font-size: 10.5px; color: var(--ink-muted); margin-bottom: 2px; }
   .dim-box input {
     width: 100%; border: none; background: transparent; color: var(--ink);
-    font-size: 15px; font-weight: 700; padding: 0;
+    font-size: 14.5px; font-weight: 700; padding: 0;
   }
 
   .summary-pill {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    background: var(--surface-2);
-    border-radius: 16px;
-    padding: 13px 15px;
-    margin-top: 14px;
-    border: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
   }
-  .summary-pill .big { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.03em; }
+  .summary-pill .big { font-size: 26px; font-weight: 800; letter-spacing: -0.04em; }
 
-  /* AI Tab */
-  .ai-input-row { display: flex; gap: 8px; margin-top: 10px; }
-  .ai-btn {
+  /* Buttons */
+  .btn-primary {
     border: none;
-    background: var(--accent-grad);
-    color: #fff;
-    font-weight: 700;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
     font-size: 13px;
-    padding: 11px 18px;
-    border-radius: 12px;
+    padding: 10px 18px;
+    border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(255, 90, 54, 0.25);
-    transition: transform .12s;
   }
-  .ai-btn:active { transform: scale(0.97); }
-  .ai-btn.secondary {
-    background: var(--surface-2);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    box-shadow: none;
-  }
-  .ai-result-box {
-    margin-top: 14px;
-    border-radius: 16px;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    padding: 15px;
-  }
-  .ai-kv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
-  .ai-kv-item {
+  .btn-primary:active { opacity: 0.85; }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
   }
-  .ai-kv-item .k { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
-  .ai-kv-item .v { font-size: 13px; font-weight: 700; margin-top: 3px; color: var(--ink); }
+
+  .ai-input-row { display: flex; gap: 8px; margin-top: 8px; }
+  .ai-result-box {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .ai-kv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+  .ai-kv-item {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--bg);
+  }
+  .ai-kv-item .k { font-size: 11px; color: var(--ink-muted); }
+  .ai-kv-item .v { font-size: 13px; font-weight: 600; margin-top: 3px; }
 
   .upload-zone {
-    border: 1.5px dashed rgba(255, 90, 54, 0.45);
-    background: var(--accent-soft);
-    border-radius: 16px;
-    padding: 18px 14px;
+    border: 1px dashed var(--line-strong);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 20px 14px;
     text-align: center;
     cursor: pointer;
     display: block;
     margin-bottom: 10px;
-    transition: background .15s;
   }
   .upload-zone input { display: none; }
   .doc-preview {
     max-width: 100%; max-height: 180px;
-    border-radius: 12px; margin: 10px auto 0;
+    border-radius: 8px; margin: 10px auto 0;
     display: none; border: 1px solid var(--line);
   }
+
   .audit-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 12px; background: var(--surface);
-    border: 1px solid var(--line); border-radius: 12px;
-    margin-bottom: 7px; font-size: 12.5px; font-weight: 600; gap: 8px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px; gap: 8px;
   }
+  .audit-row:last-child { border-bottom: none; }
 
-  /* Track banner & Health */
+  /* Minimal Status Pill (Monochrome + tiny colored dot) */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    white-space: nowrap;
+  }
+  .s-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dot-ok { background: var(--ok-dot); }
+  .dot-cargo { background: var(--cargo-dot); }
+  .dot-warn { background: var(--warn-dot); }
+  .dot-no { background: var(--no-dot); }
+
+  /* Track Summary & Health */
   .track-banner {
     border-radius: 16px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
     border: 1px solid var(--line);
     background: var(--surface);
-    box-shadow: var(--shadow);
   }
-  .track-banner.cabin { border-left: 4px solid var(--ok); }
-  .track-banner.cargo { border-left: 4px solid var(--cargo); background: var(--cargo-bg); border-color: rgba(37, 99, 235, 0.2); }
-  .track-banner.blocked { border-left: 4px solid var(--no); background: var(--no-bg); }
-  .track-title { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+  .track-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .track-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
   .track-desc { font-size: 12.5px; color: var(--ink-muted); }
 
   .health-tip {
     margin-top: 10px;
     padding: 11px 13px;
-    border-radius: 12px;
-    background: var(--warn-bg);
-    color: var(--ink);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--ink-2);
     font-size: 12px;
-    border: 1px solid rgba(217, 119, 6, 0.22);
+    line-height: 1.5;
   }
-  .health-tip strong { color: var(--warn); }
 
-  /* Airline cards with brand dot */
-  .airline-list { display: grid; gap: 10px; }
-  .airline-item {
-    border: 1px solid var(--line);
+  /* Editorial Airline Rows */
+  .airline-list {
     background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 14px 16px;
+    overflow: hidden;
+  }
+  .airline-item {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--line);
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 6px 10px;
+    gap: 5px 12px;
     align-items: center;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
   }
-  .airline-name {
-    font-size: 14.5px; font-weight: 700;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
-  .al-dot {
-    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
-  }
+  .airline-item:last-child { border-bottom: none; }
+  .airline-name { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .airline-meta { font-size: 12px; color: var(--ink-muted); grid-column: 1 / -1; }
-  .airline-note { font-size: 11.5px; color: var(--warn); grid-column: 1 / -1; font-weight: 500; }
-  .airline-cargo-note { font-size: 11.5px; color: var(--cargo); grid-column: 1 / -1; font-weight: 600; }
-  .status-badge {
-    font-size: 11px; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px;
-    white-space: nowrap;
+  .airline-note { font-size: 12px; color: var(--ink-2); grid-column: 1 / -1; }
+  .airline-link {
+    font-size: 12px; font-weight: 600; color: var(--ink);
+    text-decoration: none; border-bottom: 1px solid var(--ink);
+    padding-bottom: 1px;
   }
-  .st-ok { background: var(--ok-bg); color: var(--ok); }
-  .st-cargo { background: var(--cargo-bg); color: var(--cargo); }
-  .st-warn { background: var(--warn-bg); color: var(--warn); }
-  .st-no { background: var(--no-bg); color: var(--no); }
 
   /* Quarantine timeline */
-  .d-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+  .d-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
   @media (min-width: 560px) { .d-grid { grid-template-columns: repeat(4, 1fr); } }
   .d-card {
-    background: var(--surface-2);
-    border-radius: 14px;
-    padding: 11px 12px;
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 12px;
     border: 1px solid var(--line);
   }
-  .d-card .k { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
-  .d-card .v { font-size: 14px; font-weight: 800; margin-top: 3px; color: var(--accent); }
+  .d-card .k { font-size: 11px; color: var(--ink-muted); }
+  .d-card .v { font-size: 14px; font-weight: 700; margin-top: 4px; }
 
-  .check-list { display: grid; gap: 8px; }
+  .check-list { display: grid; }
   .check-row {
-    display: flex; align-items: flex-start; gap: 11px;
-    padding: 12px 14px; border: 1px solid var(--line);
-    border-radius: 14px; background: var(--surface);
-    cursor: pointer; transition: all .15s ease;
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
   }
-  .check-row.done { opacity: 0.58; background: var(--surface-2); }
+  .check-row:last-child { border-bottom: none; }
+  .check-row.done { opacity: 0.45; }
   .check-box {
-    width: 21px; height: 21px; border-radius: 7px;
-    border: 2px solid var(--accent);
+    width: 19px; height: 19px; border-radius: 6px;
+    border: 1.5px solid var(--ink);
     display: grid; place-items: center;
-    flex-shrink: 0; margin-top: 1px;
-    font-size: 12px; font-weight: 800; color: #fff;
+    flex-shrink: 0; margin-top: 2px;
+    font-size: 11px; font-weight: 800; color: var(--bg);
   }
-  .check-row.done .check-box { background: var(--accent); }
-  .check-title { font-size: 13.5px; font-weight: 700; }
+  .check-row.done .check-box { background: var(--ink); }
+  .check-title { font-size: 13.5px; font-weight: 600; }
   .check-row.done .check-title { text-decoration: line-through; }
   .check-desc { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
   .check-tag {
-    display: inline-block; font-size: 10.5px; font-weight: 700;
-    padding: 2px 7px; border-radius: 6px;
-    background: var(--accent-soft); color: var(--accent);
-    margin-right: 6px;
+    font-size: 10.5px; font-weight: 700; color: var(--accent);
+    margin-right: 6px; text-transform: uppercase;
   }
 
-  /* Carrier bars & Crate cycle */
-  .bar-row { margin-bottom: 11px; }
+  /* Bars & Cycle */
+  .bar-row { margin-bottom: 12px; }
   .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 5px; }
-  .bar-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; background: var(--ok); transition: width .25s; }
-  .bar-fill.over { background: var(--no); }
+  .bar-track { height: 4px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--ink); transition: width .25s; }
+  .bar-fill.over { background: var(--no-dot); }
 
   .cycle-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
   @media (min-width: 560px) { .cycle-steps { grid-template-columns: repeat(4, 1fr); } }
   .cycle-box {
-    background: var(--surface-2);
+    background: var(--bg);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 12px;
   }
-  .cycle-step-num { font-size: 10.5px; font-weight: 800; color: var(--cargo); letter-spacing: 0.05em; }
-  .cycle-step-title { font-size: 13px; font-weight: 700; margin: 3px 0; }
+  .cycle-step-num { font-size: 10px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.08em; }
+  .cycle-step-title { font-size: 13px; font-weight: 700; margin: 4px 0 2px; }
   .cycle-step-desc { font-size: 11.5px; color: var(--ink-muted); }
 
   /* Floating Glass Dock */
   .cta-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom));
     background: var(--glass);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid var(--line);
     display: flex;
     justify-content: center;
     z-index: 20;
   }
   .cta-inner {
-    width: 100%; max-width: 980px;
-    display: flex; gap: 10px; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 920px;
+    display: flex; gap: 14px; align-items: center; justify-content: space-between;
   }
   .cta-btn {
     flex: 1;
     text-align: center;
     text-decoration: none;
-    background: var(--accent-grad);
-    color: #fff;
-    font-weight: 700;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
     font-size: 13.5px;
-    padding: 12px 16px;
-    border-radius: 14px;
-    box-shadow: 0 6px 16px rgba(255, 90, 54, 0.25);
+    padding: 13px 18px;
+    border-radius: 12px;
+    letter-spacing: -0.01em;
   }
   .cta-sub { font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="bp-header">
-    <div class="bp-top">
-      <div class="bp-logo">
-        <div class="bp-badge" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
-          </svg>
-        </div>
-        <div>
-          <div class="bp-title">TRIPDOG AI</div>
-          <div class="bp-sub">Pet Air Travel Concierge</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px">
-        <button id="langToggleBtn" class="chip" style="padding:4px 9px; font-size:11px; font-weight:700" onclick="toggleLang()">EN</button>
-        <span class="bp-tag">ALL-BREED 2026</span>
-      </div>
+  <header class="topbar">
+    <div class="brand-lockup">
+      <span class="brand-name">TRIPDOG</span>
+      <span class="brand-sub">Pet Air Concierge</span>
     </div>
-    <div class="bp-presets">
-      <span class="bp-presets-label">내 강아지</span>
-      <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
-      <button class="chip" style="border-style:dashed; color:var(--accent); border-color:rgba(255,90,54,0.45); background:var(--accent-soft)" onclick="toggleAddPetForm()">+ 내 아이 등록</button>
-      <span class="bp-presets-label" style="margin-left:4px">체급 예시</span>
-      <button class="chip" data-preset="small" onclick="applyPreset('small')">소형 4.5kg</button>
-      <button class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">중소형 8kg</button>
-      <button class="chip" data-preset="medium" onclick="applyPreset('medium')">중형 14kg</button>
-      <button class="chip" data-preset="large" onclick="applyPreset('large')">대형 26kg</button>
-    </div>
-    <div id="addPetForm" style="display:none; margin-top:12px; padding:12px; border-radius:14px; background:var(--surface-2); border:1px solid var(--line)">
-      <div style="display:grid; grid-template-columns:1fr 90px; gap:8px; margin-bottom:8px">
-        <input type="text" id="newPetName" placeholder="강아지 이름 (예: 구름이)">
-        <input type="number" id="newPetWeight" placeholder="kg" step="0.5" min="1" max="45" value="6.5">
-      </div>
-      <div style="display:flex; gap:8px; align-items:center">
-        <select id="newPetHealth" style="flex:1">
-          <option value="none">특이사항 없음 (일반)</option>
-          <option value="brachy">단두종 (퍼그·프렌치불독·시츄 등)</option>
-          <option value="patella">슬개골 탈구 · 관절 주의</option>
-          <option value="allergy">알러지 · 식이 민감</option>
-          <option value="senior">노령견 · 분리불안 / 멀미</option>
-        </select>
-        <button class="ai-btn" onclick="saveCustomPet()">저장</button>
-      </div>
-    </div>
+    <button id="langToggleBtn" class="lang-btn" onclick="toggleLang()">EN</button>
   </header>
+
+  <div class="profile-strip">
+    <span class="strip-label">내 강아지</span>
+    <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
+    <button class="chip add" onclick="toggleAddPetForm()">+ 등록</button>
+    <span class="strip-label" style="margin-left:6px">예시</span>
+    <button class="chip" data-preset="small" onclick="applyPreset('small')">소형 4.5kg</button>
+    <button class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">중소형 8kg</button>
+    <button class="chip" data-preset="medium" onclick="applyPreset('medium')">중형 14kg</button>
+    <button class="chip" data-preset="large" onclick="applyPreset('large')">대형 26kg</button>
+  </div>
+
+  <div id="addPetForm" class="card" style="display:none; padding:14px; margin-bottom:14px">
+    <div style="display:grid; grid-template-columns:1fr 90px; gap:8px; margin-bottom:8px">
+      <input type="text" id="newPetName" placeholder="강아지 이름 (예: 구름이)">
+      <input type="number" id="newPetWeight" placeholder="kg" step="0.5" min="1" max="45" value="6.5">
+    </div>
+    <div style="display:flex; gap:8px; align-items:center">
+      <select id="newPetHealth" style="flex:1">
+        <option value="none">특이사항 없음 (일반)</option>
+        <option value="brachy">단두종 (퍼그·프렌치불독·시츄 등)</option>
+        <option value="patella">슬개골 탈구 · 관절 주의</option>
+        <option value="allergy">알러지 · 식이 민감</option>
+        <option value="senior">노령견 · 분리불안 / 멀미</option>
+      </select>
+      <button class="btn-primary" onclick="saveCustomPet()">저장</button>
+    </div>
+  </div>
 
   <div class="tabs-wrap">
     <nav class="tabs" role="tablist">
@@ -605,11 +571,11 @@
   <section id="panel-ai" class="panel active">
     <div class="card">
       <div class="card-title">
-        <span>✨ AI 자연어 여행 플래너</span>
-        <span class="status-badge st-ok">즉시 설계</span>
+        <span>AI 여행 플래너</span>
+        <span class="status-pill"><span class="s-dot dot-ok"></span>즉시 설계</span>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px">
-        반려견 몸무게·견종·목적지를 편하게 말하듯 입력하면 AI가 기내/위탁·항공사·케이지·검역 D-Day까지 한 번에 설계해요.
+      <p class="muted-note">
+        반려견 몸무게·견종·목적지를 한 줄로 적으면 기내/위탁 분기, 가능 항공사, 케이지, 검역 일정을 바로 설계합니다.
       </p>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px">
         <button class="chip" onclick="fillAiPrompt('4월에 8kg 강아지랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘')">8kg 오사카</button>
@@ -618,30 +584,30 @@
       </div>
       <div class="ai-input-row">
         <input type="text" id="aiPromptInput" placeholder="예: 14kg 강아지랑 다음 달 오사카 가려고 해" value="4월에 8kg 강아지랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘">
-        <button class="ai-btn" onclick="runAiPlanner()">설계</button>
+        <button class="btn-primary" onclick="runAiPlanner()">설계</button>
       </div>
       <div id="aiPlanResult" class="ai-result-box" style="display:none"></div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>📷 AI 검역 서류 비전 검수</span>
-        <span class="status-badge st-cargo">2025.08 국내지정 반영</span>
+        <span>AI 검역 서류 검수</span>
+        <span class="status-pill"><span class="s-dot dot-cargo"></span>국내 지정 반영</span>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 10px">
-        접종수첩이나 광견병 항체가 성적서 사진을 올리면 AI가 마이크로칩·30일 간격·180일 대기 오류를 자동 판독해요.
+      <p class="muted-note">
+        접종수첩이나 광견병 항체가 성적서 사진을 올리면 마이크로칩 번호, 30일 접종 간격, 180일 대기 오류를 판독합니다.
       </p>
       <label class="upload-zone">
         <input type="file" accept="image/*" onchange="handleDocUpload(this)">
-        <div style="font-weight:700; font-size:13.5px; color:var(--accent)">서류·접종수첩 사진 업로드</div>
-        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px">탭해서 촬영하거나 아래 샘플 버튼으로 판독 결과를 테스트해 보세요</div>
+        <div style="font-weight:700; font-size:13.5px">서류·접종수첩 사진 업로드</div>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px">탭해서 촬영하거나 아래 샘플로 판독 결과를 확인하세요</div>
         <img id="docPreview" class="doc-preview" alt="업로드된 서류 미리보기">
       </label>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
-        <button class="ai-btn secondary" style="flex:1" onclick="runDocAudit('pass')">정상 서류 샘플 판독</button>
-        <button class="ai-btn secondary" style="flex:1" onclick="runDocAudit('error')">오류 서류 샘플 판독</button>
+        <button class="btn-ghost" style="flex:1" onclick="runDocAudit('pass')">정상 서류 샘플</button>
+        <button class="btn-ghost" style="flex:1" onclick="runDocAudit('error')">오류 서류 샘플</button>
       </div>
-      <div id="aiAuditResult" style="margin-top:12px; display:none"></div>
+      <div id="aiAuditResult" style="margin-top:14px; display:none"></div>
     </div>
   </section>
 
@@ -650,13 +616,13 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-title">
-          <span>반려동물 & 이동 조건</span>
+          <span>탑승 조건</span>
           <span class="mono" style="font-size:11px; color:var(--ink-muted)">성인 1인 1마리</span>
         </div>
 
         <div class="field">
           <div class="field-head">
-            <span>반려동물 몸무게 (전 견종)</span>
+            <span>반려동물 몸무게</span>
             <span class="field-val mono" id="petWeightText">8.0 kg</span>
           </div>
           <input type="range" id="petWeight" min="1.5" max="35" step="0.5" value="8.0" oninput="onInputChange()">
@@ -664,32 +630,32 @@
 
         <div class="field">
           <div class="field-head">
-            <span>운송용기(케이지) 종류</span>
+            <span>운송용기</span>
             <span class="field-val mono" id="cageWeightText">+0.8 kg</span>
           </div>
           <div class="seg" id="cageTypeSeg">
             <button class="active" data-type="soft-light" data-w="0.8" onclick="setCageType(this)">초경량 소프트<br><span class="mono">0.8kg</span></button>
             <button data-type="soft" data-w="1.1" onclick="setCageType(this)">일반 소프트<br><span class="mono">1.1kg</span></button>
-            <button data-type="hard" data-w="3.5" onclick="setCageType(this)">위탁 하드켄넬<br><span class="mono">3.5kg</span></button>
+            <button data-type="hard" data-w="3.5" onclick="setCageType(this)">위탁 켄넬<br><span class="mono">3.5kg</span></button>
           </div>
         </div>
 
         <div class="field">
           <div class="field-head">
             <span>케이지 크기 (cm)</span>
-            <span class="mono" style="font-size:11px">기내는 높이 컷</span>
+            <span class="mono" style="font-size:11px">높이 기준</span>
           </div>
           <div class="dim-row">
             <div class="dim-box">
-              <label>가로(폭)</label>
+              <label>가로</label>
               <input class="mono" type="number" id="dimW" value="35" min="20" max="100" oninput="onInputChange()">
             </div>
             <div class="dim-box">
-              <label>세로(깊이)</label>
+              <label>세로</label>
               <input class="mono" type="number" id="dimL" value="44" min="20" max="130" oninput="onInputChange()">
             </div>
             <div class="dim-box">
-              <label>높이(H)</label>
+              <label>높이</label>
               <input class="mono" type="number" id="dimH" value="23" min="15" max="95" oninput="onInputChange()">
             </div>
           </div>
@@ -718,25 +684,25 @@
 
         <div class="summary-pill">
           <div>
-            <div style="font-size:11px; font-weight:600; color:var(--ink-muted)">총 탑승 무게 (아이+케이지)</div>
+            <div style="font-size:11px; color:var(--ink-muted)">총 무게 (반려견+케이지)</div>
             <div class="big mono" id="totalWeightText">8.8 kg</div>
           </div>
           <div style="text-align:right">
-            <div style="font-size:11px; font-weight:600; color:var(--ink-muted)">케이지 3변 합</div>
+            <div style="font-size:11px; color:var(--ink-muted)">3변 합</div>
             <div class="mono" style="font-size:16px; font-weight:700" id="sumDimText">102 cm</div>
           </div>
         </div>
       </div>
 
       <div>
-        <div id="trackBanner" class="track-banner cabin"></div>
+        <div id="trackBanner" class="track-banner"></div>
 
-        <div class="card" style="margin-bottom:12px">
+        <div class="card">
           <div class="card-title">
-            <span>🔍 조건 맞춤 항공편 · 펫 합산 요금</span>
-            <span class="status-badge st-cargo" id="flightModeBadge">Amadeus 연동</span>
+            <span>조건 맞춤 항공편 조회</span>
+            <span class="status-pill" id="flightModeBadge"><span class="s-dot dot-cargo"></span>Amadeus</span>
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:8px">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px">
             <select id="depAirport">
               <option value="ICN" selected>ICN 서울(인천)</option>
               <option value="GMP">GMP 서울(김포)</option>
@@ -751,16 +717,16 @@
               <option value="BKK">BKK 방콕</option>
             </select>
           </div>
-          <div style="display:flex; gap:7px; align-items:center">
+          <div style="display:flex; gap:8px; align-items:center">
             <input type="date" id="flightDate" value="2027-04-12" style="flex:1">
-            <button class="ai-btn" onclick="searchLiveFlights()">항공편 조회</button>
+            <button class="btn-primary" onclick="searchLiveFlights()">조회</button>
           </div>
-          <div id="liveFlightResults" style="margin-top:10px; display:none"></div>
+          <div id="liveFlightResults" style="margin-top:12px; display:none"></div>
         </div>
 
-        <div class="card-title" style="padding:0 2px">
-          <span>항공사 10곳 자동 라우팅</span>
-          <span class="mono" id="passCountBadge" style="font-size:12px; color:var(--ok)"></span>
+        <div class="card-title" style="padding:4px 2px 8px; margin:0">
+          <span>항공사 10곳 판정</span>
+          <span class="mono" id="passCountBadge" style="font-size:12px; color:var(--ink-muted)"></span>
         </div>
         <div class="airline-list" id="airlineList"></div>
       </div>
@@ -790,7 +756,7 @@
     <div class="card">
       <div class="card-title">
         <span>필수 검역 체크리스트</span>
-        <span class="mono" id="qProgress" style="font-size:12.5px; color:var(--accent)">0/0</span>
+        <span class="mono" id="qProgress" style="font-size:12.5px; color:var(--ink-muted)">0/0</span>
       </div>
       <div class="check-list" id="qChecklist"></div>
     </div>
@@ -801,50 +767,50 @@
     <div class="card" id="cargoRentalCard">
       <div class="card-title">
         <span>공항 하드 켄넬 렌탈 & 반납 사이클</span>
-        <span class="status-badge st-cargo" id="kennelSizeBadge">추천 M호</span>
+        <span class="status-pill" id="kennelSizeBadge"><span class="s-dot dot-cargo"></span>추천 M호</span>
       </div>
-      <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 4px">
-        기내 탑승이 어려운 중·대형견은 <strong>공항 물품 보관소</strong>에서 IATA 규격 하드 켄넬을 빌리고 귀국 시 반납해 집↔공항 운반 부담을 없애요.
+      <p class="muted-note" style="margin-bottom:4px">
+        기내 탑승이 어려운 중·대형견은 공항 물품 보관소에서 IATA 규격 하드 켄넬을 빌리고 귀국 시 반납해 운반 부담을 줄입니다.
       </p>
       <div class="cycle-steps">
         <div class="cycle-box">
           <div class="cycle-step-num">01 ORDER</div>
           <div class="cycle-step-title">공항·규격 선택</div>
-          <div class="cycle-step-desc">항공사 위탁 규격 맞춤 켄넬 예약</div>
+          <div class="cycle-step-desc">위탁 규격 맞춤 켄넬 예약</div>
         </div>
         <div class="cycle-box">
           <div class="cycle-step-num">02 PICKUP</div>
           <div class="cycle-step-title">출국 공항 픽업</div>
-          <div class="cycle-step-desc">당일 공항 보관소에서 바로 수령</div>
+          <div class="cycle-step-desc">당일 공항 보관소 수령</div>
         </div>
         <div class="cycle-box">
           <div class="cycle-step-num">03 RETURN</div>
           <div class="cycle-step-title">귀국 후 반납</div>
-          <div class="cycle-step-desc">입국장 보관소에 켄넬 그대로 반납</div>
+          <div class="cycle-step-desc">입국장 보관소에 반납</div>
         </div>
         <div class="cycle-box">
           <div class="cycle-step-num">04 CARE</div>
-          <div class="cycle-step-title">고온 살균·점검</div>
-          <div class="cycle-step-desc">파손 점검 및 위생 세척 후 재투입</div>
+          <div class="cycle-step-title">살균·점검</div>
+          <div class="cycle-step-desc">위생 세척 후 재투입</div>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>기내 탑승 시 높이 컷 비교</span>
-        <span class="mono" id="myHeightLabel" style="font-size:12.5px; color:var(--accent)">23 cm</span>
+        <span>기내 탑승 시 높이 기준 비교</span>
+        <span class="mono" id="myHeightLabel" style="font-size:12.5px; color:var(--ink-muted)">23 cm</span>
       </div>
       <div id="heightBars"></div>
-      <p style="font-size:12px; color:var(--ink-muted); margin:8px 0 0">
-        * 기내 불가(초과) 노선은 상단의 위탁 하드 켄넬(IATA 규격 · 3변 합 285~291cm 이내) 트랙을 이용해요.
+      <p class="muted-note" style="margin:8px 0 0">
+        * 기내 초과 시 위탁 하드 켄넬(IATA 규격 · 3변 합 285~291cm 이내) 트랙을 이용합니다.
       </p>
     </div>
 
     <div class="card">
       <div class="card-title">
         <span>공항 당일 필수 준비물</span>
-        <span class="mono" id="gProgress" style="font-size:12.5px; color:var(--accent)">0/0</span>
+        <span class="mono" id="gProgress" style="font-size:12.5px; color:var(--ink-muted)">0/0</span>
       </div>
       <div class="check-list" id="gChecklist"></div>
     </div>
@@ -854,8 +820,8 @@
   <section id="panel-biz" class="panel">
     <div class="card">
       <div class="card-title">
-        <span>트립독 2026 AI 사업·고도화 로드맵</span>
-        <span class="mono" id="bProgress" style="font-size:12.5px; color:var(--accent)">0/0</span>
+        <span>트립독 2026 사업·고도화 로드맵</span>
+        <span class="mono" id="bProgress" style="font-size:12.5px; color:var(--ink-muted)">0/0</span>
       </div>
       <div class="check-list" id="bChecklist"></div>
     </div>
@@ -872,60 +838,60 @@
 
 <div class="cta-bar">
   <div class="cta-inner">
-    <span class="cta-sub" id="ctaSummary">기내 0곳 · 위탁 0곳</span>
+    <span class="cta-sub" id="ctaSummary">기내 0 · 위탁 0</span>
     <a class="cta-btn" id="liveFlightCta" href="https://www.google.com/travel/flights?q=Flights+to+Osaka+from+Seoul" onclick="updateLiveFlightUrl()">이 조건으로 Google 항공권 열기 →</a>
   </div>
 </div>
 
 <script>
 const AIRLINES = [
-  { id: 'aerok', iata: 'RF', color: '#1E293B', url: 'https://www.aerok.com/', name: '에어로케이', cabinMax: 10.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 27, hardH: 25, sumMax: 118, fee: { dom: '20,000원', jp: '100,000원', sea: '100,000원' }, feeNum: { dom: 20000, jp: 100000, sea: 100000 }, cargoFee: null, note: '청주-오사카 직항 운항 · 10kg 이내 기내 전용 (위탁 미운영)' },
-  { id: 'jeju', iata: '7C', color: '#FF6A00', url: 'https://www.jejuair.net/', name: '제주항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 23, hardH: 23, sumMax: 100, fee: { dom: '25,000원', jp: '70,000원', sea: '100,000원' }, feeNum: { dom: 25000, jp: 70000, sea: 100000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
-  { id: 'jin', iata: 'LJ', color: '#84CC16', url: 'https://www.jinair.com/', name: '진에어', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 20, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '100,000원' }, feeNum: { dom: 20000, jp: 70000, sea: 100000 }, cargoFee: { dom: '30,000원', jp: '100,000원', sea: '150,000원' }, note: '위탁은 B777 기종만 가능 (최대 32kg) · 2027.03 통합 진에어 예정' },
-  { id: 'busan', iata: 'BX', color: '#2563EB', url: 'https://www.airbusan.com/', name: '에어부산', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: true, brachyCargoOk: false, softH: 24, hardH: 24, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '90,000원' }, feeNum: { dom: 20000, jp: 70000, sea: 90000 }, cargoFee: { dom: '30,000원', jp: null, sea: null }, note: '위탁은 국내선만 가능 (최대 32kg) · 국제선 기내만' },
-  { id: 'trinity', iata: 'TW', color: '#DC2626', url: 'https://www.twayair.com/', name: '트리니티항공 (구 티웨이)', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, feeNum: { dom: 30000, jp: 100000, sea: 200000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 출발 2일 전 사전 신청' },
-  { id: 'seoul', iata: 'RS', color: '#10B981', url: 'https://www.flyairseoul.com/', name: '에어서울', cabinMax: 9.0, strictLess: true, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 21, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, feeNum: { dom: 30000, jp: 100000, sea: 200000 }, cargoFee: null, note: '9kg "미만" 기준(딱 9.0kg 불가) · 위탁 미운영' },
-  { id: 'eastar', iata: 'ZE', color: '#E11D48', url: 'https://www.eastarjet.com/', name: '이스타항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 23, sumMax: 100, fee: { dom: '30,000원', jp: '예약센터 확인', sea: '예약센터 확인' }, feeNum: { dom: 30000, jp: 100000, sea: 150000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
-  { id: 'korean', iata: 'KE', color: '#0284C7', url: 'https://www.koreanair.com/', name: '대한항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 25, hardH: 19, sumMax: 96, fee: { dom: '30,000원', jp: '150,000원', sea: '225,000원' }, feeNum: { dom: 30000, jp: 150000, sea: 225000 }, cargoFee: { dom: '30,000원~', jp: '150,000원~', sea: '225,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (하드켄넬 필수 · 단두종 위탁 불가)' },
-  { id: 'asiana', iata: 'OZ', color: '#B91C1C', url: 'https://flyasiana.com/', name: '아시아나항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 21, sumMax: 98, fee: { dom: '30,000원', jp: '140,000원', sea: '210,000원' }, feeNum: { dom: 30000, jp: 140000, sea: 210000 }, cargoFee: { dom: '30,000원~', jp: '140,000원~', sea: '210,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (2026.12.17~ 대한항공 편명 전환 노선 주의)' },
-  { id: 'premia', iata: 'YP', color: '#4F46E5', url: 'https://www.airpremia.com/', name: '에어프레미아', cabinMax: 7.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 105, fee: { dom: '국내선 없음', jp: '130,000원', sea: '200,000원' }, feeNum: { dom: 0, jp: 130000, sea: 200000 }, cargoFee: { dom: null, jp: '130,000원~', sea: '200,000원~' }, note: '기내 ≤7kg · 위탁 ≤32kg (국제선 위탁 가능)' }
+  { id: 'aerok', iata: 'RF', url: 'https://www.aerok.com/', name: '에어로케이', cabinMax: 10.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 27, hardH: 25, sumMax: 118, fee: { dom: '20,000원', jp: '100,000원', sea: '100,000원' }, feeNum: { dom: 20000, jp: 100000, sea: 100000 }, cargoFee: null, note: '청주-오사카 직항 · 10kg 이내 기내 전용 (위탁 미운영)' },
+  { id: 'jeju', iata: '7C', url: 'https://www.jejuair.net/', name: '제주항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 23, hardH: 23, sumMax: 100, fee: { dom: '25,000원', jp: '70,000원', sea: '100,000원' }, feeNum: { dom: 25000, jp: 70000, sea: 100000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
+  { id: 'jin', iata: 'LJ', url: 'https://www.jinair.com/', name: '진에어', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 20, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '100,000원' }, feeNum: { dom: 20000, jp: 70000, sea: 100000 }, cargoFee: { dom: '30,000원', jp: '100,000원', sea: '150,000원' }, note: '위탁 B777 기종 한정 (최대 32kg) · 2027.03 통합 진에어' },
+  { id: 'busan', iata: 'BX', url: 'https://www.airbusan.com/', name: '에어부산', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: true, brachyCargoOk: false, softH: 24, hardH: 24, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '90,000원' }, feeNum: { dom: 20000, jp: 70000, sea: 90000 }, cargoFee: { dom: '30,000원', jp: null, sea: null }, note: '위탁은 국내선만 가능 (최대 32kg) · 국제선 기내만' },
+  { id: 'trinity', iata: 'TW', url: 'https://www.twayair.com/', name: '트리니티항공 (구 티웨이)', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, feeNum: { dom: 30000, jp: 100000, sea: 200000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 출발 2일 전 사전 신청' },
+  { id: 'seoul', iata: 'RS', url: 'https://www.flyairseoul.com/', name: '에어서울', cabinMax: 9.0, strictLess: true, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 21, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, feeNum: { dom: 30000, jp: 100000, sea: 200000 }, cargoFee: null, note: '9kg 미만 기준 (9.0kg 불가) · 위탁 미운영' },
+  { id: 'eastar', iata: 'ZE', url: 'https://www.eastarjet.com/', name: '이스타항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 23, sumMax: 100, fee: { dom: '30,000원', jp: '예약센터 확인', sea: '예약센터 확인' }, feeNum: { dom: 30000, jp: 100000, sea: 150000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
+  { id: 'korean', iata: 'KE', url: 'https://www.koreanair.com/', name: '대한항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 25, hardH: 19, sumMax: 96, fee: { dom: '30,000원', jp: '150,000원', sea: '225,000원' }, feeNum: { dom: 30000, jp: 150000, sea: 225000 }, cargoFee: { dom: '30,000원~', jp: '150,000원~', sea: '225,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (하드켄넬 필수 · 단두종 불가)' },
+  { id: 'asiana', iata: 'OZ', url: 'https://flyasiana.com/', name: '아시아나항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 21, sumMax: 98, fee: { dom: '30,000원', jp: '140,000원', sea: '210,000원' }, feeNum: { dom: 30000, jp: 140000, sea: 210000 }, cargoFee: { dom: '30,000원~', jp: '140,000원~', sea: '210,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (2026.12.17~ 대한항공 편명 전환 주의)' },
+  { id: 'premia', iata: 'YP', url: 'https://www.airpremia.com/', name: '에어프레미아', cabinMax: 7.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 105, fee: { dom: '국내선 없음', jp: '130,000원', sea: '200,000원' }, feeNum: { dom: 0, jp: 130000, sea: 200000 }, cargoFee: { dom: null, jp: '130,000원~', sea: '200,000원~' }, note: '기내 ≤7kg · 위탁 ≤32kg (국제선 위탁 가능)' }
 ];
 
 const HEALTH_TIPS = {
   none: '',
-  brachy: '<strong>⚠️ 단두종(퍼그·프렌치불독·시츄 등) 주의:</strong> 호흡기 구조상 온습도 변화에 취약해 <strong>모든 주요 항공사의 화물칸 위탁이 금지</strong>돼요. 반드시 기내 동반 가능 항공사·무게를 맞추거나, 대형 단두종은 별도 화물 운송(전문 펫 운송사)을 확인해야 해요.',
-  patella: '<strong>🦴 슬개골·관절 주의:</strong> 기내/위탁 케이지 바닥이 미끄럽지 않게 논슬립 매트·푹신한 패드를 깔아주고, 공항 이동 시 유모차 또는 공항 내 이동장 대여를 적극 활용해 관절 충격을 줄여주세요.',
-  allergy: '<strong>🌿 알러지·식이민감 주의:</strong> 현지에서 사료를 급히 바꾸면 장 트러블이 나기 쉬워요. 평소 급여하는 처방식/사료(소분 밀봉)와 휴대용 식기를 기내 수하물에 챙기고, 검역 신고 목록에 육류 성분 간식이 없는지 확인하세요.',
-  senior: '<strong>💛 노령견·불안/멀미 주의:</strong> 항공사 규정상 <strong>수면제·안정제 투여는 탑승 거절 사유</strong>가 될 수 있어요. 탑승 4시간 전 금식하고, 보호자 냄새가 밴 담요와 평소 쓰던 장난감을 케이지에 넣어주세요.'
+  brachy: '<strong>단두종 주의:</strong> 호흡기 특성상 주요 항공사의 화물칸 위탁이 금지됩니다. 기내 동반 기준을 맞추거나 전문 펫 운송을 확인하세요.',
+  patella: '<strong>슬개골·관절 주의:</strong> 케이지 바닥에 논슬립 매트를 깔고, 공항 내 이동 시 유모차나 이동장 대여를 활용하세요.',
+  allergy: '<strong>알러지·식이민감 주의:</strong> 평소 급여하는 사료를 소분 밀봉해 기내에 휴대하고, 현지 육류 간식 반입 제한을 확인하세요.',
+  senior: '<strong>노령견·불안 주의:</strong> 수면제·안정제 투여 시 탑승이 거절될 수 있습니다. 탑승 4시간 전 금식하고 익숙한 담요를 넣어주세요.'
 };
 
 const Q_ITEMS_JP = [
-  { id: 'jp_chip', tag: 'AI 검수 1', title: 'ISO 15자리 마이크로칩 번호와 접종서류 일치 확인', desc: '1차 광견병 접종 전에 이식 완료 필수 (서류상 15자리 숫자 오타 가장 흔함)' },
-  { id: 'jp_vax', tag: 'AI 검수 2', title: '광견병 예방접종 2회 이상 · 접종 간격 30일 이상', desc: '생후 91일령 이후 · 불활성/재조합 백신만 인정 (유효기간 내 2차 접종)' },
-  { id: 'jp_ab', tag: '국내 지정', title: '농림축산검역본부 서울지역본부(2025.08 지정) 항체가 검사', desc: '≥ 0.5 IU/ml · 해외 발송 없이 국내 지정기관에서 성적서 원본 발급 (유효 2년)' },
-  { id: 'jp_180', tag: 'AI 검수 3', title: '채혈일 기준 180일 출국 전 대기 충족', desc: '180일 미만 입국 시 부족 일수만큼 공항 동물검역소 계류' },
-  { id: 'jp_40', tag: 'STEP 5', title: '입국 40일 전까지 일본 동물검역소 사전신고 (NACCS)', desc: '도착 공항 관할 검역소에 신고 및 수리서 확인' },
-  { id: 'jp_10', tag: 'STEP 6', title: '출국 10일 이내 동물병원 임상검사 & Form AC', desc: '광견병·렙토스피라 이상 없음 소견 + 검역본부 수출검역증명서 배서' }
+  { id: 'jp_chip', tag: 'AI 검수 1', title: 'ISO 15자리 마이크로칩 번호와 접종서류 일치 확인', desc: '1차 광견병 접종 전에 이식 완료 필수' },
+  { id: 'jp_vax', tag: 'AI 검수 2', title: '광견병 예방접종 2회 이상 · 접종 간격 30일 이상', desc: '생후 91일령 이후 · 불활성/재조합 백신만 인정' },
+  { id: 'jp_ab', tag: '국내 지정', title: '농림축산검역본부 서울지역본부(2025.08 지정) 항체가 검사', desc: '≥ 0.5 IU/ml · 국내 지정기관 성적서 원본 발급 (유효 2년)' },
+  { id: 'jp_180', tag: 'AI 검수 3', title: '채혈일 기준 180일 출국 전 대기 충족', desc: '180일 미만 입국 시 부족 일수만큼 공항 검역소 계류' },
+  { id: 'jp_40', tag: 'STEP 5', title: '입국 40일 전까지 일본 동물검역소 사전신고 (NACCS)', desc: '도착 공항 관할 검역소 신고 및 수리서 확인' },
+  { id: 'jp_10', tag: 'STEP 6', title: '출국 10일 이내 동물병원 임상검사 & Form AC', desc: '검역본부 수출검역증명서 배서' }
 ];
 
 const Q_ITEMS_DOM = [
-  { id: 'dom_age', tag: '기본', title: '생후 8주(아시아나 일부 16주) 이상 & 건강 상태 확인', desc: '안정제 투여 금지 · 단두종은 위탁 제한 확인' },
-  { id: 'dom_book', tag: '예약', title: '출발 24~48시간 전 항공사 반려동물 사전 신청', desc: '항공편당 기내/위탁 마리수 제한 있어 조기 마감 주의' },
-  { id: 'dom_checkin', tag: '당일', title: '모바일 체크인 불가 → 공항 카운터 대면 수속', desc: '운송 서약서 작성 및 케이지 포함 무게·규격 현장 계측' }
+  { id: 'dom_age', tag: '기본', title: '생후 8주(일부 16주) 이상 & 건강 상태 확인', desc: '안정제 투여 금지 · 단두종 위탁 제한 확인' },
+  { id: 'dom_book', tag: '예약', title: '출발 24~48시간 전 항공사 반려동물 사전 신청', desc: '항공편당 마리수 제한으로 조기 마감 주의' },
+  { id: 'dom_checkin', tag: '당일', title: '모바일 체크인 불가 · 공항 카운터 대면 수속', desc: '운송 서약서 작성 및 현장 계측' }
 ];
 
 const GEAR_ITEMS = [
-  { id: 'g_pad', tag: '케이지', title: '규격 케이지(기내 소프트 or 위탁 IATA 하드) + 방수 패드', desc: '위탁 시에는 나사 조임·잠금장치(케이블타이 보조) 및 급수기 부착 필수' },
-  { id: 'g_water', tag: '급수', title: '실리콘 접이식 물그릇 & 소분 간식', desc: '보안검색 통과 후 급수, 탑승 4시간 전 과식 피하기' },
-  { id: 'g_tag', tag: '식별', title: '인식표(보호자 연락처·영문명) & 칩 번호 메모', desc: '위탁 시 케이지 겉면에 "LIVE ANIMAL" 스티커·비상연락처 부착, 서류 원본은 기내 휴대' },
-  { id: 'g_clean', tag: '위생', title: '배변봉투·물티슈·보호자 냄새 담요', desc: '비행 중 온도 변화 및 긴장 완화용' }
+  { id: 'g_pad', tag: '케이지', title: '규격 케이지(기내 소프트 / 위탁 IATA 하드) + 방수 패드', desc: '위탁 시 나사 조임·잠금장치 및 급수기 부착 필수' },
+  { id: 'g_water', tag: '급수', title: '접이식 물그릇 & 소분 간식', desc: '보안검색 통과 후 급수, 탑승 4시간 전 과식 금지' },
+  { id: 'g_tag', tag: '식별', title: '인식표(보호자 연락처) & 칩 번호 메모', desc: '서류 원본은 기내 휴대' },
+  { id: 'g_clean', tag: '위생', title: '배변봉투·물티슈·익숙한 담요', desc: '기내 온도 변화 및 긴장 완화용' }
 ];
 
 const BIZ_ITEMS = [
-  { id: 'b_split', tag: '수익모델', title: '기내용(초경량 케이지 판매/픽업) vs 위탁용(공항 하드 켄넬 렌탈) 이원화', desc: '세척·물류 단가가 안 맞는 소형 소프트는 판매로, 부피·단가 큰 대형 하드 켄넬만 공항 렌탈로 집중' },
-  { id: 'b_allbreed', tag: '라우팅', title: '전 견종 커버: 기내 초과 시 위탁 수하물·단두종 제한 자동 분기', desc: '체중·견종 입력만으로 기내 vs 위탁(B777/FSC) 즉시 매칭' },
-  { id: 'b_ai', tag: 'AI 검수', title: '접종수첩·항체성적서 사진 업로드 → 칩번호·30일·180일 자동 검수', desc: '농림축산검역본부 서울지역본부(2025.08 지정) 기준 반영 검역 패키지(5~15만 원)' },
-  { id: 'b_data', tag: 'DB 갱신', title: '대한항공-아시아나(2026.12~) 및 통합 진에어(2027.03~) 규정 반영', desc: '편명 전환 노선별 7kg/9kg 기준 실시간 트래킹' }
+  { id: 'b_split', tag: '수익모델', title: '기내용(케이지 판매/픽업) vs 위탁용(공항 하드 켄넬 렌탈) 이원화', desc: '단가·부피가 큰 대형 하드 켄넬만 공항 보관소 렌탈로 집중' },
+  { id: 'b_allbreed', tag: '라우팅', title: '전 견종 커버: 기내 초과 시 위탁 수하물·단두종 제한 자동 분기', desc: '체중·견종 입력만으로 기내/위탁 즉시 매칭' },
+  { id: 'b_ai', tag: 'AI 검수', title: '접종수첩·항체성적서 사진 업로드 → 칩번호·30일·180일 자동 검수', desc: '농림축산검역본부 서울지역본부 기준 검역 패키지' },
+  { id: 'b_data', tag: 'DB 갱신', title: '대한항공-아시아나(2026.12~) 및 통합 진에어(2027.03~) 규정 반영', desc: '편명 전환 노선별 기준 트래킹' }
 ];
 
 let state = {
@@ -942,9 +908,7 @@ let state = {
   depDate: localStorage.getItem('td_depDate') || '2027-04-12'
 };
 
-function saveKeys(obj) {
-  Object.keys(obj).forEach(k => localStorage.setItem('td_' + k, String(obj[k])));
-}
+function saveKeys(obj) { Object.keys(obj).forEach(k => localStorage.setItem('td_' + k, String(obj[k]))); }
 
 function getCustomPets() {
   try { return JSON.parse(localStorage.getItem('td_customPets') || '[]'); }
@@ -973,24 +937,16 @@ function saveCustomPet() {
 
 function deleteCustomPet(id, ev) {
   ev.stopPropagation();
-  const list = getCustomPets().filter(p => p.id !== id);
-  localStorage.setItem('td_customPets', JSON.stringify(list));
+  localStorage.setItem('td_customPets', JSON.stringify(getCustomPets().filter(p => p.id !== id)));
   renderCustomPets();
 }
 
 function selectCustomPet(id) {
   const pet = getCustomPets().find(p => p.id === id);
   if (!pet) return;
-  state.preset = id;
-  state.weight = pet.weight;
-  state.health = pet.health || 'none';
-  if (pet.weight > 9.2) {
-    state.dimW = 52; state.dimL = 71; state.dimH = 55;
-    setCageTypeProgrammatic('hard', 3.5);
-  } else {
-    state.dimW = 35; state.dimL = 44; state.dimH = 23;
-    setCageTypeProgrammatic('soft-light', 0.8);
-  }
+  state.preset = id; state.weight = pet.weight; state.health = pet.health || 'none';
+  if (pet.weight > 9.2) { state.dimW = 52; state.dimL = 71; state.dimH = 55; setCageTypeProgrammatic('hard', 3.5); }
+  else { state.dimW = 35; state.dimL = 44; state.dimH = 23; setCageTypeProgrammatic('soft-light', 0.8); }
   document.getElementById('petWeight').value = state.weight;
   document.getElementById('dimW').value = state.dimW;
   document.getElementById('dimL').value = state.dimL;
@@ -1004,91 +960,71 @@ function selectCustomPet(id) {
 function renderCustomPets() {
   const wrap = document.getElementById('customPetChips');
   if (!wrap) return;
-  const list = getCustomPets();
   wrap.innerHTML = '';
-  list.forEach(p => {
+  getCustomPets().forEach(p => {
     const btn = document.createElement('button');
     btn.className = 'chip' + (state.preset === p.id ? ' active' : '');
     btn.dataset.preset = p.id;
     btn.onclick = () => selectCustomPet(p.id);
-    btn.innerHTML = `🐾 ${p.name} · ${p.weight}kg <span onclick="deleteCustomPet('${p.id}', event)" style="margin-left:4px; opacity:0.65">×</span>`;
+    btn.innerHTML = `${p.name} · ${p.weight}kg <span onclick="deleteCustomPet('${p.id}', event)" style="margin-left:4px; opacity:0.55">×</span>`;
     wrap.appendChild(btn);
   });
 }
 
-function fillAiPrompt(txt) {
-  document.getElementById('aiPromptInput').value = txt;
-  runAiPlanner();
-}
+function fillAiPrompt(txt) { document.getElementById('aiPromptInput').value = txt; runAiPlanner(); }
 
 function runAiPlanner() {
   const text = document.getElementById('aiPromptInput').value.trim();
   if (!text) return;
-
   const wMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:kg|킬로|키로)/i);
   const w = wMatch ? Math.min(35, Math.max(1.5, parseFloat(wMatch[1]))) : state.weight;
-
-  let route = 'jp';
-  let routeLabel = '일본 (오사카·도쿄 등)';
+  let route = 'jp', routeLabel = '일본 (오사카·도쿄 등)';
   if (/제주|국내|김포|부산/.test(text)) { route = 'dom'; routeLabel = '국내선 (제주 등)'; }
   else if (/방콕|다낭|태국|베트남|동남아/.test(text)) { route = 'sea'; routeLabel = '동남아'; }
-
-  let health = 'none';
-  let healthLabel = '일반 견종';
+  let health = 'none', healthLabel = '일반 견종';
   if (/단두|퍼그|프렌치|불독|시츄/.test(text)) { health = 'brachy'; healthLabel = '단두종 (위탁 제한)'; }
   else if (/슬개골|관절/.test(text)) { health = 'patella'; healthLabel = '슬개골·관절 주의'; }
   else if (/알러지|식이/.test(text)) { health = 'allergy'; healthLabel = '알러지·식이민감'; }
 
   const totalSoft = +(w + 0.8).toFixed(1);
-  let track = '';
-  let airlines = '';
-  let gear = '';
+  let track = '', dot = 'dot-ok', airlines = '', gear = '';
   if (totalSoft <= 10.0) {
     track = '기내 동반 추천';
-    if (totalSoft <= 7.0) airlines = '전 항공사 10곳 기내 가능 (대한항공·아시아나·LCC)';
-    else if (totalSoft <= 9.0) airlines = '에어로케이·제주항공·진에어·에어부산·트리니티 등 (7kg FSC 제외)';
+    if (totalSoft <= 7.0) airlines = '전 항공사 10곳 기내 가능';
+    else if (totalSoft <= 9.0) airlines = '에어로케이·제주·진에어·에어부산 등 (7kg FSC 제외)';
     else airlines = '에어로케이 (10kg 이내 유일)';
     gear = '초경량 소프트 케이지 (0.8kg, 높이 23cm 이내)';
+  } else if (health === 'brachy') {
+    track = '일반 위탁 제한'; dot = 'dot-no';
+    airlines = '단두종 + 기내 초과로 일반 위탁 불가';
+    gear = '전문 반려동물 항공 운송 상담 필요';
   } else {
-    if (health === 'brachy') {
-      track = '일반 위탁 제한 (전문 카고 필요)';
-      airlines = '단두종 + 기내 한도 초과로 일반 여객기 위탁 불가';
-      gear = '전문 반려동물 항공 운송 대행 상담 필요';
-    } else {
-      track = '위탁 수하물 자동 전환';
-      airlines = route === 'dom' ? '대한항공·아시아나·진에어(B777)·에어부산' : '대한항공·아시아나·에어프레미아·진에어(B777)';
-      gear = '공항 물품 보관소 IATA 하드 켄넬 렌탈 (M~XL호)';
-    }
+    track = '위탁 수하물 전환'; dot = 'dot-cargo';
+    airlines = route === 'dom' ? '대한항공·아시아나·진에어(B777)·에어부산' : '대한항공·아시아나·에어프레미아·진에어(B777)';
+    gear = '공항 보관소 IATA 하드 켄넬 렌탈 (M~XL호)';
   }
 
   const box = document.getElementById('aiPlanResult');
   box.style.display = 'block';
   box.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
-      <strong style="font-size:13.5px">AI 맞춤 설계 결과</strong>
-      <span class="status-badge ${totalSoft <= 10 ? 'st-ok' : (health === 'brachy' ? 'st-no' : 'st-cargo')}">${track}</span>
+      <strong style="font-size:13.5px">설계 결과</strong>
+      <span class="status-pill"><span class="s-dot ${dot}"></span>${track}</span>
     </div>
     <div class="ai-kv">
       <div class="ai-kv-item"><div class="k">인식된 조건</div><div class="v">${w.toFixed(1)}kg · ${routeLabel}</div></div>
-      <div class="ai-kv-item"><div class="k">건강·견종 특성</div><div class="v">${healthLabel}</div></div>
+      <div class="ai-kv-item"><div class="k">특성</div><div class="v">${healthLabel}</div></div>
       <div class="ai-kv-item"><div class="k">매칭 항공사</div><div class="v">${airlines}</div></div>
-      <div class="ai-kv-item"><div class="k">추천 케이지/렌탈</div><div class="v">${gear}</div></div>
+      <div class="ai-kv-item"><div class="k">추천 케이지</div><div class="v">${gear}</div></div>
     </div>
-    <button class="ai-btn" style="width:100%" onclick="applyAiToBoard(${w}, '${route}', '${health}')">이 조건을 '탑승 판정' 탭에 바로 적용하기 →</button>
+    <button class="btn-primary" style="width:100%" onclick="applyAiToBoard(${w}, '${route}', '${health}')">탑승 판정에 바로 적용하기 →</button>
   `;
 }
 
 function applyAiToBoard(w, route, health) {
-  state.weight = w;
-  state.route = route;
-  state.health = health;
-  if (w > 9.2) {
-    state.dimW = 52; state.dimL = 71; state.dimH = 55;
-    setCageTypeProgrammatic('hard', 3.5);
-  } else {
-    state.dimW = 35; state.dimL = 44; state.dimH = 23;
-    setCageTypeProgrammatic('soft-light', 0.8);
-  }
+  state.weight = w; state.route = route; state.health = health;
+  if (w > 9.2) { state.dimW = 52; state.dimL = 71; state.dimH = 55; setCageTypeProgrammatic('hard', 3.5); }
+  else { state.dimW = 35; state.dimL = 44; state.dimH = 23; setCageTypeProgrammatic('soft-light', 0.8); }
   document.getElementById('petWeight').value = state.weight;
   document.getElementById('dimW').value = state.dimW;
   document.getElementById('dimL').value = state.dimL;
@@ -1097,8 +1033,7 @@ function applyAiToBoard(w, route, health) {
   document.getElementById('healthSelect').value = state.health;
   saveKeys({ weight: state.weight, route: state.route, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
   renderAll();
-  const boardBtn = document.querySelectorAll('.tab-btn')[1];
-  switchTab('board', boardBtn);
+  switchTab('board', document.querySelectorAll('.tab-btn')[1]);
 }
 
 function handleDocUpload(input) {
@@ -1106,11 +1041,7 @@ function handleDocUpload(input) {
   if (!file) return;
   const img = document.getElementById('docPreview');
   const reader = new FileReader();
-  reader.onload = e => {
-    img.src = e.target.result;
-    img.style.display = 'block';
-    runDocAudit('pass', file.name);
-  };
+  reader.onload = e => { img.src = e.target.result; img.style.display = 'block'; runDocAudit('pass', file.name); };
   reader.readAsDataURL(file);
 }
 
@@ -1119,43 +1050,22 @@ function runDocAudit(mode, fileName) {
   el.style.display = 'block';
   const isPass = mode === 'pass';
   el.innerHTML = `
-    <div style="font-size:12.5px; font-weight:700; margin-bottom:8px; color:${isPass ? 'var(--ok)' : 'var(--no)'}">
-      ${fileName ? `${fileName} AI 비전 판독 완료` : (isPass ? 'AI 비전 판독 결과: 일본 입국 규격 충족' : 'AI 비전 판독 결과: 보완 필요 항목 2건 발견')}
+    <div style="font-size:12.5px; font-weight:700; margin-bottom:6px">
+      ${fileName ? `${fileName} 판독 완료` : (isPass ? '판독 결과: 일본 입국 규격 충족' : '판독 결과: 보완 필요 항목 발견')}
     </div>
-    <div class="audit-row">
-      <span>1. ISO 15자리 마이크로칩 일치</span>
-      <span class="status-badge st-ok">일치 (4101000...)</span>
-    </div>
-    <div class="audit-row">
-      <span>2. 광견병 1·2차 접종 간격 (≥30일)</span>
-      <span class="status-badge ${isPass ? 'st-ok' : 'st-no'}">${isPass ? '충족 (35일 간격)' : '오류 (24일 간격 · 재접종 필요)'}</span>
-    </div>
-    <div class="audit-row">
-      <span>3. 국내 지정기관 항체가 (≥0.5 IU/ml)</span>
-      <span class="status-badge st-ok">통과 (서울지역본부 · 2.4 IU/ml)</span>
-    </div>
-    <div class="audit-row">
-      <span>4. 채혈 후 180일 대기 기간</span>
-      <span class="status-badge ${isPass ? 'st-ok' : 'st-warn'}">${isPass ? '충족 (D-192일)' : '주의 (165일 · 15일 부족)'}</span>
-    </div>
+    <div class="audit-row"><span>1. ISO 15자리 마이크로칩 일치</span><span class="status-pill"><span class="s-dot dot-ok"></span>일치</span></div>
+    <div class="audit-row"><span>2. 광견병 1·2차 간격 (≥30일)</span><span class="status-pill"><span class="s-dot ${isPass ? 'dot-ok' : 'dot-no'}"></span>${isPass ? '충족 (35일)' : '오류 (24일)'}</span></div>
+    <div class="audit-row"><span>3. 국내 지정기관 항체가 (≥0.5)</span><span class="status-pill"><span class="s-dot dot-ok"></span>통과 (2.4 IU/ml)</span></div>
+    <div class="audit-row"><span>4. 채혈 후 180일 대기</span><span class="status-pill"><span class="s-dot ${isPass ? 'dot-ok' : 'dot-warn'}"></span>${isPass ? '충족 (D-192)' : '부족 (165일)'}</span></div>
   `;
 }
 
 function applyPreset(name) {
   state.preset = name;
-  if (name === 'smallmed') {
-    state.weight = 8.0; state.dimW = 35; state.dimL = 44; state.dimH = 23;
-    setCageTypeProgrammatic('soft-light', 0.8);
-  } else if (name === 'small') {
-    state.weight = 4.5; state.dimW = 32; state.dimL = 42; state.dimH = 19;
-    setCageTypeProgrammatic('soft-light', 0.8);
-  } else if (name === 'medium') {
-    state.weight = 14.0; state.dimW = 52; state.dimL = 71; state.dimH = 55;
-    setCageTypeProgrammatic('hard', 3.5);
-  } else if (name === 'large') {
-    state.weight = 26.0; state.dimW = 63; state.dimL = 91; state.dimH = 69;
-    setCageTypeProgrammatic('hard', 3.5);
-  }
+  if (name === 'smallmed') { state.weight = 8.0; state.dimW = 35; state.dimL = 44; state.dimH = 23; setCageTypeProgrammatic('soft-light', 0.8); }
+  else if (name === 'small') { state.weight = 4.5; state.dimW = 32; state.dimL = 42; state.dimH = 19; setCageTypeProgrammatic('soft-light', 0.8); }
+  else if (name === 'medium') { state.weight = 14.0; state.dimW = 52; state.dimL = 71; state.dimH = 55; setCageTypeProgrammatic('hard', 3.5); }
+  else if (name === 'large') { state.weight = 26.0; state.dimW = 63; state.dimL = 91; state.dimH = 69; setCageTypeProgrammatic('hard', 3.5); }
   document.getElementById('petWeight').value = state.weight;
   document.getElementById('dimW').value = state.dimW;
   document.getElementById('dimL').value = state.dimL;
@@ -1166,16 +1076,14 @@ function applyPreset(name) {
 }
 
 function setCageTypeProgrammatic(type, w) {
-  state.cageType = type;
-  state.cageW = w;
+  state.cageType = type; state.cageW = w;
   document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === type));
 }
 
 function setCageType(btn) {
   document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  state.cageType = btn.dataset.type;
-  state.cageW = parseFloat(btn.dataset.w);
+  state.cageType = btn.dataset.type; state.cageW = parseFloat(btn.dataset.w);
   saveKeys({ cageType: state.cageType, cageW: state.cageW });
   renderAll();
 }
@@ -1191,17 +1099,8 @@ function onInputChange() {
   renderAll();
 }
 
-function onDestChange() {
-  state.dest = document.getElementById('destSelect').value;
-  saveKeys({ dest: state.dest });
-  renderQuarantine();
-}
-
-function onDateChange() {
-  state.depDate = document.getElementById('depDate').value;
-  saveKeys({ depDate: state.depDate });
-  renderQuarantine();
-}
+function onDestChange() { state.dest = document.getElementById('destSelect').value; saveKeys({ dest: state.dest }); renderQuarantine(); }
+function onDateChange() { state.depDate = document.getElementById('depDate').value; saveKeys({ depDate: state.depDate }); renderQuarantine(); }
 
 function switchTab(id, btn) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1222,15 +1121,10 @@ function renderAirlines() {
   document.getElementById('sumDimText').textContent = sumDim + ' cm';
 
   const hBox = document.getElementById('healthTipBox');
-  if (HEALTH_TIPS[state.health]) {
-    hBox.style.display = 'block';
-    hBox.innerHTML = HEALTH_TIPS[state.health];
-  } else {
-    hBox.style.display = 'none';
-  }
+  if (HEALTH_TIPS[state.health]) { hBox.style.display = 'block'; hBox.innerHTML = HEALTH_TIPS[state.health]; }
+  else { hBox.style.display = 'none'; }
 
-  let cabinOkCount = 0;
-  let cargoOkCount = 0;
+  let cabinOkCount = 0, cargoOkCount = 0;
   const listEl = document.getElementById('airlineList');
   listEl.innerHTML = '';
 
@@ -1242,195 +1136,52 @@ function renderAirlines() {
     const cargoRouteOk = a.cargoMax > 0 && (!a.cargoDomOnly || state.route === 'dom');
     const cFee = a.cargoFee ? a.cargoFee[state.route] : null;
 
-    let badgeClass = 'st-no';
-    let badgeText = '탑승 불가';
+    let dot = 'dot-no', badgeText = '탑승 불가', canFly = false;
     let extraLine = `<div class="airline-meta">${a.note}</div>`;
 
     if (fee === '국내선 없음') {
-      badgeClass = 'st-no'; badgeText = '노선 미운항';
+      badgeText = '노선 미운항';
     } else if (weightOk && dimOk) {
-      badgeClass = 'st-ok'; badgeText = '기내 동반 가능';
-      cabinOkCount++;
+      dot = 'dot-ok'; badgeText = '기내 가능'; cabinOkCount++; canFly = true;
     } else if (weightOk && !dimOk) {
-      badgeClass = 'st-warn'; badgeText = '기내 규격 주의';
-      cabinOkCount++;
-      extraLine = `<div class="airline-note">⚠️ 무게는 OK! 케이지 높이(${state.dimH}cm vs ${hLimit}cm) 또는 3변 합(${sumDim}cm vs ${a.sumMax}cm) 조절 필요</div>`;
+      dot = 'dot-warn'; badgeText = '규격 주의'; cabinOkCount++; canFly = true;
+      extraLine = `<div class="airline-note">무게는 충족 · 높이(${state.dimH}cm vs ${hLimit}cm) 또는 3변 합(${sumDim}cm vs ${a.sumMax}cm) 조절 필요</div>`;
     } else if (cargoRouteOk && totalW <= a.cargoMax) {
       if (isBrachy && !a.brachyCargoOk) {
-        badgeClass = 'st-no'; badgeText = '단두종 위탁 불가';
-        extraLine = `<div class="airline-note">⚠️ 기내 한도(${a.cabinMax}kg) 초과 · 단두종은 호흡기 안전상 화물칸 위탁이 금지됩니다</div>`;
+        badgeText = '단두종 불가';
+        extraLine = `<div class="airline-note">기내 한도(${a.cabinMax}kg) 초과 · 단두종은 위탁 금지</div>`;
       } else {
-        badgeClass = 'st-cargo'; badgeText = '위탁 수하물 가능';
-        cargoOkCount++;
-        extraLine = `<div class="airline-cargo-note">📦 기내(${a.cabinMax}kg) 초과 → 화물칸 위탁 전환 (최대 ${a.cargoMax}kg · 편도 ${cFee || fee} · 공항 하드 켄넬 렌탈 권장)</div>`;
+        dot = 'dot-cargo'; badgeText = '위탁 가능'; cargoOkCount++; canFly = true;
+        extraLine = `<div class="airline-note">기내(${a.cabinMax}kg) 초과 → 화물칸 위탁 전환 (최대 ${a.cargoMax}kg · 편도 ${cFee || fee})</div>`;
       }
     } else {
-      badgeClass = 'st-no';
       badgeText = a.cargoMax > 0 && a.cargoDomOnly && state.route !== 'dom' ? '국제선 위탁 불가' : '탑승 불가';
-      extraLine = `<div class="airline-note">기내 한도(${a.cabinMax}kg) 초과 · ${cargoRouteOk ? `위탁 최대(${a.cargoMax}kg) 초과` : '해당 노선 위탁 미운영'}</div>`;
+      extraLine = `<div class="airline-meta">기내(${a.cabinMax}kg) 초과 · ${cargoRouteOk ? `위탁(${a.cargoMax}kg) 초과` : '위탁 미운영'}</div>`;
     }
 
-    const canFly = badgeClass === 'st-ok' || badgeClass === 'st-cargo' || badgeClass === 'st-warn';
     const item = document.createElement('div');
     item.className = 'airline-item';
     item.innerHTML = `
-      <div class="airline-name"><span class="al-dot" style="background:${a.color}"></span>${a.name}</div>
-      <span class="status-badge ${badgeClass}">${badgeText}</span>
-      <div class="airline-meta mono">기내 ≤ ${a.cabinMax}kg (${hLimit}cm) ${cargoRouteOk ? `· 위탁 ≤ ${a.cargoMax}kg` : '· 위탁 불가'} · 편도 ${fee}</div>
+      <div class="airline-name">${a.name}</div>
+      <span class="status-pill"><span class="s-dot ${dot}"></span>${badgeText}</span>
+      <div class="airline-meta mono">기내 ≤ ${a.cabinMax}kg (${hLimit}cm) ${cargoRouteOk ? `· 위탁 ≤ ${a.cargoMax}kg` : ''} · 편도 ${fee}</div>
       ${extraLine}
-      ${canFly && a.url ? `<div style="grid-column:1/-1; margin-top:2px"><a href="${a.url}" style="font-size:11.5px; font-weight:700; color:var(--accent); text-decoration:none">항공권 예매·반려동물 규정 확인 →</a></div>` : ''}
+      ${canFly && a.url ? `<div style="grid-column:1/-1; margin-top:4px"><a class="airline-link" href="${a.url}">예매 및 규정 확인 →</a></div>` : ''}
     `;
     listEl.appendChild(item);
   });
 
   const banner = document.getElementById('trackBanner');
   if (cabinOkCount > 0) {
-    banner.className = 'track-banner cabin';
-    banner.innerHTML = `<div class="track-title">✈️ 기내 동반 트랙 (${cabinOkCount}곳 가능${cargoOkCount > 0 ? ` · 위탁 ${cargoOkCount}곳` : ''})</div><div class="track-desc">보호자 발밑에 함께 타는 기내 탑승이 가능해요. 높이 컷에 맞춘 초경량 소프트 케이지를 추천해요.</div>`;
+    banner.innerHTML = `<div class="track-kicker">CABIN TRACK</div><div class="track-title">기내 동반 가능 · ${cabinOkCount}곳</div><div class="track-desc">좌석 하단 수납이 가능한 초경량 소프트 케이지와 함께 탑승할 수 있습니다.</div>`;
   } else if (cargoOkCount > 0) {
-    banner.className = 'track-banner cargo';
-    banner.innerHTML = `<div class="track-title">📦 위탁 수하물 트랙 자동 전환 (${cargoOkCount}곳 가능)</div><div class="track-desc">기내 반입 한도(최대 10kg)를 넘어 화물칸 위탁으로 매칭했어요. <strong>'케이지·렌탈' 탭</strong>에서 공항 하드 켄넬 렌탈 규격을 확인하세요!</div>`;
+    banner.innerHTML = `<div class="track-kicker">CARGO TRACK</div><div class="track-title">위탁 수하물 자동 전환 · ${cargoOkCount}곳</div><div class="track-desc">기내 한도를 넘어 화물칸 위탁으로 매칭했습니다. 케이지·렌탈 탭에서 공항 하드 켄넬 규격을 확인하세요.</div>`;
   } else {
-    banner.className = 'track-banner blocked';
-    banner.innerHTML = `<div class="track-title">🚫 현재 조건으로 일반 여객기 탑승 불가</div><div class="track-desc">${isBrachy ? '단두종은 위탁이 제한돼요. 노선/케이지 무게를 줄여 기내 탑승을 노리거나 전문 펫 운송(카고)을 이용해야 해요.' : '위탁 무게 한도를 넘었거나 해당 노선 위탁 운항사가 없어요. 국내선·FSC 노선 또는 펫 카고 운송을 확인해 주세요.'}</div>`;
+    banner.innerHTML = `<div class="track-kicker">RESTRICTED</div><div class="track-title">일반 여객기 탑승 불가</div><div class="track-desc">${isBrachy ? '단두종은 위탁이 제한됩니다. 기내 기준을 맞추거나 전문 펫 운송을 이용해 주세요.' : '현재 노선에서 위탁 가능 항공사가 없거나 한도를 초과했습니다.'}</div>`;
   }
 
   document.getElementById('passCountBadge').textContent = `기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
-  document.getElementById('ctaSummary').textContent = `${totalW.toFixed(1)}kg · 기내 ${cabinOkCount} / 위탁 ${cargoOkCount}`;
-}
-
-function addDays(dateStr, days) {
-  const d = new Date(dateStr + 'T00:00:00');
-  d.setDate(d.getDate() + days);
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function toggleCheck(key, fn) {
-  const cur = localStorage.getItem(key) === '1';
-  localStorage.setItem(key, cur ? '0' : '1');
-  fn();
-}
-
-function renderQuarantine() {
-  const isJp = state.dest === 'jp';
-  document.getElementById('depDateWrap').style.display = isJp ? 'block' : 'none';
-  const grid = document.getElementById('dDayGrid');
-
-  if (isJp && state.depDate) {
-    grid.style.display = 'grid';
-    grid.innerHTML = `
-      <div class="d-card"><div class="k">항체 채혈 마지노선 (-180일)</div><div class="v mono">${addDays(state.depDate, -180)}</div></div>
-      <div class="d-card"><div class="k">일본 검역 신고 (-40일)</div><div class="v mono">${addDays(state.depDate, -40)}</div></div>
-      <div class="d-card"><div class="k">출국 전 임상검사 (-10일)</div><div class="v mono">${addDays(state.depDate, -10)}</div></div>
-      <div class="d-card"><div class="k">목표 출국일 (D-DAY)</div><div class="v mono">${state.depDate}</div></div>
-    `;
-  } else {
-    grid.style.display = 'none';
-  }
-
-  const items = isJp ? Q_ITEMS_JP : Q_ITEMS_DOM;
-  const list = document.getElementById('qChecklist');
-  list.innerHTML = '';
-  let doneCount = 0;
-
-  items.forEach(it => {
-    const k = 'td_chk_' + it.id;
-    const done = localStorage.getItem(k) === '1';
-    if (done) doneCount++;
-    const row = document.createElement('div');
-    row.className = 'check-row' + (done ? ' done' : '');
-    row.onclick = () => toggleCheck(k, renderQuarantine);
-    row.innerHTML = `
-      <div class="check-box">${done ? '✓' : ''}</div>
-      <div>
-        <div class="check-title"><span class="check-tag">${it.tag}</span>${it.title}</div>
-        <div class="check-desc">${it.desc}</div>
-      </div>
-    `;
-    list.appendChild(row);
-  });
-  document.getElementById('qProgress').textContent = `${doneCount}/${items.length}`;
-}
-
-function renderGear() {
-  const w = state.weight;
-  let kSize = 'S호 (~8kg)';
-  if (w > 22) kSize = 'XL호 (22~35kg)';
-  else if (w > 14) kSize = 'L호 (14~22kg)';
-  else if (w > 8) kSize = 'M호 (8~14kg)';
-  document.getElementById('kennelSizeBadge').textContent = `추천 켄넬 ${kSize}`;
-
-  document.getElementById('myHeightLabel').textContent = `내 케이지 ${state.dimH} cm`;
-  const isSoft = state.cageType !== 'hard';
-  const barsEl = document.getElementById('heightBars');
-  barsEl.innerHTML = '';
-
-  AIRLINES.slice(0, 8).forEach(a => {
-    const limit = isSoft ? a.softH : a.hardH;
-    const pct = Math.min(100, Math.round((limit / 30) * 100));
-    const over = state.dimH > limit;
-    const row = document.createElement('div');
-    row.className = 'bar-row';
-    row.innerHTML = `
-      <div class="bar-head">
-        <span>${a.name}</span>
-        <span class="mono" style="color:${over ? 'var(--no)' : 'var(--ok)'}">최대 ${limit}cm ${over ? '(초과)' : '(OK)'}</span>
-      </div>
-      <div class="bar-track"><div class="bar-fill ${over ? 'over' : ''}" style="width:${pct}%"></div></div>
-    `;
-    barsEl.appendChild(row);
-  });
-
-  const list = document.getElementById('gChecklist');
-  list.innerHTML = '';
-  let doneCount = 0;
-  GEAR_ITEMS.forEach(it => {
-    const k = 'td_chk_' + it.id;
-    const done = localStorage.getItem(k) === '1';
-    if (done) doneCount++;
-    const row = document.createElement('div');
-    row.className = 'check-row' + (done ? ' done' : '');
-    row.onclick = () => toggleCheck(k, renderGear);
-    row.innerHTML = `
-      <div class="check-box">${done ? '✓' : ''}</div>
-      <div>
-        <div class="check-title"><span class="check-tag">${it.tag}</span>${it.title}</div>
-        <div class="check-desc">${it.desc}</div>
-      </div>
-    `;
-    list.appendChild(row);
-  });
-  document.getElementById('gProgress').textContent = `${doneCount}/${GEAR_ITEMS.length}`;
-}
-
-function renderBiz() {
-  const list = document.getElementById('bChecklist');
-  list.innerHTML = '';
-  let doneCount = 0;
-  BIZ_ITEMS.forEach(it => {
-    const k = 'td_chk_' + it.id;
-    const done = localStorage.getItem(k) === '1';
-    if (done) doneCount++;
-    const row = document.createElement('div');
-    row.className = 'check-row' + (done ? ' done' : '');
-    row.onclick = () => toggleCheck(k, renderBiz);
-    row.innerHTML = `
-      <div class="check-box">${done ? '✓' : ''}</div>
-      <div>
-        <div class="check-title"><span class="check-tag">${it.tag}</span>${it.title}</div>
-        <div class="check-desc">${it.desc}</div>
-      </div>
-    `;
-    list.appendChild(row);
-  });
-  document.getElementById('bProgress').textContent = `${doneCount}/${BIZ_ITEMS.length}`;
-}
-
-function saveBizNotes() {
-  localStorage.setItem('td_bizNotes', document.getElementById('bizNotes').value);
+  document.getElementById('ctaSummary').textContent = `${totalW.toFixed(1)}kg · 기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
 }
 
 function getEligibleAirlines() {
@@ -1445,9 +1196,9 @@ function getEligibleAirlines() {
     const hLimit = isSoft ? a.softH : a.hardH;
     const dimOk = state.dimH <= hLimit && sumDim <= a.sumMax;
     const cargoRouteOk = a.cargoMax > 0 && (!a.cargoDomOnly || state.route === 'dom');
-    if (weightOk && dimOk) return { ...a, mode: '기내 동반' };
-    if (weightOk && !dimOk) return { ...a, mode: '기내(규격주의)' };
-    if (cargoRouteOk && totalW <= a.cargoMax && !(isBrachy && !a.brachyCargoOk)) return { ...a, mode: '위탁 수하물' };
+    if (weightOk && dimOk) return { ...a, mode: '기내' };
+    if (weightOk && !dimOk) return { ...a, mode: '규격주의' };
+    if (cargoRouteOk && totalW <= a.cargoMax && !(isBrachy && !a.brachyCargoOk)) return { ...a, mode: '위탁' };
     return null;
   }).filter(Boolean);
 }
@@ -1462,54 +1213,34 @@ async function searchLiveFlights() {
 
   out.style.display = 'block';
   if (!eligible.length) {
-    out.innerHTML = '<div class="airline-note">현재 조건으로 탑승 가능한 항공사가 없어 항공편을 조회할 수 없어요.</div>';
+    out.innerHTML = '<div class="muted-note" style="margin:0">탑승 가능한 항공사가 없어 조회할 수 없습니다.</div>';
     return;
   }
-  out.innerHTML = '<div style="font-size:12.5px; color:var(--ink-muted)">실시간 항공편 조회 중...</div>';
+  out.innerHTML = '<div class="muted-note" style="margin:0">조회 중...</div>';
 
   const allowed = eligible.map(a => a.iata).join(',');
-  let flights = [];
-  let isLive = false;
-
+  let flights = [], isLive = false;
   try {
     const res = await fetch(`api/flights?origin=${origin}&destination=${dest}&date=${date}&allowed=${allowed}`);
     if (res.ok) {
       const data = await res.json();
-      if (data.mode === 'live' && Array.isArray(data.flights) && data.flights.length) {
-        flights = data.flights;
-        isLive = true;
-      }
+      if (data.mode === 'live' && Array.isArray(data.flights) && data.flights.length) { flights = data.flights; isLive = true; }
     }
   } catch (e) {}
 
   if (!isLive) {
-    badge.textContent = '예시 운임 (API 대기)';
-    badge.className = 'status-badge st-warn';
-    const baseTimes = [
-      ['08:20', '10:05', 142000],
-      ['10:45', '12:35', 168000],
-      ['14:15', '16:05', 184000],
-      ['18:40', '20:25', 155000]
-    ];
+    badge.innerHTML = '<span class="s-dot dot-warn"></span>예시 운임';
+    const baseTimes = [['08:20', '10:05', 142000], ['10:45', '12:35', 168000], ['14:15', '16:05', 184000], ['18:40', '20:25', 155000]];
     flights = eligible.slice(0, 4).map((a, idx) => {
       const t = baseTimes[idx % baseTimes.length];
-      return {
-        carrier: a.iata,
-        flightNo: `${a.iata}${101 + idx * 14}`,
-        origin,
-        destination: dest,
-        depTime: t[0],
-        arrTime: t[1],
-        priceKrw: t[2]
-      };
+      return { carrier: a.iata, flightNo: `${a.iata}${101 + idx * 14}`, origin, destination: dest, depTime: t[0], arrTime: t[1], priceKrw: t[2] };
     });
   } else {
-    badge.textContent = 'Amadeus 실시간';
-    badge.className = 'status-badge st-ok';
+    badge.innerHTML = '<span class="s-dot dot-ok"></span>실시간';
   }
 
   const routeKey = dest === 'CJU' ? 'dom' : (dest === 'BKK' ? 'sea' : 'jp');
-  out.innerHTML = (!isLive ? '<div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px">* 정적 호스팅(또는 API 키 미설정) 상태라 예시 운임을 보여줘요. Vercel + Amadeus 키 연결 시 실제 실시간 좌석·가격이 자동 연동돼요.</div>' : '') +
+  out.innerHTML = (!isLive ? '<div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px">정적 호스팅 상태의 예시 운임입니다. Vercel + Amadeus 키 연결 시 실시간 운임으로 전환됩니다.</div>' : '') +
     flights.map(f => {
       const al = eligible.find(a => a.iata === f.carrier) || eligible[0];
       const petFee = (al.feeNum && al.feeNum[routeKey]) ? al.feeNum[routeKey] : 100000;
@@ -1517,68 +1248,141 @@ async function searchLiveFlights() {
       return `
         <div class="audit-row" style="flex-direction:column; align-items:stretch; gap:4px">
           <div style="display:flex; justify-content:space-between; align-items:center">
-            <span><span class="al-dot" style="display:inline-block; background:${al.color}; margin-right:6px"></span><strong>${al.name}</strong> <span class="mono">${f.flightNo}</span></span>
-            <span class="status-badge ${al.mode.includes('위탁') ? 'st-cargo' : 'st-ok'}">${al.mode}</span>
+            <span><strong>${al.name}</strong> <span class="mono" style="color:var(--ink-muted)">${f.flightNo}</span></span>
+            <span class="status-pill"><span class="s-dot ${al.mode === '위탁' ? 'dot-cargo' : 'dot-ok'}"></span>${al.mode}</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted)">
             <span class="mono">${f.origin} ${f.depTime} → ${f.destination} ${f.arrTime}</span>
-            <span>항공 ${f.priceKrw.toLocaleString()}원 + 펫 ${petFee.toLocaleString()}원 = <strong style="color:var(--ink)">${total.toLocaleString()}원</strong></span>
+            <span>총 <strong style="color:var(--ink)">${total.toLocaleString()}원</strong> <span style="font-size:11px">(펫 ${petFee.toLocaleString()})</span></span>
           </div>
         </div>
       `;
     }).join('');
 }
 
+function addDays(dateStr, days) {
+  const d = new Date(dateStr + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function toggleCheck(key, fn) {
+  localStorage.setItem(key, localStorage.getItem(key) === '1' ? '0' : '1');
+  fn();
+}
+
+function renderQuarantine() {
+  const isJp = state.dest === 'jp';
+  document.getElementById('depDateWrap').style.display = isJp ? 'block' : 'none';
+  const grid = document.getElementById('dDayGrid');
+  if (isJp && state.depDate) {
+    grid.style.display = 'grid';
+    grid.innerHTML = `
+      <div class="d-card"><div class="k">채혈 마지노선 (-180일)</div><div class="v mono">${addDays(state.depDate, -180)}</div></div>
+      <div class="d-card"><div class="k">검역 신고 (-40일)</div><div class="v mono">${addDays(state.depDate, -40)}</div></div>
+      <div class="d-card"><div class="k">임상검사 (-10일)</div><div class="v mono">${addDays(state.depDate, -10)}</div></div>
+      <div class="d-card"><div class="k">출국일 (D-DAY)</div><div class="v mono">${state.depDate}</div></div>
+    `;
+  } else { grid.style.display = 'none'; }
+
+  const items = isJp ? Q_ITEMS_JP : Q_ITEMS_DOM;
+  const list = document.getElementById('qChecklist');
+  list.innerHTML = '';
+  let doneCount = 0;
+  items.forEach(it => {
+    const k = 'td_chk_' + it.id, done = localStorage.getItem(k) === '1';
+    if (done) doneCount++;
+    const row = document.createElement('div');
+    row.className = 'check-row' + (done ? ' done' : '');
+    row.onclick = () => toggleCheck(k, renderQuarantine);
+    row.innerHTML = `<div class="check-box">${done ? '✓' : ''}</div><div><div class="check-title"><span class="check-tag">${it.tag}</span>${it.title}</div><div class="check-desc">${it.desc}</div></div>`;
+    list.appendChild(row);
+  });
+  document.getElementById('qProgress').textContent = `${doneCount}/${items.length}`;
+}
+
+function renderGear() {
+  const w = state.weight;
+  let kSize = 'S (~8kg)';
+  if (w > 22) kSize = 'XL (22~35kg)'; else if (w > 14) kSize = 'L (14~22kg)'; else if (w > 8) kSize = 'M (8~14kg)';
+  document.getElementById('kennelSizeBadge').innerHTML = `<span class="s-dot dot-cargo"></span>추천 ${kSize}`;
+  document.getElementById('myHeightLabel').textContent = `${state.dimH} cm`;
+
+  const isSoft = state.cageType !== 'hard';
+  const barsEl = document.getElementById('heightBars');
+  barsEl.innerHTML = '';
+  AIRLINES.slice(0, 8).forEach(a => {
+    const limit = isSoft ? a.softH : a.hardH;
+    const pct = Math.min(100, Math.round((limit / 30) * 100));
+    const over = state.dimH > limit;
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-head"><span>${a.name}</span><span class="mono" style="color:${over ? 'var(--no-dot)' : 'var(--ink)'}">≤ ${limit}cm</span></div><div class="bar-track"><div class="bar-fill ${over ? 'over' : ''}" style="width:${pct}%"></div></div>`;
+    barsEl.appendChild(row);
+  });
+
+  const list = document.getElementById('gChecklist');
+  list.innerHTML = '';
+  let doneCount = 0;
+  GEAR_ITEMS.forEach(it => {
+    const k = 'td_chk_' + it.id, done = localStorage.getItem(k) === '1';
+    if (done) doneCount++;
+    const row = document.createElement('div');
+    row.className = 'check-row' + (done ? ' done' : '');
+    row.onclick = () => toggleCheck(k, renderGear);
+    row.innerHTML = `<div class="check-box">${done ? '✓' : ''}</div><div><div class="check-title"><span class="check-tag">${it.tag}</span>${it.title}</div><div class="check-desc">${it.desc}</div></div>`;
+    list.appendChild(row);
+  });
+  document.getElementById('gProgress').textContent = `${doneCount}/${GEAR_ITEMS.length}`;
+}
+
+function renderBiz() {
+  const list = document.getElementById('bChecklist');
+  list.innerHTML = '';
+  let doneCount = 0;
+  BIZ_ITEMS.forEach(it => {
+    const k = 'td_chk_' + it.id, done = localStorage.getItem(k) === '1';
+    if (done) doneCount++;
+    const row = document.createElement('div');
+    row.className = 'check-row' + (done ? ' done' : '');
+    row.onclick = () => toggleCheck(k, renderBiz);
+    row.innerHTML = `<div class="check-box">${done ? '✓' : ''}</div><div><div class="check-title"><span class="check-tag">${it.tag}</span>${it.title}</div><div class="check-desc">${it.desc}</div></div>`;
+    list.appendChild(row);
+  });
+  document.getElementById('bProgress').textContent = `${doneCount}/${BIZ_ITEMS.length}`;
+}
+
+function saveBizNotes() { localStorage.setItem('td_bizNotes', document.getElementById('bizNotes').value); }
+
 function renderAll() {
   renderAirlines();
   renderQuarantine();
   renderGear();
   renderBiz();
-  if (typeof currentLang !== "undefined" && currentLang === "en") applyLang();
+  if (typeof currentLang !== 'undefined' && currentLang === 'en') applyLang();
 }
 
-
-let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en'
-  ? 'en'
-  : (localStorage.getItem('td_lang') || 'ko');
+let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : (localStorage.getItem('td_lang') || 'ko');
 
 const I18N_EN = {
-  sub: 'All-Breed Pet Air Travel Concierge',
-  myDog: 'My Pets',
-  addDog: '+ Add Pet',
-  sizeEx: 'Presets',
+  sub: 'Pet Air Concierge',
+  myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
   tabs: ['AI Planner', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
   presets: ['Small 4.5kg', 'Med-Small 8kg', 'Medium 14kg', 'Large 26kg'],
-  aiTitle: '✨ AI Natural Language Trip Planner',
-  aiDesc: 'Describe your pet’s weight, breed, and destination. AI plans cabin/cargo routing, airlines, crate size, and quarantine D-Day.',
+  aiTitle: 'AI Trip Planner',
+  aiDesc: 'Enter weight, breed, and destination. AI plans cabin/cargo routing, airlines, crate size, and quarantine timeline.',
   aiBtn: 'Plan',
   aiPlaceholder: 'e.g., Flying to Osaka with a 14kg dog next month',
-  docTitle: '📷 AI Quarantine Document Audit',
-  docDesc: 'Upload vaccination records or rabies titer results to verify microchip ID, 30-day interval, and 180-day wait.',
+  docTitle: 'AI Quarantine Document Audit',
+  docDesc: 'Upload vaccination or rabies titer documents to verify microchip ID, 30-day interval, and 180-day waiting period.',
   docUpload: 'Upload Vet / Titer Document',
   docUploadSub: 'Tap to capture or test with sample buttons below',
-  docPass: 'Test Valid Sample',
-  docErr: 'Test Error Sample',
+  docPass: 'Valid Sample', docErr: 'Error Sample',
   condTitle: 'Pet & Carrier Conditions',
-  weightLabel: 'Pet Weight (All Breeds)',
-  cageLabel: 'Carrier Type',
-  cageBtns: ['Ultralight Soft<br><span class="mono">0.8kg</span>', 'Standard Soft<br><span class="mono">1.1kg</span>', 'Hard Kennel (Cargo)<br><span class="mono">3.5kg</span>'],
-  dimLabel: 'Carrier Dimensions (cm)',
-  healthLabel: 'Health & Breed Notes',
-  routeLabel: 'Flight Route',
-  totalWLabel: 'Total Weight (Pet + Carrier)',
-  sumDimLabel: 'Sum of Dimensions',
-  liveCardTitle: '🔍 Flight & Pet Fee Estimator',
-  liveBtn: 'Search Flights',
-  routingTitle: '10 Airlines Auto-Routing',
-  qTimelineTitle: 'Quarantine Timeline by Departure',
-  qCheckTitle: 'Required Quarantine Checklist',
-  rentalTitle: 'Airport Hard Kennel Rental Cycle',
-  rentalDesc: 'For dogs exceeding cabin limits, rent an IATA-compliant hard kennel at the airport storage desk and return it upon arrival.',
-  heightTitle: 'Cabin Under-Seat Height Limits',
-  gearTitle: 'Airport Day-Of Essentials',
-  bizTitle: 'TRIPDOG 2026 AI Business Roadmap',
-  memoTitle: 'Planning Notes & Partner Ideas',
+  weightLabel: 'Pet Weight', cageLabel: 'Carrier',
+  cageBtns: ['Ultralight Soft<br><span class="mono">0.8kg</span>', 'Standard Soft<br><span class="mono">1.1kg</span>', 'Hard Kennel<br><span class="mono">3.5kg</span>'],
+  dimLabel: 'Dimensions (cm)', healthLabel: 'Health & Breed', routeLabel: 'Route',
+  liveCardTitle: 'Flight & Pet Fee Estimator', liveBtn: 'Search',
   ctaBtn: 'Search Flights for This Condition →'
 };
 
@@ -1591,30 +1395,20 @@ const AL_EN = {
 function toggleLang() {
   currentLang = currentLang === 'ko' ? 'en' : 'ko';
   localStorage.setItem('td_lang', currentLang);
-  if (currentLang === 'ko') {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('lang');
-    window.location.href = url.toString();
-    return;
-  }
+  if (currentLang === 'ko') { location.reload(); return; }
   applyLang();
 }
 
 function applyLang() {
   const btn = document.getElementById('langToggleBtn');
   if (btn) btn.textContent = currentLang === 'en' ? 'KO' : 'EN';
-  if (currentLang === 'ko') {
-    document.documentElement.lang = 'ko';
-    return;
-  }
+  if (currentLang === 'ko') { document.documentElement.lang = 'ko'; return; }
   document.documentElement.lang = 'en';
   const t = I18N_EN;
-  const q = sel => document.querySelector(sel);
-  if (q('.bp-sub')) q('.bp-sub').textContent = t.sub;
-  const labels = document.querySelectorAll('.bp-presets-label');
+  const labels = document.querySelectorAll('.strip-label');
   if (labels[0]) labels[0].textContent = t.myDog;
   if (labels[1]) labels[1].textContent = t.sizeEx;
-  const addBtn = document.querySelector('.bp-presets button[onclick="toggleAddPetForm()"]');
+  const addBtn = document.querySelector('.chip.add');
   if (addBtn) addBtn.textContent = t.addDog;
   ['small','smallmed','medium','large'].forEach((k, i) => {
     const b = document.querySelector(`.chip[data-preset="${k}"]`);
@@ -1625,7 +1419,7 @@ function applyLang() {
   if (aiCards[0]) {
     aiCards[0].querySelector('.card-title span').textContent = t.aiTitle;
     aiCards[0].querySelector('p').textContent = t.aiDesc;
-    aiCards[0].querySelector('.ai-btn').textContent = t.aiBtn;
+    aiCards[0].querySelector('.btn-primary').textContent = t.aiBtn;
     document.getElementById('aiPromptInput').placeholder = t.aiPlaceholder;
   }
   if (aiCards[1]) {
@@ -1634,7 +1428,7 @@ function applyLang() {
     const uz = aiCards[1].querySelectorAll('.upload-zone div');
     if (uz[0]) uz[0].textContent = t.docUpload;
     if (uz[1]) uz[1].textContent = t.docUploadSub;
-    const sBtns = aiCards[1].querySelectorAll('.ai-btn.secondary');
+    const sBtns = aiCards[1].querySelectorAll('.btn-ghost');
     if (sBtns[0]) sBtns[0].textContent = t.docPass;
     if (sBtns[1]) sBtns[1].textContent = t.docErr;
   }
@@ -1651,23 +1445,16 @@ function applyLang() {
   }
   if (boardCards[1]) {
     boardCards[1].querySelector('.card-title span').textContent = t.liveCardTitle;
-    boardCards[1].querySelector('.ai-btn').textContent = t.liveBtn;
+    boardCards[1].querySelector('.btn-primary').textContent = t.liveBtn;
   }
   const cta = document.querySelector('.cta-btn');
   if (cta) cta.textContent = t.ctaBtn;
-  // Translate airline names in list
   document.querySelectorAll('.airline-item .airline-name').forEach((el, idx) => {
     const a = AIRLINES[idx];
-    if (a && AL_EN[a.id]) {
-      const dot = el.querySelector('.al-dot');
-      el.textContent = '';
-      if (dot) el.appendChild(dot);
-      el.appendChild(document.createTextNode(AL_EN[a.id]));
-    }
+    if (a && AL_EN[a.id]) el.textContent = AL_EN[a.id];
   });
 }
 
-// Init UI from saved state
 document.getElementById('bizNotes').value = localStorage.getItem('td_bizNotes') || '';
 document.getElementById('petWeight').value = state.weight;
 document.getElementById('dimW').value = state.dimW;
