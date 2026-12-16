@@ -558,7 +558,10 @@
           <div class="bp-sub">Pet Air Travel Concierge</div>
         </div>
       </div>
-      <span class="bp-tag">ALL-BREED 2026</span>
+      <div style="display:flex; align-items:center; gap:6px">
+        <button id="langToggleBtn" class="chip" style="padding:4px 9px; font-size:11px; font-weight:700" onclick="toggleLang()">EN</button>
+        <span class="bp-tag">ALL-BREED 2026</span>
+      </div>
     </div>
     <div class="bp-presets">
       <span class="bp-presets-label">내 강아지</span>
@@ -1531,6 +1534,137 @@ function renderAll() {
   renderQuarantine();
   renderGear();
   renderBiz();
+  if (typeof currentLang !== "undefined" && currentLang === "en") applyLang();
+}
+
+
+let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en'
+  ? 'en'
+  : (localStorage.getItem('td_lang') || 'ko');
+
+const I18N_EN = {
+  sub: 'All-Breed Pet Air Travel Concierge',
+  myDog: 'My Pets',
+  addDog: '+ Add Pet',
+  sizeEx: 'Presets',
+  tabs: ['AI Planner', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
+  presets: ['Small 4.5kg', 'Med-Small 8kg', 'Medium 14kg', 'Large 26kg'],
+  aiTitle: '✨ AI Natural Language Trip Planner',
+  aiDesc: 'Describe your pet’s weight, breed, and destination. AI plans cabin/cargo routing, airlines, crate size, and quarantine D-Day.',
+  aiBtn: 'Plan',
+  aiPlaceholder: 'e.g., Flying to Osaka with a 14kg dog next month',
+  docTitle: '📷 AI Quarantine Document Audit',
+  docDesc: 'Upload vaccination records or rabies titer results to verify microchip ID, 30-day interval, and 180-day wait.',
+  docUpload: 'Upload Vet / Titer Document',
+  docUploadSub: 'Tap to capture or test with sample buttons below',
+  docPass: 'Test Valid Sample',
+  docErr: 'Test Error Sample',
+  condTitle: 'Pet & Carrier Conditions',
+  weightLabel: 'Pet Weight (All Breeds)',
+  cageLabel: 'Carrier Type',
+  cageBtns: ['Ultralight Soft<br><span class="mono">0.8kg</span>', 'Standard Soft<br><span class="mono">1.1kg</span>', 'Hard Kennel (Cargo)<br><span class="mono">3.5kg</span>'],
+  dimLabel: 'Carrier Dimensions (cm)',
+  healthLabel: 'Health & Breed Notes',
+  routeLabel: 'Flight Route',
+  totalWLabel: 'Total Weight (Pet + Carrier)',
+  sumDimLabel: 'Sum of Dimensions',
+  liveCardTitle: '🔍 Flight & Pet Fee Estimator',
+  liveBtn: 'Search Flights',
+  routingTitle: '10 Airlines Auto-Routing',
+  qTimelineTitle: 'Quarantine Timeline by Departure',
+  qCheckTitle: 'Required Quarantine Checklist',
+  rentalTitle: 'Airport Hard Kennel Rental Cycle',
+  rentalDesc: 'For dogs exceeding cabin limits, rent an IATA-compliant hard kennel at the airport storage desk and return it upon arrival.',
+  heightTitle: 'Cabin Under-Seat Height Limits',
+  gearTitle: 'Airport Day-Of Essentials',
+  bizTitle: 'TRIPDOG 2026 AI Business Roadmap',
+  memoTitle: 'Planning Notes & Partner Ideas',
+  ctaBtn: 'Search Flights for This Condition →'
+};
+
+const AL_EN = {
+  aerok: 'Aero K', jeju: 'Jeju Air', jin: 'Jin Air', busan: 'Air Busan',
+  trinity: 'Trinity Air (T’way)', seoul: 'Air Seoul', eastar: 'Eastar Jet',
+  korean: 'Korean Air', asiana: 'Asiana Airlines', premia: 'Air Premia'
+};
+
+function toggleLang() {
+  currentLang = currentLang === 'ko' ? 'en' : 'ko';
+  localStorage.setItem('td_lang', currentLang);
+  if (currentLang === 'ko') {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('lang');
+    window.location.href = url.toString();
+    return;
+  }
+  applyLang();
+}
+
+function applyLang() {
+  const btn = document.getElementById('langToggleBtn');
+  if (btn) btn.textContent = currentLang === 'en' ? 'KO' : 'EN';
+  if (currentLang === 'ko') {
+    document.documentElement.lang = 'ko';
+    return;
+  }
+  document.documentElement.lang = 'en';
+  const t = I18N_EN;
+  const q = sel => document.querySelector(sel);
+  if (q('.bp-sub')) q('.bp-sub').textContent = t.sub;
+  const labels = document.querySelectorAll('.bp-presets-label');
+  if (labels[0]) labels[0].textContent = t.myDog;
+  if (labels[1]) labels[1].textContent = t.sizeEx;
+  const addBtn = document.querySelector('.bp-presets button[onclick="toggleAddPetForm()"]');
+  if (addBtn) addBtn.textContent = t.addDog;
+  ['small','smallmed','medium','large'].forEach((k, i) => {
+    const b = document.querySelector(`.chip[data-preset="${k}"]`);
+    if (b) b.textContent = t.presets[i];
+  });
+  document.querySelectorAll('.tab-btn').forEach((b, i) => { if (t.tabs[i]) b.textContent = t.tabs[i]; });
+  const aiCards = document.querySelectorAll('#panel-ai .card');
+  if (aiCards[0]) {
+    aiCards[0].querySelector('.card-title span').textContent = t.aiTitle;
+    aiCards[0].querySelector('p').textContent = t.aiDesc;
+    aiCards[0].querySelector('.ai-btn').textContent = t.aiBtn;
+    document.getElementById('aiPromptInput').placeholder = t.aiPlaceholder;
+  }
+  if (aiCards[1]) {
+    aiCards[1].querySelector('.card-title span').textContent = t.docTitle;
+    aiCards[1].querySelector('p').textContent = t.docDesc;
+    const uz = aiCards[1].querySelectorAll('.upload-zone div');
+    if (uz[0]) uz[0].textContent = t.docUpload;
+    if (uz[1]) uz[1].textContent = t.docUploadSub;
+    const sBtns = aiCards[1].querySelectorAll('.ai-btn.secondary');
+    if (sBtns[0]) sBtns[0].textContent = t.docPass;
+    if (sBtns[1]) sBtns[1].textContent = t.docErr;
+  }
+  const boardCards = document.querySelectorAll('#panel-board .card');
+  if (boardCards[0]) {
+    boardCards[0].querySelector('.card-title span').textContent = t.condTitle;
+    const fHeads = boardCards[0].querySelectorAll('.field-head span:first-child');
+    if (fHeads[0]) fHeads[0].textContent = t.weightLabel;
+    if (fHeads[1]) fHeads[1].textContent = t.cageLabel;
+    if (fHeads[2]) fHeads[2].textContent = t.dimLabel;
+    if (fHeads[3]) fHeads[3].textContent = t.healthLabel;
+    if (fHeads[4]) fHeads[4].textContent = t.routeLabel;
+    document.querySelectorAll('#cageTypeSeg button').forEach((b, i) => { if (t.cageBtns[i]) b.innerHTML = t.cageBtns[i]; });
+  }
+  if (boardCards[1]) {
+    boardCards[1].querySelector('.card-title span').textContent = t.liveCardTitle;
+    boardCards[1].querySelector('.ai-btn').textContent = t.liveBtn;
+  }
+  const cta = document.querySelector('.cta-btn');
+  if (cta) cta.textContent = t.ctaBtn;
+  // Translate airline names in list
+  document.querySelectorAll('.airline-item .airline-name').forEach((el, idx) => {
+    const a = AIRLINES[idx];
+    if (a && AL_EN[a.id]) {
+      const dot = el.querySelector('.al-dot');
+      el.textContent = '';
+      if (dot) el.appendChild(dot);
+      el.appendChild(document.createTextNode(AL_EN[a.id]));
+    }
+  });
 }
 
 // Init UI from saved state
@@ -1547,6 +1681,7 @@ renderCustomPets();
 document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === state.preset));
 document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === state.cageType));
 renderAll();
+applyLang();
 </script>
 <script>
 function updateLiveFlightUrl() {
