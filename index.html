@@ -533,12 +533,30 @@
       <span class="bp-tag">AI 원스톱 MVP</span>
     </div>
     <div class="bp-presets">
-      <span class="bp-presets-label">빠른 프로필:</span>
-      <button class="chip active" data-preset="baechu" onclick="applyPreset('baechu')">🐶 배추 · 8.0kg</button>
-      <button class="chip" data-preset="yeolmu" onclick="applyPreset('yeolmu')">🐶 열무 · 8.0kg</button>
-      <button class="chip" data-preset="small" onclick="applyPreset('small')">🐩 소형 · 4.5kg</button>
-      <button class="chip" data-preset="medium" onclick="applyPreset('medium')">🐕 중형 · 14.0kg</button>
-      <button class="chip" data-preset="large" onclick="applyPreset('large')">🐕‍🦺 대형 · 26.0kg</button>
+      <span class="bp-presets-label">내 강아지:</span>
+      <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
+      <button class="chip" style="border-style:dashed; color:var(--accent); border-color:var(--accent)" onclick="toggleAddPetForm()">+ 내 아이 등록</button>
+      <span class="bp-presets-label" style="margin-left:4px">체급 예시:</span>
+      <button class="chip" data-preset="small" onclick="applyPreset('small')">🐩 소형 4.5kg</button>
+      <button class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">🐶 중소형 8kg</button>
+      <button class="chip" data-preset="medium" onclick="applyPreset('medium')">🐕 중형 14kg</button>
+      <button class="chip" data-preset="large" onclick="applyPreset('large')">🐕‍🦺 대형 26kg</button>
+    </div>
+    <div id="addPetForm" style="display:none; margin-top:10px; padding:11px; border-radius:12px; background:var(--surface-2); border:1px solid var(--line)">
+      <div style="display:grid; grid-template-columns:1fr 90px; gap:7px; margin-bottom:7px">
+        <input type="text" id="newPetName" placeholder="강아지 이름 (예: 구름이)">
+        <input type="number" id="newPetWeight" placeholder="kg" step="0.5" min="1" max="45" value="6.5">
+      </div>
+      <div style="display:flex; gap:7px; align-items:center">
+        <select id="newPetHealth" style="flex:1">
+          <option value="none">특이사항 없음 (일반)</option>
+          <option value="brachy">단두종 (퍼그·프렌치불독·시츄 등)</option>
+          <option value="patella">슬개골 탈구 · 관절 주의</option>
+          <option value="allergy">알러지 · 식이 민감</option>
+          <option value="senior">노령견 · 분리불안 / 멀미</option>
+        </select>
+        <button class="ai-btn" onclick="saveCustomPet()">저장</button>
+      </div>
     </div>
   </header>
 
@@ -563,12 +581,12 @@
         반려견 몸무게·견종·목적지를 편하게 말하듯 입력하면 AI가 기내/위탁·항공사·케이지·검역 D-Day까지 한 번에 설계해요.
       </p>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px">
-        <button class="chip" onclick="fillAiPrompt('4월에 8kg 비숑이랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘')">🐶 8kg 오사카</button>
+        <button class="chip" onclick="fillAiPrompt('4월에 8kg 강아지랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘')">🐶 8kg 오사카</button>
         <button class="chip" onclick="fillAiPrompt('15kg 중형견이랑 일본 가려는데 기내 안되면 위탁 수하물로 어떻게 가야 해?')">🐕 15kg 위탁 일본</button>
         <button class="chip" onclick="fillAiPrompt('9kg 프렌치불독 단두종인데 제주도 갈 수 있어?')">🐾 9kg 단두종 제주</button>
       </div>
       <div class="ai-input-row">
-        <input type="text" id="aiPromptInput" placeholder="예: 14kg 강아지랑 다음 달 오사카 가려고 해" value="4월에 8kg 비숑이랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘">
+        <input type="text" id="aiPromptInput" placeholder="예: 14kg 강아지랑 다음 달 오사카 가려고 해" value="4월에 8kg 강아지랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘">
         <button class="ai-btn" onclick="runAiPlanner()">AI 설계</button>
       </div>
       <div id="aiPlanResult" class="ai-result-box" style="display:none"></div>
@@ -852,7 +870,7 @@ const BIZ_ITEMS = [
 ];
 
 let state = {
-  preset: localStorage.getItem('td_preset') || 'baechu',
+  preset: localStorage.getItem('td_preset') || 'smallmed',
   weight: parseFloat(localStorage.getItem('td_weight') || '8.0'),
   cageType: localStorage.getItem('td_cageType') || 'soft-light',
   cageW: parseFloat(localStorage.getItem('td_cageW') || '0.8'),
@@ -998,9 +1016,79 @@ function runDocAudit(mode, fileName) {
   `;
 }
 
+function getCustomPets() {
+  try { return JSON.parse(localStorage.getItem('td_customPets') || '[]'); }
+  catch (e) { return []; }
+}
+
+function toggleAddPetForm() {
+  const f = document.getElementById('addPetForm');
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveCustomPet() {
+  const name = document.getElementById('newPetName').value.trim();
+  const weight = parseFloat(document.getElementById('newPetWeight').value || '0');
+  const health = document.getElementById('newPetHealth').value;
+  if (!name || !weight || weight <= 0) return;
+  const list = getCustomPets();
+  const id = 'pet_' + Date.now();
+  list.push({ id, name, weight, health });
+  localStorage.setItem('td_customPets', JSON.stringify(list));
+  document.getElementById('newPetName').value = '';
+  document.getElementById('addPetForm').style.display = 'none';
+  renderCustomPets();
+  selectCustomPet(id);
+}
+
+function deleteCustomPet(id, ev) {
+  ev.stopPropagation();
+  const list = getCustomPets().filter(p => p.id !== id);
+  localStorage.setItem('td_customPets', JSON.stringify(list));
+  renderCustomPets();
+}
+
+function selectCustomPet(id) {
+  const pet = getCustomPets().find(p => p.id === id);
+  if (!pet) return;
+  state.preset = id;
+  state.weight = pet.weight;
+  state.health = pet.health || 'none';
+  if (pet.weight > 9.2) {
+    state.dimW = 52; state.dimL = 71; state.dimH = 55;
+    setCageTypeProgrammatic('hard', 3.5);
+  } else {
+    state.dimW = 35; state.dimL = 44; state.dimH = 23;
+    setCageTypeProgrammatic('soft-light', 0.8);
+  }
+  document.getElementById('petWeight').value = state.weight;
+  document.getElementById('dimW').value = state.dimW;
+  document.getElementById('dimL').value = state.dimL;
+  document.getElementById('dimH').value = state.dimH;
+  document.getElementById('healthSelect').value = state.health;
+  document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === id));
+  saveKeys({ preset: state.preset, weight: state.weight, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
+  renderAll();
+}
+
+function renderCustomPets() {
+  const wrap = document.getElementById('customPetChips');
+  if (!wrap) return;
+  const list = getCustomPets();
+  wrap.innerHTML = '';
+  list.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (state.preset === p.id ? ' active' : '');
+    btn.dataset.preset = p.id;
+    btn.onclick = () => selectCustomPet(p.id);
+    btn.innerHTML = `🐾 ${p.name} · ${p.weight}kg <span onclick="deleteCustomPet('${p.id}', event)" style="margin-left:4px; opacity:0.65">×</span>`;
+    wrap.appendChild(btn);
+  });
+}
+
 function applyPreset(name) {
   state.preset = name;
-  if (name === 'baechu' || name === 'yeolmu') {
+  if (name === 'smallmed') {
     state.weight = 8.0; state.dimW = 35; state.dimL = 44; state.dimH = 23;
     setCageTypeProgrammatic('soft-light', 0.8);
   } else if (name === 'small') {
@@ -1305,6 +1393,7 @@ document.getElementById('healthSelect').value = state.health;
 document.getElementById('routeSelect').value = state.route;
 document.getElementById('destSelect').value = state.dest;
 document.getElementById('depDate').value = state.depDate;
+renderCustomPets();
 document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === state.preset));
 document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === state.cageType));
 renderAll();
