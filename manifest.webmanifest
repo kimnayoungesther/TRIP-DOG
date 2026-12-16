@@ -1,0 +1,9 @@
+{
+  "name": "TRIPDOG AI - 반려동물 항공여행 원스톱",
+  "short_name": "TRIPDOG",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#E86A33",
+  "description": "전 견종 반려동물 기내·위탁 항공권 판정, AI 자연어 플래너, AI 검역 서류 검수, 공항 하드 켄넬 렌탈 원스톱 웹앱"
+}
