@@ -1323,8 +1323,8 @@ function renderAirlines() {
     banner.innerHTML = `<div class="track-kicker">RESTRICTED</div><div class="track-title">일반 여객기 탑승 불가</div><div class="track-desc">${isBrachy ? '단두종은 위탁이 제한됩니다. 기내 기준을 맞추거나 전문 펫 운송을 이용해 주세요.' : '현재 노선에서 위탁 가능 항공사가 없거나 한도를 초과했습니다.'}</div>`;
   }
 
-  document.getElementById('passCountBadge').textContent = `기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
-  document.getElementById('ctaSummary').textContent = `${totalW.toFixed(1)}kg · 기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
+  document.getElementById('passCountBadge').textContent = currentLang === 'en' ? `Cabin ${cabinOkCount} · Cargo ${cargoOkCount}` : `기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
+  document.getElementById('ctaSummary').textContent = currentLang === 'en' ? `${totalW.toFixed(1)}kg · Cabin ${cabinOkCount} · Cargo ${cargoOkCount}` : `${totalW.toFixed(1)}kg · 기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
 }
 
 function getEligibleAirlines() {
@@ -1508,9 +1508,12 @@ function renderAll() {
 let currentLang = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : (localStorage.getItem('td_lang') || 'ko');
 
 const I18N_EN = {
-  heroTitle: 'Walk the Earth on Four Paws,<br>TRIP DOG',
+  heroTitle: 'Walk the Earth on Four Paws, TRIP DOG',
   heroSub: 'Flights, quarantine documents, and crate rental in one place',
   sub: 'Pet Air Concierge',
+  aiChips: ['8kg Osaka', '15kg Cargo JP', '9kg Brachy Jeju'],
+  aiBadge: 'Instant',
+  docBadge: 'Korea Lab Ready',
   myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
   tabs: ['AI Planner', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
   presets: ['Small 4.5kg', 'Med-Small 8kg', 'Medium 14kg', 'Large 26kg'],
@@ -1569,12 +1572,17 @@ function applyLang() {
   const aiCards = document.querySelectorAll('#panel-ai .card');
   if (aiCards[0]) {
     aiCards[0].querySelector('.card-title span').textContent = t.aiTitle;
+    const badge0 = aiCards[0].querySelector('.status-pill');
+    if (badge0) badge0.innerHTML = `<span class="s-dot dot-ok"></span>${t.aiBadge}`;
     aiCards[0].querySelector('p').textContent = t.aiDesc;
+    aiCards[0].querySelectorAll('.chip').forEach((c, i) => { if (t.aiChips[i]) c.textContent = t.aiChips[i]; });
     aiCards[0].querySelector('.btn-primary').textContent = t.aiBtn;
     document.getElementById('aiPromptInput').placeholder = t.aiPlaceholder;
   }
   if (aiCards[1]) {
     aiCards[1].querySelector('.card-title span').textContent = t.docTitle;
+    const badge1 = aiCards[1].querySelector('.status-pill');
+    if (badge1) badge1.innerHTML = `<span class="s-dot dot-cargo"></span>${t.docBadge}`;
     aiCards[1].querySelector('p').textContent = t.docDesc;
     const uz = aiCards[1].querySelectorAll('.upload-zone div');
     if (uz[0]) uz[0].textContent = t.docUpload;
