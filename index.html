@@ -95,29 +95,53 @@
     font-family: inherit;
   }
 
-  /* Living TRIPDOG Mascot Animations */
-  @keyframes tdBreathe {
-    0%, 100% { transform: translateY(0) scaleY(1); }
-    50% { transform: translateY(-2.5px) scaleY(1.025); }
+  /* Living 3D-feel Plush Critter Mascot (Pickle-inspired) */
+  @keyframes tdFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+    50% { transform: translateY(-4px) rotate(1deg) scale(1.02, 0.985); }
   }
-  @keyframes tdBlink {
-    0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
-    46%, 94% { transform: scaleY(0.08); }
+  @keyframes tdShadow {
+    0%, 100% { transform: scaleX(1); opacity: 0.22; }
+    50% { transform: scaleX(0.84); opacity: 0.12; }
+  }
+  @keyframes tdEyeLook {
+    0%, 38%, 54%, 84%, 100% { transform: translateX(0) scaleY(1); }
+    41%, 48% { transform: translateX(-1.4px) scaleY(1); }
+    44% { transform: translateX(-1.4px) scaleY(0.1); }
+    62%, 72% { transform: translateX(1.4px) scaleY(1); }
+    88% { transform: translateX(0) scaleY(0.08); }
+  }
+  .td-critter-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
   .td-mascot {
-    display: inline-block;
+    display: block;
     transform-origin: center bottom;
-    animation: tdBreathe 3.2s ease-in-out infinite;
-    cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: tdFloat 3.4s ease-in-out infinite;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.16));
   }
-  .td-mascot:active {
-    transform: translateY(-4px) scale(1.06);
+  .td-critter-wrap:active .td-mascot {
+    transform: translateY(-6px) scale(1.12, 0.92);
+  }
+  .td-shadow {
+    width: 34px;
+    height: 6px;
+    border-radius: 50%;
+    background: #000;
+    margin-top: -2px;
+    animation: tdShadow 3.4s ease-in-out infinite;
   }
   .td-eye {
     transform-box: fill-box;
     transform-origin: center;
-    animation: tdBlink 4.4s ease-in-out infinite;
+    animation: tdEyeLook 5.2s ease-in-out infinite;
   }
 
   /* Splash Intro Screen */
@@ -143,14 +167,12 @@
     pointer-events: none;
   }
   .splash-mark {
-    width: 78px; height: 78px;
-    border-radius: 24px;
-    background: var(--surface);
-    border: 1px solid var(--line);
     display: grid;
     place-items: center;
-    margin-bottom: 18px;
-    box-shadow: 0 16px 36px rgba(255, 77, 40, 0.14);
+    margin-bottom: 16px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
   .splash-title {
     font-size: 24px;
@@ -225,17 +247,13 @@
   }
   .hero-graphic {
     flex-shrink: 0;
-    width: 64px;
-    height: 64px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid var(--line);
-    display: grid;
-    place-items: center;
-    color: var(--accent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .hero-graphic { background: rgba(255, 255, 255, 0.06); }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0 4px;
   }
 
   /* Profile Strip */
@@ -665,24 +683,44 @@
 </head>
 <body>
 <div class="splash" id="splashScreen" onclick="this.classList.add('hide')">
-  <div class="splash-mark" aria-hidden="true">
-    <svg class="td-mascot" width="52" height="52" viewBox="0 0 64 64" fill="none">
-      <!-- Universal Dog Floppy Ears -->
-      <ellipse cx="15" cy="28" rx="6.5" ry="12" transform="rotate(14 15 28)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>
-      <ellipse cx="49" cy="28" rx="6.5" ry="12" transform="rotate(-14 49 28)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>
-      <!-- Universal Round Dog Face -->
-      <rect x="14" y="13" width="36" height="36" rx="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
-      <!-- Coral Cheeks -->
-      <circle cx="21" cy="34.5" r="2.3" fill="var(--accent)" opacity="0.8"/>
-      <circle cx="43" cy="34.5" r="2.3" fill="var(--accent)" opacity="0.8"/>
-      <!-- Cute Dot Eyes (Blinking) -->
-      <circle class="td-eye" cx="25.5" cy="27.5" r="2.1" fill="var(--ink)"/>
-      <circle class="td-eye" cx="38.5" cy="27.5" r="2.1" fill="var(--ink)"/>
+  <div class="splash-mark td-critter-wrap" aria-hidden="true">
+    <svg class="td-mascot" width="84" height="84" viewBox="0 0 80 80" fill="none">
+      <defs>
+        <radialGradient id="tdBodyGrad1" cx="38%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="68%" stop-color="#F3EFEA"/>
+          <stop offset="100%" stop-color="#DCD5CC"/>
+        </radialGradient>
+        <radialGradient id="tdEarGrad1" cx="40%" cy="25%" r="70%">
+          <stop offset="0%" stop-color="#FF7A59"/>
+          <stop offset="100%" stop-color="#E53E1D"/>
+        </radialGradient>
+      </defs>
+      <!-- Soft Floppy Ears -->
+      <ellipse cx="19" cy="37" rx="8.5" ry="15" transform="rotate(16 19 37)" fill="url(#tdEarGrad1)"/>
+      <ellipse cx="61" cy="37" rx="8.5" ry="15" transform="rotate(-16 61 37)" fill="url(#tdEarGrad1)"/>
+      <!-- Plush Round Critter Body/Head -->
+      <rect x="17" y="16" width="46" height="48" rx="23" fill="url(#tdBodyGrad1)"/>
+      <!-- Subtle Top Highlight -->
+      <ellipse cx="33" cy="24" rx="9" ry="4" transform="rotate(-12 33 24)" fill="#FFFFFF" opacity="0.7"/>
+      <!-- Soft Coral Cheeks -->
+      <ellipse cx="26.5" cy="43.5" rx="3.4" ry="2.2" fill="#FF6B4A" opacity="0.45"/>
+      <ellipse cx="53.5" cy="43.5" rx="3.4" ry="2.2" fill="#FF6B4A" opacity="0.45"/>
+      <!-- Living Eyes (Look & Blink) -->
+      <g class="td-eye">
+        <circle cx="32" cy="36" r="3.1" fill="#18181B"/>
+        <circle cx="31" cy="34.8" r="1" fill="#FFFFFF"/>
+      </g>
+      <g class="td-eye">
+        <circle cx="48" cy="36" r="3.1" fill="#18181B"/>
+        <circle cx="47" cy="34.8" r="1" fill="#FFFFFF"/>
+      </g>
       <!-- Cute Nose, W-Smile & Tongue -->
-      <ellipse cx="32" cy="32" rx="2.7" ry="1.9" fill="var(--ink)"/>
-      <path d="M26.5 34.5c1.5 2.5 4.2 2 5.5 0 1.3 2 4 2.5 5.5 0" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M29.5 36.2c0 3 5 3 5 0z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+      <ellipse cx="40" cy="41.5" rx="3.5" ry="2.4" fill="#18181B"/>
+      <path d="M33.5 44.8c1.8 2.8 5 2.2 6.5 0 1.5 2.2 4.7 2.8 6.5 0" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M37.2 46.8c0 3.6 5.6 3.6 5.6 0z" fill="#FF5A4E"/>
     </svg>
+    <div class="td-shadow"></div>
   </div>
   <h2 class="splash-title" id="splashTitle">네발로 걷는 지구,<br>트립독</h2>
   <div class="splash-sub">Pet Air Concierge</div>
@@ -703,19 +741,38 @@
       <h1 class="hero-title" id="heroTitle">네발로 걷는 지구,<br>트립독</h1>
       <div class="hero-sub" id="heroSub">항공권 · 검역 서류 · 맞춤 이동장까지 한 번에</div>
     </div>
-    <div class="hero-graphic" aria-hidden="true">
-      <svg class="td-mascot" width="46" height="46" viewBox="0 0 64 64" fill="none">
-        <ellipse cx="15" cy="28" rx="6.5" ry="12" transform="rotate(14 15 28)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>
-        <ellipse cx="49" cy="28" rx="6.5" ry="12" transform="rotate(-14 49 28)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>
-        <rect x="14" y="13" width="36" height="36" rx="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
-        <circle cx="21" cy="34.5" r="2.3" fill="var(--accent)" opacity="0.8"/>
-        <circle cx="43" cy="34.5" r="2.3" fill="var(--accent)" opacity="0.8"/>
-        <circle class="td-eye" cx="25.5" cy="27.5" r="2.1" fill="var(--ink)"/>
-        <circle class="td-eye" cx="38.5" cy="27.5" r="2.1" fill="var(--ink)"/>
-        <ellipse cx="32" cy="32" rx="2.7" ry="1.9" fill="var(--ink)"/>
-        <path d="M26.5 34.5c1.5 2.5 4.2 2 5.5 0 1.3 2 4 2.5 5.5 0" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M29.5 36.2c0 3 5 3 5 0z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
+    <div class="hero-graphic td-critter-wrap" aria-hidden="true" onclick="this.style.transform='scale(1.08)';setTimeout(()=>this.style.transform='',180)">
+      <svg class="td-mascot" width="66" height="66" viewBox="0 0 80 80" fill="none">
+        <defs>
+          <radialGradient id="tdBodyGrad2" cx="38%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="68%" stop-color="#F3EFEA"/>
+            <stop offset="100%" stop-color="#DCD5CC"/>
+          </radialGradient>
+          <radialGradient id="tdEarGrad2" cx="40%" cy="25%" r="70%">
+            <stop offset="0%" stop-color="#FF7A59"/>
+            <stop offset="100%" stop-color="#E53E1D"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="19" cy="37" rx="8.5" ry="15" transform="rotate(16 19 37)" fill="url(#tdEarGrad2)"/>
+        <ellipse cx="61" cy="37" rx="8.5" ry="15" transform="rotate(-16 61 37)" fill="url(#tdEarGrad2)"/>
+        <rect x="17" y="16" width="46" height="48" rx="23" fill="url(#tdBodyGrad2)"/>
+        <ellipse cx="33" cy="24" rx="9" ry="4" transform="rotate(-12 33 24)" fill="#FFFFFF" opacity="0.7"/>
+        <ellipse cx="26.5" cy="43.5" rx="3.4" ry="2.2" fill="#FF6B4A" opacity="0.45"/>
+        <ellipse cx="53.5" cy="43.5" rx="3.4" ry="2.2" fill="#FF6B4A" opacity="0.45"/>
+        <g class="td-eye">
+          <circle cx="32" cy="36" r="3.1" fill="#18181B"/>
+          <circle cx="31" cy="34.8" r="1" fill="#FFFFFF"/>
+        </g>
+        <g class="td-eye">
+          <circle cx="48" cy="36" r="3.1" fill="#18181B"/>
+          <circle cx="47" cy="34.8" r="1" fill="#FFFFFF"/>
+        </g>
+        <ellipse cx="40" cy="41.5" rx="3.5" ry="2.4" fill="#18181B"/>
+        <path d="M33.5 44.8c1.8 2.8 5 2.2 6.5 0 1.5 2.2 4.7 2.8 6.5 0" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M37.2 46.8c0 3.6 5.6 3.6 5.6 0z" fill="#FF5A4E"/>
       </svg>
+      <div class="td-shadow" style="width:28px;height:5px;"></div>
     </div>
   </section>
 
@@ -762,17 +819,30 @@
     <div class="card">
       <div class="card-title">
         <span style="display:inline-flex;align-items:center;gap:8px;">
-          <svg class="td-mascot" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <ellipse cx="15" cy="28" rx="6.5" ry="12" transform="rotate(14 15 28)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.8"/>
-            <ellipse cx="49" cy="28" rx="6.5" ry="12" transform="rotate(-14 49 28)" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.8"/>
-            <rect x="14" y="13" width="36" height="36" rx="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.8"/>
-            <circle cx="21" cy="34.5" r="2.5" fill="var(--accent)" opacity="0.85"/>
-            <circle cx="43" cy="34.5" r="2.5" fill="var(--accent)" opacity="0.85"/>
-            <circle class="td-eye" cx="25.5" cy="27.5" r="2.3" fill="var(--ink)"/>
-            <circle class="td-eye" cx="38.5" cy="27.5" r="2.3" fill="var(--ink)"/>
-            <ellipse cx="32" cy="32" rx="2.9" ry="2" fill="var(--ink)"/>
-            <path d="M26.5 34.5c1.5 2.5 4.2 2 5.5 0 1.3 2 4 2.5 5.5 0" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M29.5 36.2c0 3 5 3 5 0z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+          <svg class="td-mascot" width="26" height="26" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="tdBodyGrad3" cx="38%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="68%" stop-color="#F3EFEA"/>
+                <stop offset="100%" stop-color="#DCD5CC"/>
+              </radialGradient>
+              <radialGradient id="tdEarGrad3" cx="40%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#FF7A59"/>
+                <stop offset="100%" stop-color="#E53E1D"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="19" cy="37" rx="8.5" ry="15" transform="rotate(16 19 37)" fill="url(#tdEarGrad3)"/>
+            <ellipse cx="61" cy="37" rx="8.5" ry="15" transform="rotate(-16 61 37)" fill="url(#tdEarGrad3)"/>
+            <rect x="17" y="16" width="46" height="48" rx="23" fill="url(#tdBodyGrad3)"/>
+            <g class="td-eye">
+              <circle cx="32" cy="36" r="3.4" fill="#18181B"/>
+            </g>
+            <g class="td-eye">
+              <circle cx="48" cy="36" r="3.4" fill="#18181B"/>
+            </g>
+            <ellipse cx="40" cy="41.5" rx="3.7" ry="2.5" fill="#18181B"/>
+            <path d="M33.5 44.8c1.8 2.8 5 2.2 6.5 0 1.5 2.2 4.7 2.8 6.5 0" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M37.2 46.8c0 3.6 5.6 3.6 5.6 0z" fill="#FF5A4E"/>
           </svg>
           <span class="ai-title-text">AI 여행 플래너</span>
         </span>
