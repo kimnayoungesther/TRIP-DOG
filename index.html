@@ -727,6 +727,34 @@
 
       <div>
         <div id="trackBanner" class="track-banner cabin"></div>
+
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-title">
+            <span>🔍 조건 맞춤 항공편 · 펫 합산 요금</span>
+            <span class="status-badge st-cargo" id="flightModeBadge">Amadeus 연동</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:8px">
+            <select id="depAirport">
+              <option value="ICN" selected>ICN 서울(인천)</option>
+              <option value="GMP">GMP 서울(김포)</option>
+              <option value="CJJ">CJJ 청주</option>
+              <option value="PUS">PUS 부산(김해)</option>
+            </select>
+            <select id="arrAirport">
+              <option value="KIX" selected>KIX 오사카</option>
+              <option value="NRT">NRT 도쿄(나리타)</option>
+              <option value="FUK">FUK 후쿠오카</option>
+              <option value="CJU">CJU 제주</option>
+              <option value="BKK">BKK 방콕</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:7px; align-items:center">
+            <input type="date" id="flightDate" value="2027-04-12" style="flex:1">
+            <button class="ai-btn" onclick="searchLiveFlights()">항공편 조회</button>
+          </div>
+          <div id="liveFlightResults" style="margin-top:10px; display:none"></div>
+        </div>
+
         <div class="card-title" style="padding:0 2px">
           <span>항공사 10곳 자동 라우팅</span>
           <span class="mono" id="passCountBadge" style="font-size:12px; color:var(--ok)"></span>
@@ -842,22 +870,22 @@
 <div class="cta-bar">
   <div class="cta-inner">
     <span class="cta-sub" id="ctaSummary">기내 0곳 · 위탁 0곳</span>
-    <a class="cta-btn" id="liveFlightCta" href="https://www.google.com/travel/flights?q=Flights+to+Osaka+from+Seoul" target="_blank" rel="noopener" onclick="updateLiveFlightUrl()">이 조건으로 실제 항공권 검색 →</a>
+    <a class="cta-btn" id="liveFlightCta" href="https://www.google.com/travel/flights?q=Flights+to+Osaka+from+Seoul" onclick="updateLiveFlightUrl()">이 조건으로 Google 항공권 열기 →</a>
   </div>
 </div>
 
 <script>
 const AIRLINES = [
-  { id: 'aerok', color: '#1E293B', url: 'https://www.aerok.com/', name: '에어로케이', cabinMax: 10.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 27, hardH: 25, sumMax: 118, fee: { dom: '20,000원', jp: '100,000원', sea: '100,000원' }, cargoFee: null, note: '청주-오사카 직항 운항 · 10kg 이내 기내 전용 (위탁 미운영)' },
-  { id: 'jeju', color: '#FF6A00', url: 'https://www.jejuair.net/', name: '제주항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 23, hardH: 23, sumMax: 100, fee: { dom: '25,000원', jp: '70,000원', sea: '100,000원' }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
-  { id: 'jin', color: '#84CC16', url: 'https://www.jinair.com/', name: '진에어', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 20, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '100,000원' }, cargoFee: { dom: '30,000원', jp: '100,000원', sea: '150,000원' }, note: '위탁은 B777 기종만 가능 (최대 32kg) · 2027.03 통합 진에어 예정' },
-  { id: 'busan', color: '#2563EB', url: 'https://www.airbusan.com/', name: '에어부산', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: true, brachyCargoOk: false, softH: 24, hardH: 24, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '90,000원' }, cargoFee: { dom: '30,000원', jp: null, sea: null }, note: '위탁은 국내선만 가능 (최대 32kg) · 국제선 기내만' },
-  { id: 'trinity', color: '#DC2626', url: 'https://www.twayair.com/', name: '트리니티항공 (구 티웨이)', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, note: '기내 전용 (위탁 미운영) · 출발 2일 전 사전 신청' },
-  { id: 'seoul', color: '#10B981', url: 'https://www.flyairseoul.com/', name: '에어서울', cabinMax: 9.0, strictLess: true, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 21, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, note: '9kg "미만" 기준(딱 9.0kg 불가) · 위탁 미운영' },
-  { id: 'eastar', color: '#E11D48', url: 'https://www.eastarjet.com/', name: '이스타항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 23, sumMax: 100, fee: { dom: '30,000원', jp: '예약센터 확인', sea: '예약센터 확인' }, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
-  { id: 'korean', color: '#0284C7', url: 'https://www.koreanair.com/', name: '대한항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 25, hardH: 19, sumMax: 96, fee: { dom: '30,000원', jp: '150,000원', sea: '225,000원' }, cargoFee: { dom: '30,000원~', jp: '150,000원~', sea: '225,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (하드켄넬 필수 · 단두종 위탁 불가)' },
-  { id: 'asiana', color: '#B91C1C', url: 'https://flyasiana.com/', name: '아시아나항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 21, sumMax: 98, fee: { dom: '30,000원', jp: '140,000원', sea: '210,000원' }, cargoFee: { dom: '30,000원~', jp: '140,000원~', sea: '210,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (2026.12.17~ 대한항공 편명 전환 노선 주의)' },
-  { id: 'premia', color: '#4F46E5', url: 'https://www.airpremia.com/', name: '에어프레미아', cabinMax: 7.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 105, fee: { dom: '국내선 없음', jp: '130,000원', sea: '200,000원' }, cargoFee: { dom: null, jp: '130,000원~', sea: '200,000원~' }, note: '기내 ≤7kg · 위탁 ≤32kg (국제선 위탁 가능)' }
+  { id: 'aerok', iata: 'RF', color: '#1E293B', url: 'https://www.aerok.com/', name: '에어로케이', cabinMax: 10.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 27, hardH: 25, sumMax: 118, fee: { dom: '20,000원', jp: '100,000원', sea: '100,000원' }, feeNum: { dom: 20000, jp: 100000, sea: 100000 }, cargoFee: null, note: '청주-오사카 직항 운항 · 10kg 이내 기내 전용 (위탁 미운영)' },
+  { id: 'jeju', iata: '7C', color: '#FF6A00', url: 'https://www.jejuair.net/', name: '제주항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 23, hardH: 23, sumMax: 100, fee: { dom: '25,000원', jp: '70,000원', sea: '100,000원' }, feeNum: { dom: 25000, jp: 70000, sea: 100000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
+  { id: 'jin', iata: 'LJ', color: '#84CC16', url: 'https://www.jinair.com/', name: '진에어', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 20, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '100,000원' }, feeNum: { dom: 20000, jp: 70000, sea: 100000 }, cargoFee: { dom: '30,000원', jp: '100,000원', sea: '150,000원' }, note: '위탁은 B777 기종만 가능 (최대 32kg) · 2027.03 통합 진에어 예정' },
+  { id: 'busan', iata: 'BX', color: '#2563EB', url: 'https://www.airbusan.com/', name: '에어부산', cabinMax: 9.0, strictLess: false, cargoMax: 32, cargoDomOnly: true, brachyCargoOk: false, softH: 24, hardH: 24, sumMax: 115, fee: { dom: '20,000원', jp: '70,000원', sea: '90,000원' }, feeNum: { dom: 20000, jp: 70000, sea: 90000 }, cargoFee: { dom: '30,000원', jp: null, sea: null }, note: '위탁은 국내선만 가능 (최대 32kg) · 국제선 기내만' },
+  { id: 'trinity', iata: 'TW', color: '#DC2626', url: 'https://www.twayair.com/', name: '트리니티항공 (구 티웨이)', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, feeNum: { dom: 30000, jp: 100000, sea: 200000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 출발 2일 전 사전 신청' },
+  { id: 'seoul', iata: 'RS', color: '#10B981', url: 'https://www.flyairseoul.com/', name: '에어서울', cabinMax: 9.0, strictLess: true, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 21, sumMax: 115, fee: { dom: '30,000원', jp: '100,000원', sea: '200,000원' }, feeNum: { dom: 30000, jp: 100000, sea: 200000 }, cargoFee: null, note: '9kg "미만" 기준(딱 9.0kg 불가) · 위탁 미운영' },
+  { id: 'eastar', iata: 'ZE', color: '#E11D48', url: 'https://www.eastarjet.com/', name: '이스타항공', cabinMax: 9.0, strictLess: false, cargoMax: 0, brachyCargoOk: false, softH: 25, hardH: 23, sumMax: 100, fee: { dom: '30,000원', jp: '예약센터 확인', sea: '예약센터 확인' }, feeNum: { dom: 30000, jp: 100000, sea: 150000 }, cargoFee: null, note: '기내 전용 (위탁 미운영) · 3변 합 100cm 이하' },
+  { id: 'korean', iata: 'KE', color: '#0284C7', url: 'https://www.koreanair.com/', name: '대한항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 25, hardH: 19, sumMax: 96, fee: { dom: '30,000원', jp: '150,000원', sea: '225,000원' }, feeNum: { dom: 30000, jp: 150000, sea: 225000 }, cargoFee: { dom: '30,000원~', jp: '150,000원~', sea: '225,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (하드켄넬 필수 · 단두종 위탁 불가)' },
+  { id: 'asiana', iata: 'OZ', color: '#B91C1C', url: 'https://flyasiana.com/', name: '아시아나항공', cabinMax: 7.0, strictLess: false, cargoMax: 45, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 21, sumMax: 98, fee: { dom: '30,000원', jp: '140,000원', sea: '210,000원' }, feeNum: { dom: 30000, jp: 140000, sea: 210000 }, cargoFee: { dom: '30,000원~', jp: '140,000원~', sea: '210,000원~' }, note: '기내 ≤7kg · 위탁 ≤45kg (2026.12.17~ 대한항공 편명 전환 노선 주의)' },
+  { id: 'premia', iata: 'YP', color: '#4F46E5', url: 'https://www.airpremia.com/', name: '에어프레미아', cabinMax: 7.0, strictLess: false, cargoMax: 32, cargoDomOnly: false, brachyCargoOk: false, softH: 26, hardH: 23, sumMax: 105, fee: { dom: '국내선 없음', jp: '130,000원', sea: '200,000원' }, feeNum: { dom: 0, jp: 130000, sea: 200000 }, cargoFee: { dom: null, jp: '130,000원~', sea: '200,000원~' }, note: '기내 ≤7kg · 위탁 ≤32kg (국제선 위탁 가능)' }
 ];
 
 const HEALTH_TIPS = {
@@ -1247,7 +1275,7 @@ function renderAirlines() {
       <span class="status-badge ${badgeClass}">${badgeText}</span>
       <div class="airline-meta mono">기내 ≤ ${a.cabinMax}kg (${hLimit}cm) ${cargoRouteOk ? `· 위탁 ≤ ${a.cargoMax}kg` : '· 위탁 불가'} · 편도 ${fee}</div>
       ${extraLine}
-      ${canFly && a.url ? `<div style="grid-column:1/-1; margin-top:2px"><a href="${a.url}" target="_blank" rel="noopener" style="font-size:11.5px; font-weight:700; color:var(--accent); text-decoration:none">항공권 예매·반려동물 규정 확인 →</a></div>` : ''}
+      ${canFly && a.url ? `<div style="grid-column:1/-1; margin-top:2px"><a href="${a.url}" style="font-size:11.5px; font-weight:700; color:var(--accent); text-decoration:none">항공권 예매·반려동물 규정 확인 →</a></div>` : ''}
     `;
     listEl.appendChild(item);
   });
@@ -1400,6 +1428,102 @@ function renderBiz() {
 
 function saveBizNotes() {
   localStorage.setItem('td_bizNotes', document.getElementById('bizNotes').value);
+}
+
+function getEligibleAirlines() {
+  const totalW = +(state.weight + state.cageW).toFixed(1);
+  const sumDim = state.dimW + state.dimL + state.dimH;
+  const isSoft = state.cageType !== 'hard';
+  const isBrachy = state.health === 'brachy';
+  return AIRLINES.map(a => {
+    const fee = a.fee[state.route];
+    if (fee === '국내선 없음') return null;
+    const weightOk = a.strictLess ? totalW < a.cabinMax : totalW <= a.cabinMax;
+    const hLimit = isSoft ? a.softH : a.hardH;
+    const dimOk = state.dimH <= hLimit && sumDim <= a.sumMax;
+    const cargoRouteOk = a.cargoMax > 0 && (!a.cargoDomOnly || state.route === 'dom');
+    if (weightOk && dimOk) return { ...a, mode: '기내 동반' };
+    if (weightOk && !dimOk) return { ...a, mode: '기내(규격주의)' };
+    if (cargoRouteOk && totalW <= a.cargoMax && !(isBrachy && !a.brachyCargoOk)) return { ...a, mode: '위탁 수하물' };
+    return null;
+  }).filter(Boolean);
+}
+
+async function searchLiveFlights() {
+  const origin = document.getElementById('depAirport').value;
+  const dest = document.getElementById('arrAirport').value;
+  const date = document.getElementById('flightDate').value;
+  const out = document.getElementById('liveFlightResults');
+  const badge = document.getElementById('flightModeBadge');
+  const eligible = getEligibleAirlines();
+
+  out.style.display = 'block';
+  if (!eligible.length) {
+    out.innerHTML = '<div class="airline-note">현재 조건으로 탑승 가능한 항공사가 없어 항공편을 조회할 수 없어요.</div>';
+    return;
+  }
+  out.innerHTML = '<div style="font-size:12.5px; color:var(--ink-muted)">실시간 항공편 조회 중...</div>';
+
+  const allowed = eligible.map(a => a.iata).join(',');
+  let flights = [];
+  let isLive = false;
+
+  try {
+    const res = await fetch(`api/flights?origin=${origin}&destination=${dest}&date=${date}&allowed=${allowed}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.mode === 'live' && Array.isArray(data.flights) && data.flights.length) {
+        flights = data.flights;
+        isLive = true;
+      }
+    }
+  } catch (e) {}
+
+  if (!isLive) {
+    badge.textContent = '예시 운임 (API 대기)';
+    badge.className = 'status-badge st-warn';
+    const baseTimes = [
+      ['08:20', '10:05', 142000],
+      ['10:45', '12:35', 168000],
+      ['14:15', '16:05', 184000],
+      ['18:40', '20:25', 155000]
+    ];
+    flights = eligible.slice(0, 4).map((a, idx) => {
+      const t = baseTimes[idx % baseTimes.length];
+      return {
+        carrier: a.iata,
+        flightNo: `${a.iata}${101 + idx * 14}`,
+        origin,
+        destination: dest,
+        depTime: t[0],
+        arrTime: t[1],
+        priceKrw: t[2]
+      };
+    });
+  } else {
+    badge.textContent = 'Amadeus 실시간';
+    badge.className = 'status-badge st-ok';
+  }
+
+  const routeKey = dest === 'CJU' ? 'dom' : (dest === 'BKK' ? 'sea' : 'jp');
+  out.innerHTML = (!isLive ? '<div style="font-size:11.5px; color:var(--ink-muted); margin-bottom:8px">* 정적 호스팅(또는 API 키 미설정) 상태라 예시 운임을 보여줘요. Vercel + Amadeus 키 연결 시 실제 실시간 좌석·가격이 자동 연동돼요.</div>' : '') +
+    flights.map(f => {
+      const al = eligible.find(a => a.iata === f.carrier) || eligible[0];
+      const petFee = (al.feeNum && al.feeNum[routeKey]) ? al.feeNum[routeKey] : 100000;
+      const total = f.priceKrw + petFee;
+      return `
+        <div class="audit-row" style="flex-direction:column; align-items:stretch; gap:4px">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <span><span class="al-dot" style="display:inline-block; background:${al.color}; margin-right:6px"></span><strong>${al.name}</strong> <span class="mono">${f.flightNo}</span></span>
+            <span class="status-badge ${al.mode.includes('위탁') ? 'st-cargo' : 'st-ok'}">${al.mode}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted)">
+            <span class="mono">${f.origin} ${f.depTime} → ${f.destination} ${f.arrTime}</span>
+            <span>항공 ${f.priceKrw.toLocaleString()}원 + 펫 ${petFee.toLocaleString()}원 = <strong style="color:var(--ink)">${total.toLocaleString()}원</strong></span>
+          </div>
+        </div>
+      `;
+    }).join('');
 }
 
 function renderAll() {
