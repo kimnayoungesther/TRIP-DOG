@@ -685,6 +685,112 @@
     box-shadow: 0 6px 18px rgba(255, 77, 40, 0.24);
   }
   .cta-sub { font-size: 12px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+  .cta-btn { border: none; font-family: inherit; cursor: pointer; }
+  .cta-btn.secondary {
+    background: var(--ink); color: var(--bg); box-shadow: none; flex: 0 0 auto;
+    padding-left: 14px; padding-right: 14px;
+  }
+  @media (max-width: 560px) { .cta-sub { display: none; } }
+
+  /* ===== PET TRAVEL MARKET ===== */
+  .market { margin-bottom: 16px; }
+  .market-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 12px; margin-bottom: 12px;
+  }
+  .market-title { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; margin: 0; }
+  .market-sub { font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 0; line-height: 1.55; max-width: 520px; }
+  .waitlist-pill {
+    flex-shrink: 0;
+    border: none; background: var(--ink); color: var(--bg);
+    font-weight: 700; font-size: 12px; padding: 9px 14px; border-radius: 999px;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .waitlist-pill .s-dot { background: var(--accent); }
+  .market-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 12px; }
+  .market-filters::-webkit-scrollbar { display: none; }
+  .market-filters .chip { white-space: nowrap; }
+  .market-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .market-grid { grid-template-columns: 1fr 1fr; align-items: stretch; } }
+  .m-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: border-color .18s ease;
+  }
+  .m-card:hover { border-color: var(--line-strong); }
+  .m-media { position: relative; aspect-ratio: 3 / 2; background: var(--surface-2); overflow: hidden; }
+  .m-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .m-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(17,17,17,0.82); color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px);
+  }
+  .m-num {
+    position: absolute; right: 12px; bottom: 10px;
+    font-size: 11px; font-weight: 700; color: #fff;
+    background: rgba(17,17,17,0.55); padding: 3px 8px; border-radius: 999px;
+  }
+  .m-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+  .m-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .m-title { font-size: 17.5px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; margin: 5px 0 8px; }
+  .m-price { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .m-price-num { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+  .m-price-unit { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+  .m-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .m-meta span { font-size: 11px; color: var(--ink-2); border: 1px solid var(--line); background: var(--bg); padding: 3px 8px; border-radius: 6px; }
+  .m-inc { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .m-inc li { font-size: 12px; color: var(--ink-2); line-height: 1.5; padding-left: 13px; position: relative; }
+  .m-inc li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .m-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; font-size: 10.5px; color: var(--ink-muted); font-weight: 600; }
+  .m-actions { display: flex; gap: 8px; margin-top: auto; }
+  .m-actions .btn-primary { flex: 1; }
+  .m-card.featured .m-body { padding: 18px 20px 20px; }
+  @media (min-width: 760px) {
+    .m-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
+    .m-card.featured .m-media { aspect-ratio: auto; min-height: 100%; height: 100%; }
+    .m-card.featured .m-title { font-size: 22px; }
+    .m-card.featured .m-price-num { font-size: 24px; }
+    .m-inc.two-col { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  }
+  .market-note { font-size: 11px; color: var(--ink-muted); margin: 10px 2px 0; }
+
+  .waitlist-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: var(--ink); color: var(--bg);
+    border-radius: 18px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .waitlist-banner .hero-kicker { color: var(--accent); margin-bottom: 4px; }
+  .waitlist-banner .wl-ttl { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .waitlist-banner .wl-desc { font-size: 12px; opacity: 0.72; margin-top: 3px; }
+  .waitlist-banner .cta-btn { flex: 0 0 auto; padding: 12px 18px; }
+
+  /* Waitlist modal (embedded Google Form) */
+  .wl-modal {
+    position: fixed; inset: 0; z-index: 120;
+    display: none; align-items: flex-end; justify-content: center;
+    background: rgba(0,0,0,0.55);
+  }
+  .wl-modal.open { display: flex; }
+  @media (min-width: 640px) { .wl-modal { align-items: center; } }
+  .wl-sheet {
+    width: 100%; max-width: 580px; height: 86vh; max-height: 860px;
+    background: var(--bg); border-radius: 22px 22px 0 0;
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column; overflow: hidden;
+    padding: 16px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 640px) { .wl-sheet { border-radius: 22px; height: 84vh; } }
+  .wl-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 2px 4px 10px; }
+  .wl-title { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0; }
+  .wl-prod { font-size: 12px; color: var(--ink-2); font-weight: 600; line-height: 1.45; }
+  .wl-close {
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 13px; font-family: inherit; flex-shrink: 0;
+  }
+  .wl-frame { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .wl-open { display: block; text-align: center; padding: 11px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -751,16 +857,47 @@
 
   <div class="tabs-wrap">
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" onclick="switchTab('ai', this)">AI 플래너</button>
-      <button class="tab-btn" onclick="switchTab('board', this)">탑승 판정</button>
-      <button class="tab-btn" onclick="switchTab('quarantine', this)">검역 체크</button>
-      <button class="tab-btn" onclick="switchTab('gear', this)">케이지·렌탈</button>
-      <button class="tab-btn" onclick="switchTab('biz', this)">기획 보드</button>
+      <button class="tab-btn active" data-tab="ai" onclick="switchTab('ai', this)">AI 플래너</button>
+      <button class="tab-btn" data-tab="market" onclick="jumpToMarket(this)">펫 마켓</button>
+      <button class="tab-btn" data-tab="board" onclick="switchTab('board', this)">탑승 판정</button>
+      <button class="tab-btn" data-tab="quarantine" onclick="switchTab('quarantine', this)">검역 체크</button>
+      <button class="tab-btn" data-tab="gear" onclick="switchTab('gear', this)">케이지·렌탈</button>
+      <button class="tab-btn" data-tab="biz" onclick="switchTab('biz', this)">기획 보드</button>
     </nav>
   </div>
 
   <!-- TAB 0: AI PLANNER & VISION -->
   <section id="panel-ai" class="panel active">
+    <!-- PET TRAVEL MARKET (first screen, alongside AI planner) -->
+    <div class="market" id="marketSection">
+      <div class="market-head">
+        <div>
+          <div class="hero-kicker" id="marketKicker">PET TRAVEL MARKET</div>
+          <h2 class="market-title" id="marketTitle">펫 패키지 · 숙소 · 투어</h2>
+          <p class="market-sub" id="marketSub">검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.</p>
+        </div>
+        <button class="waitlist-pill" onclick="openWaitlist('')"><span class="s-dot"></span><span id="marketWaitlistLabel">사전 신청</span> →</button>
+      </div>
+      <div class="market-filters" id="marketFilters" role="tablist" aria-label="상품 카테고리">
+        <button class="chip active" data-cat="all" onclick="setMarketCat('all', this)">전체</button>
+        <button class="chip" data-cat="package" onclick="setMarketCat('package', this)">올인원 패키지</button>
+        <button class="chip" data-cat="stay" onclick="setMarketCat('stay', this)">숙소·료칸</button>
+        <button class="chip" data-cat="tour" onclick="setMarketCat('tour', this)">투어·차량</button>
+        <button class="chip" data-cat="gear" onclick="setMarketCat('gear', this)">기내·검역 키트</button>
+      </div>
+      <div class="market-grid" id="marketGrid"></div>
+      <p class="market-note" id="marketNote">* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.</p>
+    </div>
+
+    <div class="waitlist-banner" id="waitlistBanner">
+      <div>
+        <div class="hero-kicker">EARLY-BIRD WAITLIST</div>
+        <div class="wl-ttl" id="wlBannerTitle">2027 봄 벚꽃 시즌 얼리버드 사전 신청</div>
+        <div class="wl-desc" id="wlBannerDesc">반려견 몸무게·희망 여행지만 남겨주시면 맞춤 패키지 견적을 보내드립니다.</div>
+      </div>
+      <button class="cta-btn" id="wlBannerBtn" onclick="openWaitlist('')">사전 신청하기 →</button>
+    </div>
+
     <div class="card">
       <div class="card-title">
         <span class="ai-title-text">AI 여행 플래너</span>
@@ -1031,7 +1168,24 @@
 <div class="cta-bar">
   <div class="cta-inner">
     <span class="cta-sub" id="ctaSummary">기내 0 · 위탁 0</span>
-    <a class="cta-btn" id="liveFlightCta" href="https://www.google.com/travel/flights?q=Flights+to+Osaka+from+Seoul" onclick="updateLiveFlightUrl()">이 조건으로 Google 항공권 열기 →</a>
+    <button class="cta-btn" id="waitlistCta" onclick="openWaitlist('')">사전 신청 · Waitlist →</button>
+    <a class="cta-btn secondary" id="liveFlightCta" href="https://www.google.com/travel/flights?q=Flights+to+Osaka+from+Seoul" onclick="updateLiveFlightUrl()">항공권 검색 →</a>
+  </div>
+</div>
+
+<!-- WAITLIST MODAL (prefilled Google Form) -->
+<div class="wl-modal" id="wlModal" onclick="if(event.target===this) closeWaitlist()">
+  <div class="wl-sheet" role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+    <div class="wl-head">
+      <div>
+        <div class="hero-kicker">EARLY-BIRD WAITLIST</div>
+        <h3 class="wl-title" id="wlTitle">사전 신청 · 예약 알림</h3>
+        <div class="wl-prod" id="wlProd">원하는 상품을 아래에서 선택해 주세요.</div>
+      </div>
+      <button class="wl-close" onclick="closeWaitlist()" aria-label="닫기">✕</button>
+    </div>
+    <iframe id="wlFrame" class="wl-frame" src="about:blank" title="TRIPDOG waitlist Google Form"></iframe>
+    <a id="wlOpen" class="wl-open" href="#" target="_blank" rel="noopener">새 창에서 Google Form으로 신청 →</a>
   </div>
 </div>
 
@@ -1085,6 +1239,217 @@ const BIZ_ITEMS = [
   { id: 'b_ai', tag: 'AI 검수', title: '접종수첩·항체성적서 사진 업로드 → 칩번호·30일·180일 자동 검수', desc: '농림축산검역본부 서울지역본부 기준 검역 패키지' },
   { id: 'b_data', tag: 'DB 갱신', title: '대한항공-아시아나(2026.12~) 및 통합 진에어(2027.03~) 규정 반영', desc: '편명 전환 노선별 기준 트래킹' }
 ];
+
+/* ===== PET TRAVEL MARKET & WAITLIST ===== */
+const FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSfuzVMAU3N2c4L6Rctr6TT_OoyGPHvLvxpxIa6CF0x6uAsQ-w/viewform';
+const FORM_ENTRY = {
+  email: 'entry.1176987309',
+  phone: 'entry.2089454467',
+  dogName: 'entry.1485150299',
+  dogWeight: 'entry.708233211',
+  destination: 'entry.1494379988',
+  season: 'entry.1594030292',
+  service: 'entry.850716090',
+  product: 'entry.1908890271'
+};
+const WAITLIST_NONE = '아직 미정 · 추천받고 싶어요';
+
+const MARKET_CATS = {
+  all: { ko: '전체', en: 'All' },
+  package: { ko: '올인원 패키지', en: 'All-in-One' },
+  stay: { ko: '숙소·료칸', en: 'Stay' },
+  tour: { ko: '투어·차량', en: 'Tour & Mobility' },
+  gear: { ko: '기내·검역 키트', en: 'Gear & Quarantine' }
+};
+
+const MARKET_PRODUCTS = [
+  {
+    id: 'osaka-allinone', cat: 'package', featured: true, badge: 'ALL-IN-ONE PACKAGE', img: 'assets/market-osaka-allinone.jpg',
+    eyebrowKo: '간사이 · 2027년 4월 벚꽃 시즌', eyebrowEn: 'KANSAI · APRIL 2027 SAKURA SEASON',
+    titleKo: '오사카 3박 4일 벚꽃 펫 올인원', titleEn: 'Osaka 3N4D Sakura Pet All-in-One',
+    price: '₩1,490,000~', unitKo: '2인 + 1견 · 3박 4일 기준', unitEn: '2 adults + 1 dog · 3N4D',
+    metaKo: ['3박 4일', '기내 동반 8kg 이하', '출발 180일 전 예약 필수'],
+    metaEn: ['3N4D', 'Cabin up to 8kg', 'Book 180 days ahead'],
+    incKo: ['AI 검역 대행 — 항체가 검사 일정·NACCS 40일 전 신고·Form AC 검수', '왕복 항공 수속 + 기내 반려동물 좌석 선신청', '간사이 공항(KIX) 픽업 전용 차량', '반려견 동반 료칸 3박 · 조식 포함', '현지 펫 스냅 30컷', '24시간 AI 컨시어지 응대'],
+    incEn: ['AI quarantine concierge — titer schedule, NACCS filing (D-40), Form AC audit', 'Round-trip flight paperwork + cabin pet seat pre-request', 'Private KIX airport pickup', 'Dog-friendly ryokan, 3 nights with breakfast', 'On-site pet photo session (30 cuts)', '24/7 AI concierge'],
+    tagsKo: ['4월 한정', '베스트', '2인+1견'], tagsEn: ['APRIL ONLY', 'BEST SELLER', '2+1 DOG'],
+    formOption: '오사카 3박 4일 벚꽃 펫 올인원', dest: '오사카', service: '올인원 펫 패키지'
+  },
+  {
+    id: 'ryokan-stay', cat: 'stay', badge: 'STAY', img: 'assets/market-ryokan.jpg',
+    eyebrowKo: '도쿄·오사카 · 료칸/호텔', eyebrowEn: 'TOKYO · OSAKA · RYOKAN & HOTEL',
+    titleKo: '도쿄·오사카 반려견 동반 료칸 스테이', titleEn: 'Tokyo · Osaka Dog-Friendly Ryokan Stay',
+    price: '₩280,000~', unitKo: '/ 박 · 2인 + 1견 · 조식 포함', unitEn: '/ night · 2 adults + 1 dog · breakfast included',
+    metaKo: ['검증 숙소만', '체중 10kg 이하', '중형견 별도 룸'],
+    metaEn: ['Verified only', 'Up to 10kg', 'Medium dogs: separate room'],
+    incKo: ['반려견 동반 검증 료칸·호텔 큐레이션', '객실 내 펫 어메니티(방수 매트·식기·침대)', '1견 무료 · 추가견 1마리 ₩30,000', '온천·정원 산책 코스 안내'],
+    incEn: ['Curated dog-friendly ryokan & hotels', 'In-room pet amenities (mat, bowls, bed)', '1 dog free · extra dog ₩30,000', 'Onsen & garden walk guide'],
+    tagsKo: ['STAY', 'VERIFIED'], tagsEn: ['STAY', 'VERIFIED'],
+    formOption: '도쿄·오사카 반려견 동반 료칸 스테이', dest: '오사카', service: '반려견 동반 숙소·료칸'
+  },
+  {
+    id: 'kyoto-charter', cat: 'tour', badge: 'TOUR & MOBILITY', img: 'assets/market-charter.jpg',
+    eyebrowKo: '교토·오사카 · 프라이빗', eyebrowEn: 'KYOTO · OSAKA · PRIVATE',
+    titleKo: '교토·오사카 전용차량 프라이빗 투어', titleEn: 'Kyoto · Osaka Private Pet Charter Tour',
+    price: '₩390,000', unitKo: '/ 1일 8시간 · 최대 3인 + 2견', unitEn: '/ 8 hrs · up to 3 adults + 2 dogs',
+    metaKo: ['8시간', '전용 알파드', '펫 시트·안전벨트'],
+    metaEn: ['8 hours', 'Alphard van', 'Pet seat & harness'],
+    incKo: ['전용 알파드 차량 + 전용 기사', '펫 시트·안전벨트·방수 시트 커버', '교토 청수사·아라시야마 반려견 산책 코스', '이코카·주차비 포함'],
+    incEn: ['Private Alphard with chauffeur', 'Pet seat, harness & waterproof covers', 'Kiyomizu-dera & Arashiyama dog-walk route', 'IC card & parking included'],
+    tagsKo: ['프라이빗', '차량 포함'], tagsEn: ['PRIVATE', 'VAN INCLUDED'],
+    formOption: '교토·오사카 전용차량 프라이빗 투어', dest: '교토', service: '현지 투어·전용 차량'
+  },
+  {
+    id: 'kix-pickup', cat: 'tour', badge: 'AIRPORT PICKUP', img: 'assets/market-pickup.jpg',
+    eyebrowKo: '간사이 공항(KIX)', eyebrowEn: 'KANSAI AIRPORT (KIX)',
+    titleKo: '간사이 공항 픽업·펫 스냅', titleEn: 'KIX Airport Pickup & Pet Snap',
+    price: '₩190,000', unitKo: '/ 편도 · 2인 + 1견', unitEn: '/ one way · 2 adults + 1 dog',
+    metaKo: ['편도 픽업', '공항 스냅 30컷', '도어투도어'],
+    metaEn: ['One-way pickup', '30-cut airport snap', 'Door to door'],
+    incKo: ['KIX 도착 전용 차량 픽업 (도어투도어)', '기사 대기 60분 무료', '공항·거리 펫 스냅 30컷 보정본', '캐리어·켄넬 적재 포함'],
+    incEn: ['Private KIX arrival pickup (door to door)', '60 min free driver waiting', '30-cut pet snap with retouching', 'Luggage & kennel haul included'],
+    tagsKo: ['PICKUP', '스냅'], tagsEn: ['PICKUP', 'SNAP'],
+    formOption: '간사이 공항 픽업·펫 스냅', dest: '오사카', service: '현지 투어·전용 차량'
+  },
+  {
+    id: 'jeju-gimpo', cat: 'tour', badge: 'TOUR', img: 'assets/market-jeju.jpg',
+    eyebrowKo: '제주·김포 · 반나절', eyebrowEn: 'JEJU · GIMPO · HALF DAY',
+    titleKo: '제주·김포 펫 동반 스냅 투어', titleEn: 'Jeju · Gimpo Pet Snap Tour',
+    price: '₩240,000', unitKo: '/ 4시간 · 2인 + 1견', unitEn: '/ 4 hrs · 2 adults + 1 dog',
+    metaKo: ['4시간', '전용 차량', '스냅 40컷'],
+    metaEn: ['4 hours', 'Private van', '40-cut snap'],
+    incKo: ['전용 차량 + 기사 동반 반나절 투어', '제주 애월 해안 산책 · 김포 대명항 코스', '펫 스냅 40컷 원본 보정', '반려견 간식·물 제공'],
+    incEn: ['Half-day private van with driver', 'Jeju Aewol coast or Gimpo Daemyeonghang route', '40-cut snap with retouching', 'Dog treats & water included'],
+    tagsKo: ['국내', '반나절'], tagsEn: ['DOMESTIC', 'HALF DAY'],
+    formOption: '제주·김포 펫 동반 스냅 투어', dest: '제주', service: '현지 투어·전용 차량'
+  },
+  {
+    id: 'cabin-quarantine-kit', cat: 'gear', badge: 'GEAR & QUARANTINE', img: 'assets/market-carrier.jpg',
+    eyebrowKo: '기내 동반 · 출국 준비', eyebrowEn: 'CABIN TRAVEL · PRE-DEPARTURE',
+    titleKo: '기내 소프트케이지 + 검역 풀패키지', titleEn: 'Cabin Soft Carrier + Quarantine Kit',
+    price: '₩159,000~', unitKo: '/ 케이지 + 검역 대행', unitEn: '/ carrier + quarantine service',
+    metaKo: ['항공사 규격 맞춤', '0.8kg 초경량', '항체가·Form AC 검수'],
+    metaEn: ['Airline-size fitted', '0.8kg ultralight', 'Titer & Form AC audit'],
+    incKo: ['항공사 기내 규격 맞춤 소프트 케이지 (초경량 0.8kg)', '공항 픽업 또는 택배 수령', '검역 서류 사전 검수 + 체크리스트', '항공사 반려동물 사전 신청 대행'],
+    incEn: ['Airline-fitted ultralight soft carrier (0.8kg)', 'Airport pickup or delivery', 'Pre-travel document audit + checklist', 'Airline pet pre-request handling'],
+    tagsKo: ['GEAR', '검역 대행'], tagsEn: ['GEAR', 'QUARANTINE'],
+    formOption: '기내 소프트케이지·검역 풀패키지', dest: '', service: '기내 소프트케이지·검역 풀패키지'
+  }
+];
+
+let marketCat = 'all';
+
+function renderMarket() {
+  const grid = document.getElementById('marketGrid');
+  if (!grid) return;
+  const en = currentLang === 'en';
+  const list = MARKET_PRODUCTS.filter(p => marketCat === 'all' || p.cat === marketCat);
+  grid.innerHTML = list.map(p => {
+    const title = en ? p.titleEn : p.titleKo;
+    const idx = MARKET_PRODUCTS.indexOf(p) + 1;
+    const meta = (en ? p.metaEn : p.metaKo).map(m => `<span>${m}</span>`).join('');
+    const inc = (en ? p.incEn : p.incKo).map(x => `<li>${x}</li>`).join('');
+    const tags = (en ? p.tagsEn : p.tagsKo).map(x => `#${x}`).join('&nbsp;&nbsp;');
+    return `
+      <article class="m-card${p.featured ? ' featured' : ''}">
+        <div class="m-media">
+          <img src="${p.img}" alt="${title}" loading="lazy" decoding="async">
+          <span class="m-badge">${p.badge}</span>
+          <span class="m-num mono">${String(idx).padStart(2, '0')} / 0${MARKET_PRODUCTS.length}</span>
+        </div>
+        <div class="m-body">
+          <div class="m-eyebrow">${en ? p.eyebrowEn : p.eyebrowKo}</div>
+          <h3 class="m-title">${title}</h3>
+          <div class="m-price"><span class="m-price-num mono">${p.price}</span><span class="m-price-unit">${en ? p.unitEn : p.unitKo}</span></div>
+          <div class="m-meta">${meta}</div>
+          <ul class="m-inc${p.featured ? ' two-col' : ''}">${inc}</ul>
+          <div class="m-tags">${tags}</div>
+          <div class="m-actions">
+            <button class="btn-primary" onclick="openWaitlist('${p.id}')">${en ? 'Join waitlist · Price alert →' : '사전 신청 · 예약 알림 →'}</button>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function setMarketCat(cat, btn) {
+  marketCat = cat;
+  document.querySelectorAll('#marketFilters .chip').forEach(b => b.classList.toggle('active', b === btn));
+  renderMarket();
+}
+
+function jumpToMarket(btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-ai').classList.add('active');
+  const sec = document.getElementById('marketSection');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildWaitlistUrl(productId) {
+  const p = MARKET_PRODUCTS.find(x => x.id === productId);
+  const params = [['usp', 'pp_url']];
+  if (p) {
+    params.push([FORM_ENTRY.product, p.formOption]);
+    if (p.dest) params.push([FORM_ENTRY.destination, p.dest]);
+    if (p.service) params.push([FORM_ENTRY.service, p.service]);
+  } else {
+    params.push([FORM_ENTRY.product, WAITLIST_NONE]);
+  }
+  return FORM_BASE + '?' + params.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&');
+}
+
+function openWaitlist(productId) {
+  const en = currentLang === 'en';
+  const p = MARKET_PRODUCTS.find(x => x.id === productId);
+  const url = buildWaitlistUrl(productId);
+  const modal = document.getElementById('wlModal');
+  const prod = document.getElementById('wlProd');
+  if (prod) {
+    prod.textContent = p
+      ? (en ? `Selected: ${p.titleEn} · ${p.price}` : `선택 상품: ${p.titleKo} · ${p.price}`)
+      : (en ? 'No product selected — pick what you need in the form (default: still deciding).' : '상품 미선택 — 아래 폼에서 원하는 상품을 골라주세요 (기본값: 아직 미정).');
+  }
+  const open = document.getElementById('wlOpen');
+  if (open) {
+    open.href = url;
+    open.textContent = en ? 'Open in Google Forms (new window) →' : '새 창에서 Google Form으로 신청 →';
+  }
+  const frame = document.getElementById('wlFrame');
+  if (frame) frame.src = url + '&embedded=true';
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeWaitlist() {
+  const modal = document.getElementById('wlModal');
+  if (modal) modal.classList.remove('open');
+  document.body.style.overflow = '';
+  const frame = document.getElementById('wlFrame');
+  if (frame) frame.src = 'about:blank';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWaitlist(); });
+
+function applyMarketLang() {
+  const en = currentLang === 'en';
+  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  set('marketTitle', en ? 'Pet Packages · Stay · Tours' : '펫 패키지 · 숙소 · 투어');
+  set('marketSub', en ? 'Curated dog-friendly packages, ryokan stays and private vans in one place. Join the early-bird waitlist first.' : '검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.');
+  set('marketWaitlistLabel', en ? 'Waitlist' : '사전 신청');
+  set('marketNote', en ? '* Early-bird preview products — prices and schedules may change before final confirmation.' : '* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.');
+  set('wlBannerTitle', en ? 'Early-bird waitlist for the spring 2027 sakura season' : '2027 봄 벚꽃 시즌 얼리버드 사전 신청');
+  set('wlBannerDesc', en ? "Share your dog's weight and destination — we'll send a tailored package quote." : '반려견 몸무게·희망 여행지만 남겨주시면 맞춤 패키지 견적을 보내드립니다.');
+  set('wlBannerBtn', en ? 'Join the waitlist →' : '사전 신청하기 →');
+  set('wlTitle', en ? 'Waitlist · Reservation alert' : '사전 신청 · 예약 알림');
+  set('waitlistCta', en ? 'Waitlist →' : '사전 신청 · Waitlist →');
+  document.querySelectorAll('#marketFilters .chip').forEach(b => {
+    const c = MARKET_CATS[b.dataset.cat];
+    if (c) b.textContent = en ? c.en : c.ko;
+  });
+  renderMarket();
+}
 
 let state = {
   preset: localStorage.getItem('td_preset') || 'smallmed',
@@ -1225,7 +1590,7 @@ function applyAiToBoard(w, route, health) {
   document.getElementById('healthSelect').value = state.health;
   saveKeys({ weight: state.weight, route: state.route, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
   renderAll();
-  switchTab('board', document.querySelectorAll('.tab-btn')[1]);
+  switchTab('board', document.querySelector('.tab-btn[data-tab="board"]'));
 }
 
 function handleDocUpload(input) {
@@ -1564,7 +1929,7 @@ const I18N_EN = {
   aiBadge: 'Instant',
   docBadge: 'Korea Lab Ready',
   myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
-  tabs: ['AI Planner', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
+  tabs: ['AI Planner', 'Pet Market', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
   presets: ['Small 4.5kg', 'Med-Small 8kg', 'Medium 14kg', 'Large 26kg'],
   aiTitle: 'AI Trip Planner',
   aiDesc: 'Enter weight, breed, and destination. AI plans cabin/cargo routing, airlines, crate size, and quarantine timeline.',
@@ -1580,7 +1945,8 @@ const I18N_EN = {
   cageBtns: ['Ultralight Soft<br><span class="mono">0.8kg</span>', 'Standard Soft<br><span class="mono">1.1kg</span>', 'Hard Kennel<br><span class="mono">3.5kg</span>'],
   dimLabel: 'Dimensions (cm)', healthLabel: 'Health & Breed', routeLabel: 'Route',
   liveCardTitle: 'Flight & Pet Fee Estimator', liveBtn: 'Search',
-  ctaBtn: 'Search Flights for This Condition →'
+  ctaBtn: 'Flights →',
+  waitlistCta: 'Waitlist →'
 };
 
 const AL_EN = {
@@ -1656,8 +2022,11 @@ function applyLang() {
     boardCards[1].querySelector('.card-title span').textContent = t.liveCardTitle;
     boardCards[1].querySelector('.btn-primary').textContent = t.liveBtn;
   }
-  const cta = document.querySelector('.cta-btn');
+  const cta = document.getElementById('liveFlightCta');
   if (cta) cta.textContent = t.ctaBtn;
+  const wcta = document.getElementById('waitlistCta');
+  if (wcta) wcta.textContent = t.waitlistCta;
+  applyMarketLang();
   document.querySelectorAll('.airline-item .airline-name').forEach((el, idx) => {
     const a = AIRLINES[idx];
     if (a && AL_EN[a.id]) el.textContent = AL_EN[a.id];
@@ -1674,6 +2043,7 @@ document.getElementById('routeSelect').value = state.route;
 document.getElementById('destSelect').value = state.dest;
 document.getElementById('depDate').value = state.depDate;
 renderCustomPets();
+renderMarket();
 document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === state.preset));
 document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === state.cageType));
 renderAll();

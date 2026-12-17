@@ -1,7 +1,11 @@
-const CACHE = 'tripdog-v2';
+const CACHE = 'tripdog-v3';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll([
+    './', './index.html', './manifest.webmanifest',
+    './assets/market-osaka-allinone.jpg', './assets/market-ryokan.jpg', './assets/market-charter.jpg',
+    './assets/market-pickup.jpg', './assets/market-jeju.jpg', './assets/market-carrier.jpg'
+  ])));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
