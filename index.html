@@ -2027,6 +2027,7 @@ function applyLang() {
   const wcta = document.getElementById('waitlistCta');
   if (wcta) wcta.textContent = t.waitlistCta;
   applyMarketLang();
+  renderAirlines();
   document.querySelectorAll('.airline-item .airline-name').forEach((el, idx) => {
     const a = AIRLINES[idx];
     if (a && AL_EN[a.id]) el.textContent = AL_EN[a.id];
