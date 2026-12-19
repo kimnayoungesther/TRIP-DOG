@@ -303,6 +303,96 @@
     color: var(--ink);
   }
 
+  /* My Dog Profile (STEP 01 top) */
+  .pet-profile {
+    border-color: var(--line-strong);
+    background: linear-gradient(180deg, var(--surface), var(--bg));
+  }
+  .pet-profile-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .pet-eyebrow {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .pet-profile-title {
+    font-size: 18px; font-weight: 800; letter-spacing: -0.03em;
+    margin: 0; line-height: 1.3;
+  }
+  .pet-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pet-field-label {
+    display: block; font-size: 11.5px; font-weight: 600;
+    color: var(--ink-muted); margin-bottom: 6px;
+  }
+  .pet-field-label em { font-style: normal; font-weight: 500; opacity: 0.7; }
+  .pet-weight-input { display: flex; align-items: center; gap: 6px; }
+  .pet-weight-input input { font-weight: 800; font-size: 16px; padding: 9px 10px; }
+  .pet-weight-input span { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+  .pet-weight-range { margin-top: 10px; }
+  .trait-seg { grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 2px; }
+  .trait-seg button { padding: 8px 2px; font-size: 11px; white-space: nowrap; }
+  @media (max-width: 520px) {
+    .trait-seg { grid-template-columns: repeat(3, 1fr); }
+    .pet-profile-title { font-size: 17px; }
+  }
+  .pet-chip-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .pet-live-summary {
+    margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid rgba(255, 77, 40, 0.22);
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap; line-height: 1.5;
+  }
+  .pet-live-summary strong { color: var(--ink); }
+  .pet-context {
+    display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    margin: 0 2px 12px; padding: 8px 12px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line);
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2); line-height: 1.4;
+  }
+  .pet-context .pc-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  .pet-context b { color: var(--ink); }
+  .pet-reco-banner {
+    border: 1px solid var(--line-strong); background: var(--surface);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 14px;
+  }
+  .pet-reco-banner.mode-cargo { border-color: rgba(37, 99, 235, 0.35); }
+  .pet-reco-banner.mode-restricted { border-color: rgba(225, 29, 72, 0.35); }
+  .pet-reco-banner .pr-kicker {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .pet-reco-banner .pr-title {
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    margin-bottom: 4px; line-height: 1.4;
+  }
+  .pet-reco-banner .pr-desc {
+    font-size: 12px; color: var(--ink-muted); line-height: 1.55;
+  }
+  .market-pet-banner {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 14px; border-radius: 12px; margin-bottom: 12px;
+    background: var(--accent-soft); border: 1px solid rgba(255, 77, 40, 0.22);
+    font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.5;
+  }
+  .market-pet-banner b { color: var(--ink); }
+  .m-fit-row { margin-bottom: 7px; }
+  .m-fit-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink-2);
+  }
+  .m-fit-badge.fit { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); color: var(--ink); }
+  .m-fit-badge.note { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08); color: var(--ink); }
+  .m-fit-badge.consult { border-color: rgba(37, 99, 235, 0.35); background: rgba(37, 99, 235, 0.08); color: var(--ink); }
+
   /* Sticky Category Bar (Scroll-Spy) */
   .cat-nav {
     position: sticky;
@@ -898,35 +988,63 @@
     <div class="sec-head">
       <div class="sec-kicker mono">STEP 01 — AI PLANNER</div>
       <h2 class="sec-title" id="secAiTitle">AI 플래너</h2>
-      <p class="sec-desc" id="secAiDesc">내 강아지의 몸무게·견종 특성을 고르고, 여행을 한 줄로 적어보세요. 펫 마켓부터 탑승 판정·검역·케이지까지 한 페이지로 이어집니다.</p>
+      <p class="sec-desc" id="secAiDesc">먼저 내 강아지 정보를 입력하면 AI 플래너와 02 펫 마켓·03 탑승 판정·04 검역·05 케이지까지 모든 단계에 자동 반영됩니다.</p>
     </div>
 
-    <div class="profile-strip">
-      <span class="strip-label">내 강아지</span>
-      <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
-      <button class="chip add" onclick="toggleAddPetForm()">+ 등록</button>
-      <span class="strip-label" style="margin-left:6px">예시</span>
-      <button class="chip" data-preset="small" onclick="applyPreset('small')">소형 4.5kg</button>
-      <button class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">중소형 8kg</button>
-      <button class="chip" data-preset="medium" onclick="applyPreset('medium')">중형 14kg</button>
-      <button class="chip" data-preset="large" onclick="applyPreset('large')">대형 26kg</button>
-    </div>
+    <!-- MY DOG PROFILE → drives 01~05 -->
+    <div class="card pet-profile" id="petProfileCard">
+      <div class="pet-profile-head">
+        <div>
+          <div class="pet-eyebrow mono" id="petProfileEyebrow">MY DOG · 입력하면 아래 모든 단계에 자동 반영</div>
+          <h3 class="pet-profile-title" id="petProfileTitle">🐾 내 강아지 정보</h3>
+        </div>
+        <span class="status-pill" id="petModePill"><span class="s-dot dot-ok"></span>기내 동반 가능</span>
+      </div>
 
-    <div id="addPetForm" class="card" style="display:none; padding:14px; margin-bottom:14px">
-      <div style="display:grid; grid-template-columns:1fr 90px; gap:8px; margin-bottom:8px">
-        <input type="text" id="newPetName" placeholder="강아지 이름 (예: 구름이)">
-        <input type="number" id="newPetWeight" placeholder="kg" step="0.5" min="1" max="45" value="6.5">
+      <div class="pet-form-grid">
+        <label class="pet-field">
+          <span class="pet-field-label" id="petNameLabel">강아지 이름 <em>(선택)</em></span>
+          <input type="text" id="profilePetName" placeholder="예: 배추" maxlength="16" autocomplete="off" oninput="onProfileNameInput()" onchange="onProfileNameCommit()">
+        </label>
+        <label class="pet-field">
+          <span class="pet-field-label" id="petWeightLabel">몸무게 (kg)</span>
+          <div class="pet-weight-input">
+            <input type="number" id="profilePetWeight" min="1.5" max="35" step="0.5" value="8.0" inputmode="decimal" oninput="onProfileWeightInput(this.value, false)" onchange="onProfileWeightInput(this.value, true)">
+            <span class="mono">kg</span>
+          </div>
+        </label>
       </div>
-      <div style="display:flex; gap:8px; align-items:center">
-        <select id="newPetHealth" style="flex:1">
-          <option value="none">특이사항 없음 (일반)</option>
-          <option value="brachy">단두종 (퍼그·프렌치불독·시츄 등)</option>
-          <option value="patella">슬개골 탈구 · 관절 주의</option>
-          <option value="allergy">알러지 · 식이 민감</option>
-          <option value="senior">노령견 · 분리불안 / 멀미</option>
-        </select>
-        <button class="btn-primary" onclick="saveCustomPet()">저장</button>
+
+      <div class="pet-weight-range">
+        <input type="range" id="profilePetWeightRange" min="1.5" max="35" step="0.5" value="8.0" oninput="onProfileWeightRangeInput(this.value)" aria-label="강아지 몸무게">
       </div>
+
+      <div class="pet-field" style="margin-top:12px">
+        <span class="pet-field-label" id="petTraitLabel">견종 특성</span>
+        <div class="seg trait-seg" id="traitChips">
+          <button type="button" class="active" data-trait="none" onclick="selectTrait('none')">일반</button>
+          <button type="button" data-trait="brachy" onclick="selectTrait('brachy')">단두종</button>
+          <button type="button" data-trait="patella" onclick="selectTrait('patella')">슬개골·관절</button>
+          <button type="button" data-trait="allergy" onclick="selectTrait('allergy')">알러지·식이</button>
+          <button type="button" data-trait="senior" onclick="selectTrait('senior')">노령견·불안</button>
+        </div>
+      </div>
+
+      <div class="pet-chip-row">
+        <span class="strip-label" id="presetExampleLabel">예시</span>
+        <button type="button" class="chip" data-preset="small" onclick="applyPreset('small')">소형 4.5kg</button>
+        <button type="button" class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">중소형 8kg</button>
+        <button type="button" class="chip" data-preset="medium" onclick="applyPreset('medium')">중형 14kg</button>
+        <button type="button" class="chip" data-preset="large" onclick="applyPreset('large')">대형 26kg</button>
+      </div>
+
+      <div class="pet-chip-row">
+        <span class="strip-label" id="savedPetLabel">저장된 강아지</span>
+        <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
+        <button type="button" class="chip add" id="savePetBtn" onclick="saveCustomPet()">+ 내 강아지 저장</button>
+      </div>
+
+      <div class="pet-live-summary" id="petLiveSummary"></div>
     </div>
 
     <div class="card" id="aiPlannerCard">
@@ -937,6 +1055,7 @@
       <p class="muted-note">
         반려견 몸무게·견종·목적지를 한 줄로 적으면 기내/위탁 분기, 가능 항공사, 케이지, 검역 일정을 바로 설계합니다.
       </p>
+      <div class="pet-context" id="aiPetContext" style="margin:0 0 10px"></div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px">
         <button class="chip" onclick="fillAiPrompt('4월에 8kg 강아지랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘')">8kg 오사카</button>
         <button class="chip" onclick="fillAiPrompt('15kg 중형견이랑 일본 가려는데 기내 안되면 위탁 수하물로 어떻게 가야 해?')">15kg 위탁 일본</button>
@@ -957,6 +1076,8 @@
       <h2 class="sec-title" id="marketTitle">펫 마켓</h2>
       <p class="sec-desc" id="marketSub">검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.</p>
     </div>
+
+    <div class="market-pet-banner" id="marketPetBanner"></div>
 
     <div class="market" id="marketSection">
       <div class="market-toolbar">
@@ -990,6 +1111,7 @@
       <h2 class="sec-title" id="secBoardTitle">탑승 판정</h2>
       <p class="sec-desc" id="secBoardDesc">위에서 고른 몸무게·견종이 그대로 이어집니다. 국내 항공사 10곳의 기내·위탁 가능 여부와 편도 요금을 확인하세요.</p>
     </div>
+    <div class="pet-context" id="boardPetContext"></div>
     <div class="grid-2">
       <div class="card" id="condCard">
         <div class="card-title">
@@ -1117,6 +1239,7 @@
       <h2 class="sec-title" id="secQuarTitle">검역·서류</h2>
       <p class="sec-desc" id="secQuarDesc">목표 출국일만 넣으면 항체가 검사·신고·임상검사 마감일을 D-Day로 역산합니다. 접종수첩·성적서 사진은 AI가 미리 판독합니다.</p>
     </div>
+    <div class="pet-context" id="quarantinePetContext"></div>
 
     <div class="card">
       <div class="card-title">
@@ -1173,6 +1296,8 @@
       <h2 class="sec-title" id="secGearTitle">케이지·렌탈</h2>
       <p class="sec-desc" id="secGearDesc">기내는 항공사 규격에 맞는 소프트 케이지, 기내 한도를 넘으면 공항 보관소 IATA 하드 켄넬 렌탈 4단계로 이어집니다.</p>
     </div>
+    <div class="pet-context" id="gearPetContext"></div>
+    <div class="pet-reco-banner" id="gearPetRecommend"></div>
 
     <div class="card" id="cargoRentalCard">
       <div class="card-title">
@@ -1441,6 +1566,12 @@ function renderMarket() {
   if (!grid) return;
   const en = currentLang === 'en';
   const list = MARKET_PRODUCTS.filter(p => marketCat === 'all' || p.cat === marketCat);
+  const gridKey = currentLang + '|' + marketCat + '|' + list.map(p => p.id).join(',');
+  if (grid.dataset.gridKey === gridKey && grid.children.length) {
+    updateMarketPetUI();
+    return;
+  }
+  grid.dataset.gridKey = gridKey;
   grid.innerHTML = list.map(p => {
     const title = en ? p.titleEn : p.titleKo;
     const idx = MARKET_PRODUCTS.indexOf(p) + 1;
@@ -1448,13 +1579,14 @@ function renderMarket() {
     const inc = (en ? p.incEn : p.incKo).map(x => `<li>${x}</li>`).join('');
     const tags = (en ? p.tagsEn : p.tagsKo).map(x => `#${x}`).join('&nbsp;&nbsp;');
     return `
-      <article class="m-card${p.featured ? ' featured' : ''}">
+      <article class="m-card${p.featured ? ' featured' : ''}" data-pid="${p.id}">
         <div class="m-media">
           <img src="${p.img}?v=5" data-base="${p.img}" alt="${title}" loading="lazy" decoding="async" onerror="handleMarketImgError(this)">
           <span class="m-badge">${p.badge}</span>
           <span class="m-num mono">${String(idx).padStart(2, '0')} / 0${MARKET_PRODUCTS.length}</span>
         </div>
         <div class="m-body">
+          <div class="m-fit-row"><span class="m-fit-badge" data-fit-badge="${p.id}"></span></div>
           <div class="m-eyebrow">${en ? p.eyebrowEn : p.eyebrowKo}</div>
           <h3 class="m-title">${title}</h3>
           <div class="m-price"><span class="m-price-num mono">${p.price}</span><span class="m-price-unit">${en ? p.unitEn : p.unitKo}</span></div>
@@ -1467,6 +1599,7 @@ function renderMarket() {
         </div>
       </article>`;
   }).join('');
+  updateMarketPetUI();
 }
 
 function handleMarketImgError(img) {
@@ -1628,6 +1761,7 @@ function applyMarketLang() {
 
 let state = {
   preset: localStorage.getItem('td_preset') || 'smallmed',
+  name: localStorage.getItem('td_name') || '',
   weight: parseFloat(localStorage.getItem('td_weight') || '8.0'),
   cageType: localStorage.getItem('td_cageType') || 'soft-light',
   cageW: parseFloat(localStorage.getItem('td_cageW') || '0.8'),
@@ -1642,128 +1776,490 @@ let state = {
 
 function saveKeys(obj) { Object.keys(obj).forEach(k => localStorage.setItem('td_' + k, String(obj[k]))); }
 
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+const PET_I18N = {
+  ko: {
+    eyebrow: 'MY DOG · 입력하면 아래 모든 단계에 자동 반영',
+    title: '🐾 내 강아지 정보',
+    nameLabel: '강아지 이름 <em>(선택)</em>',
+    namePlaceholder: '예: 배추',
+    weightLabel: '몸무게 (kg)',
+    traitLabel: '견종 특성',
+    traits: { none: '일반', brachy: '단두종', patella: '슬개골·관절', allergy: '알러지·식이', senior: '노령견·불안' },
+    presetsLabel: '예시',
+    savedLabel: '저장된 강아지',
+    noSaved: '아직 저장된 강아지가 없어요',
+    saveBtn: '+ 내 강아지 저장',
+    savedBtn: '✓ 저장 완료',
+    presets: ['소형 4.5kg', '중소형 8kg', '중형 14kg', '대형 26kg'],
+    defaultDog: '내 강아지',
+    liveTail: '펫 마켓 · 탑승 판정 · 케이지 추천에 실시간 반영 중',
+    healthOptions: ['특이사항 없음 (일반)', '단두종 (퍼그·프렌치불독·시츄 등)', '슬개골 탈구 · 관절 주의', '알러지 · 식이 민감', '노령견 · 분리불안 / 멀미']
+  },
+  en: {
+    eyebrow: 'MY DOG · DRIVES EVERY STEP BELOW',
+    title: '🐾 My Dog Profile',
+    nameLabel: 'Dog name <em>(optional)</em>',
+    namePlaceholder: 'e.g. Baechu',
+    weightLabel: 'Weight (kg)',
+    traitLabel: 'Breed trait',
+    traits: { none: 'General', brachy: 'Brachycephalic', patella: 'Patella / joint', allergy: 'Allergy / diet', senior: 'Senior / anxiety' },
+    presetsLabel: 'Presets',
+    savedLabel: 'Saved dogs',
+    noSaved: 'No saved dogs yet',
+    saveBtn: '+ Save my dog',
+    savedBtn: '✓ Saved',
+    presets: ['Small 4.5kg', 'Med-Small 8kg', 'Medium 14kg', 'Large 26kg'],
+    defaultDog: 'My Dog',
+    liveTail: 'Live across Pet Market · Boarding Check · Crate',
+    healthOptions: ['No special notes (General)', 'Brachycephalic (Pug, French Bulldog, Shih Tzu, etc.)', 'Patella luxation · joint care', 'Allergy · diet sensitive', 'Senior · separation anxiety / motion sickness']
+  }
+};
+function petI18n() { return PET_I18N[currentLang === 'en' ? 'en' : 'ko']; }
+
+const TRAIT_LABELS = {
+  none: { ko: '일반', en: 'General' },
+  brachy: { ko: '단두종', en: 'Brachycephalic' },
+  patella: { ko: '슬개골·관절 주의', en: 'Patella / joint care' },
+  allergy: { ko: '알러지·식이민감', en: 'Allergy / diet' },
+  senior: { ko: '노령견·분리불안', en: 'Senior / anxiety' }
+};
+function traitLabel(health) { const t = TRAIT_LABELS[health] || TRAIT_LABELS.none; return currentLang === 'en' ? t.en : t.ko; }
+
+function getDogDisplayName() {
+  const n = (state.name || '').trim();
+  if (n) return n;
+  return currentLang === 'en' ? 'My Dog' : '내 강아지';
+}
+
+function kennelSizeForWeight(w) {
+  if (w > 22) return { code: 'XL', range: '22~35kg' };
+  if (w > 14) return { code: 'L', range: '14~22kg' };
+  if (w > 8) return { code: 'M', range: '8~14kg' };
+  return { code: 'S', range: '~8kg' };
+}
+
+function getDogTravelMode() {
+  const total = +(state.weight + state.cageW).toFixed(1);
+  if (total <= 10.0 && state.cageType !== 'hard') return 'cabin';
+  if (state.health === 'brachy' && total > 10.0) return 'restricted';
+  return 'cargo';
+}
+
+function getModeLabel(mode) {
+  const en = currentLang === 'en';
+  if (mode === 'cabin') return en ? 'Cabin OK' : '기내 동반 가능';
+  if (mode === 'restricted') return en ? 'Brachycephalic cargo restricted' : '단두종 위탁 제한';
+  return en ? 'Switch to cargo hold' : '위탁 수하물 전환';
+}
+
+function getCageShort(mode) {
+  const en = currentLang === 'en';
+  if (mode === 'cabin') return en ? 'cabin soft carrier' : '기내 소프트 케이지';
+  if (mode === 'restricted') return en ? 'specialist consult' : '전문 운송 상담';
+  const size = kennelSizeForWeight(state.weight);
+  return en ? `cargo hard kennel ${size.code}` : `위탁 하드 켄넬 ${size.code}호`;
+}
+
+function getMarketFit(p) {
+  const en = currentLang === 'en';
+  const w = state.weight;
+  const mode = getDogTravelMode();
+  let level = 'fit', ko = '적합', enT = 'Fit';
+  switch (p.id) {
+    case 'osaka-allinone':
+      if (mode === 'cabin' && w <= 8) { level = 'fit'; ko = '적합 · 기내 8kg 이내'; enT = 'Fit · cabin ≤8kg'; }
+      else if (mode === 'cabin' && w <= 10) { level = 'note'; ko = '참고 · 기내 8kg 초과'; enT = 'Note · over 8kg cabin'; }
+      else { level = 'consult'; ko = '참고 · 위탁/차량 상담'; enT = 'Note · cargo/van consult'; }
+      break;
+    case 'ryokan-stay':
+      if (w <= 10) { level = 'fit'; ko = '적합 · 10kg 이내'; enT = 'Fit · up to 10kg'; }
+      else { level = 'note'; ko = '참고 · 중형견 별도 룸'; enT = 'Note · medium dog separate room'; }
+      break;
+    case 'kyoto-charter':
+    case 'jeju-gimpo':
+      level = 'fit'; ko = '적합 · 체중 제한 없음'; enT = 'Fit · no weight limit'; break;
+    case 'kix-pickup':
+      level = 'fit'; ko = '적합 · 기내·위탁 모두 가능'; enT = 'Fit · cabin or cargo pickup'; break;
+    case 'cabin-quarantine-kit':
+      if (mode === 'cabin') { level = 'fit'; ko = '적합 · 기내 소프트 케이지'; enT = 'Fit · cabin soft carrier'; }
+      else { level = 'note'; ko = '참고 · 위탁 하드 켄넬 별도'; enT = 'Note · hard kennel needed'; }
+      break;
+  }
+  return { level, text: en ? enT : ko };
+}
+
+function updateMarketPetUI() {
+  const en = currentLang === 'en';
+  const dog = getDogDisplayName();
+  const wTxt = state.weight.toFixed(1);
+  const mode = getDogTravelMode();
+  const trait = traitLabel(state.health);
+  const banner = document.getElementById('marketPetBanner');
+  if (banner) {
+    const tail = mode === 'cabin'
+      ? (en ? 'Prioritizing cabin-friendly products.' : '기내 동반 가능 상품을 우선 표시합니다.')
+      : mode === 'restricted'
+        ? (en ? 'Cargo restricted for brachycephalic dogs — prioritizing private van & stay options.' : '단두종 위탁 제한으로 전용차량·숙소 상품을 우선 표시합니다.')
+        : (en ? 'Over the cabin limit — prioritizing cargo-friendly & private van options.' : '기내 한도 초과로 위탁·전용차량 상품을 우선 표시합니다.');
+    banner.innerHTML = `<span aria-hidden="true">🐾</span><span><b>${escapeHtml(dog)} (${wTxt}kg${state.health !== 'none' ? ' · ' + trait : ''})</b>${en ? ' — ' : ' 기준 · '}${tail}</span>`;
+  }
+  document.querySelectorAll('#marketGrid .m-card').forEach(card => {
+    const p = MARKET_PRODUCTS.find(x => x.id === card.dataset.pid);
+    if (!p) return;
+    const fit = getMarketFit(p);
+    card.style.order = fit.level === 'fit' ? '0' : (fit.level === 'note' ? '1' : '2');
+    card.classList.toggle('pet-fit', fit.level === 'fit');
+    const badge = card.querySelector('[data-fit-badge]');
+    if (badge) {
+      badge.className = 'm-fit-badge ' + fit.level;
+      badge.textContent = '🐾 ' + fit.text;
+    }
+  });
+}
+
+function localizePetStatic() {
+  const t = petI18n();
+  const setHtml = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
+  const setTxt = (id, tx) => { const el = document.getElementById(id); if (el) el.textContent = tx; };
+  setTxt('petProfileEyebrow', t.eyebrow);
+  setTxt('petProfileTitle', t.title);
+  setHtml('petNameLabel', t.nameLabel);
+  setTxt('petWeightLabel', t.weightLabel);
+  setTxt('petTraitLabel', t.traitLabel);
+  setTxt('presetExampleLabel', t.presetsLabel);
+  setTxt('savedPetLabel', t.savedLabel);
+  setTxt('savePetBtn', t.saveBtn);
+  const nm = document.getElementById('profilePetName');
+  if (nm) nm.placeholder = t.namePlaceholder;
+  document.querySelectorAll('#traitChips button').forEach(b => { if (t.traits[b.dataset.trait]) b.textContent = t.traits[b.dataset.trait]; });
+  ['small', 'smallmed', 'medium', 'large'].forEach((k, i) => {
+    const b = document.querySelector(`.chip[data-preset="${k}"]`);
+    if (b) b.textContent = t.presets[i];
+  });
+  const noSaved = document.getElementById('noSavedPet');
+  if (noSaved) noSaved.textContent = t.noSaved;
+  const hs = document.getElementById('healthSelect');
+  if (hs) Array.from(hs.options).forEach((o, i) => { if (t.healthOptions[i]) o.textContent = t.healthOptions[i]; });
+}
+
+function renderPetProfileUI() {
+  const en = currentLang === 'en';
+  const dog = getDogDisplayName();
+  const wTxt = state.weight.toFixed(1);
+  const trait = traitLabel(state.health);
+  const mode = getDogTravelMode();
+  const modeLabel = getModeLabel(mode);
+  const cageShort = getCageShort(mode);
+  const t = petI18n();
+  const nameEl = document.getElementById('profilePetName');
+  const wEl = document.getElementById('profilePetWeight');
+  const rangeEl = document.getElementById('profilePetWeightRange');
+  if (nameEl && document.activeElement !== nameEl) nameEl.value = state.name || '';
+  if (wEl && document.activeElement !== wEl) wEl.value = wTxt;
+  if (rangeEl) rangeEl.value = state.weight;
+  document.querySelectorAll('#traitChips button').forEach(b => b.classList.toggle('active', b.dataset.trait === state.health));
+  document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === state.preset));
+  const pill = document.getElementById('petModePill');
+  if (pill) {
+    const dot = mode === 'cabin' ? 'dot-ok' : (mode === 'cargo' ? 'dot-cargo' : 'dot-no');
+    pill.innerHTML = `<span class="s-dot ${dot}"></span>${modeLabel}`;
+  }
+  const sum = document.getElementById('petLiveSummary');
+  if (sum) {
+    sum.innerHTML = `<span aria-hidden="true">🐾</span><span><strong>${escapeHtml(dog)} · ${wTxt}kg · ${trait}</strong> → ${modeLabel} · ${t.liveTail}</span>`;
+  }
+  const base = `🐾 <b>${escapeHtml(dog)}</b> · ${wTxt}kg · ${trait}`;
+  const ctx = {
+    aiPetContext: `${base} — ${modeLabel}`,
+    boardPetContext: `${base} — ${modeLabel}`,
+    quarantinePetContext: en ? `${base} — ${modeLabel} · crate: ${cageShort}` : `${base} — ${modeLabel} · 케이지: ${cageShort}`,
+    gearPetContext: `${base} — ${modeLabel}`
+  };
+  Object.keys(ctx).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = `<span class="pc-dot"></span><span>${ctx[id]}</span>`;
+  });
+}
+
 function getCustomPets() {
   try { return JSON.parse(localStorage.getItem('td_customPets') || '[]'); }
   catch (e) { return []; }
 }
 
-function toggleAddPetForm() {
-  const f = document.getElementById('addPetForm');
-  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+function findMatchingPetId() {
+  const name = (state.name || '').trim();
+  const pet = getCustomPets().find(p => name && p.name === name && Math.abs(p.weight - state.weight) < 0.01 && (p.health || 'none') === state.health);
+  return pet ? pet.id : null;
+}
+
+function presetNameForWeight(w) {
+  if (Math.abs(w - 4.5) < 0.01) return 'small';
+  if (Math.abs(w - 8.0) < 0.01) return 'smallmed';
+  if (Math.abs(w - 14.0) < 0.01) return 'medium';
+  if (Math.abs(w - 26.0) < 0.01) return 'large';
+  return 'custom';
+}
+
+function reconcilePetSelection() {
+  state.preset = findMatchingPetId() || presetNameForWeight(state.weight);
+}
+
+function applyAutoCageForWeight(w) {
+  if (w > 9.2) {
+    let dims = [52, 71, 55];
+    if (w > 22) dims = [63, 91, 69];
+    else if (w > 14) dims = [58, 80, 62];
+    state.dimW = dims[0]; state.dimL = dims[1]; state.dimH = dims[2];
+    setCageTypeProgrammatic('hard', 3.5);
+  } else {
+    if (w <= 4.5) { state.dimW = 32; state.dimL = 42; state.dimH = 19; }
+    else { state.dimW = 35; state.dimL = 44; state.dimH = 23; }
+    setCageTypeProgrammatic('soft-light', 0.8);
+  }
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+  setVal('dimW', state.dimW); setVal('dimL', state.dimL); setVal('dimH', state.dimH);
+}
+
+function setDogWeight(raw) {
+  let v = parseFloat(raw);
+  if (!isFinite(v)) return;
+  v = Math.max(1.5, Math.min(35, Math.round(v * 10) / 10));
+  state.weight = v;
+  applyAutoCageForWeight(v);
+  reconcilePetSelection();
+  const pw = document.getElementById('petWeight');
+  if (pw) pw.value = v;
+  saveKeys({ weight: state.weight, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW, preset: state.preset });
+  renderAll();
+  syncAiFromProfile(true);
+}
+
+function refreshDogLinkedUI() {
+  renderPetProfileUI();
+  updateMarketPetUI();
+  renderGearRecommendation();
+}
+
+function onProfileNameInput() {
+  const el = document.getElementById('profilePetName');
+  state.name = el ? el.value.slice(0, 16) : '';
+  saveKeys({ name: state.name });
+  reconcilePetSelection();
+  refreshDogLinkedUI();
+  applyAiDefaultPrompt(false);
+}
+
+function onProfileNameCommit() {
+  const el = document.getElementById('profilePetName');
+  state.name = el ? el.value.trim() : '';
+  if (el) el.value = state.name;
+  saveKeys({ name: state.name });
+  reconcilePetSelection();
+  refreshDogLinkedUI();
+  syncAiFromProfile(true);
+}
+
+function onProfileWeightInput(raw, isCommit) {
+  const v = parseFloat(raw);
+  if (!isFinite(v)) return;
+  if (!isCommit && (v < 1.5 || v > 35)) return;
+  setDogWeight(v);
+  if (isCommit) {
+    const el = document.getElementById('profilePetWeight');
+    if (el) el.value = state.weight.toFixed(1);
+  }
+}
+
+function onProfileWeightRangeInput(raw) {
+  setDogWeight(parseFloat(raw));
+}
+
+function selectTrait(trait) {
+  if (!TRAIT_LABELS[trait]) return;
+  state.health = trait;
+  const hs = document.getElementById('healthSelect');
+  if (hs) hs.value = trait;
+  reconcilePetSelection();
+  saveKeys({ health: state.health, preset: state.preset });
+  renderAll();
+  syncAiFromProfile(true);
 }
 
 function saveCustomPet() {
-  const name = document.getElementById('newPetName').value.trim();
-  const weight = parseFloat(document.getElementById('newPetWeight').value || '0');
-  const health = document.getElementById('newPetHealth').value;
-  if (!name || !weight || weight <= 0) return;
+  const nameEl = document.getElementById('profilePetName');
+  const raw = nameEl ? nameEl.value.trim() : '';
+  const t = petI18n();
+  const name = raw || t.defaultDog;
   const list = getCustomPets();
-  const id = 'pet_' + Date.now();
-  list.push({ id, name, weight, health });
+  let pet = list.find(p => p.name === name);
+  if (pet) { pet.weight = state.weight; pet.health = state.health; }
+  else { pet = { id: 'pet_' + Date.now(), name, weight: state.weight, health: state.health }; list.push(pet); }
   localStorage.setItem('td_customPets', JSON.stringify(list));
-  document.getElementById('newPetName').value = '';
-  document.getElementById('addPetForm').style.display = 'none';
+  state.name = name;
+  state.preset = pet.id;
+  if (nameEl) nameEl.value = name;
+  saveKeys({ name: state.name, preset: state.preset });
   renderCustomPets();
-  selectCustomPet(id);
+  refreshDogLinkedUI();
+  const btn = document.getElementById('savePetBtn');
+  if (btn) {
+    btn.textContent = t.savedBtn;
+    clearTimeout(saveCustomPet._timer);
+    saveCustomPet._timer = setTimeout(() => {
+      const b = document.getElementById('savePetBtn');
+      if (b) b.textContent = petI18n().saveBtn;
+    }, 1600);
+  }
+  syncAiFromProfile(true);
 }
 
 function deleteCustomPet(id, ev) {
   ev.stopPropagation();
   localStorage.setItem('td_customPets', JSON.stringify(getCustomPets().filter(p => p.id !== id)));
+  if (state.preset === id) { reconcilePetSelection(); saveKeys({ preset: state.preset }); }
   renderCustomPets();
+  renderPetProfileUI();
 }
 
 function selectCustomPet(id) {
   const pet = getCustomPets().find(p => p.id === id);
   if (!pet) return;
-  state.preset = id; state.weight = pet.weight; state.health = pet.health || 'none';
-  if (pet.weight > 9.2) { state.dimW = 52; state.dimL = 71; state.dimH = 55; setCageTypeProgrammatic('hard', 3.5); }
-  else { state.dimW = 35; state.dimL = 44; state.dimH = 23; setCageTypeProgrammatic('soft-light', 0.8); }
-  document.getElementById('petWeight').value = state.weight;
-  document.getElementById('dimW').value = state.dimW;
-  document.getElementById('dimL').value = state.dimL;
-  document.getElementById('dimH').value = state.dimH;
-  document.getElementById('healthSelect').value = state.health;
-  document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === id));
-  saveKeys({ preset: state.preset, weight: state.weight, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
+  state.preset = id;
+  state.name = pet.name;
+  state.weight = pet.weight;
+  state.health = pet.health || 'none';
+  applyAutoCageForWeight(pet.weight);
+  const pw = document.getElementById('petWeight'); if (pw) pw.value = state.weight;
+  const hs = document.getElementById('healthSelect'); if (hs) hs.value = state.health;
+  saveKeys({ preset: state.preset, name: state.name, weight: state.weight, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
   renderAll();
+  syncAiFromProfile(true);
 }
 
 function renderCustomPets() {
   const wrap = document.getElementById('customPetChips');
   if (!wrap) return;
+  const list = getCustomPets();
+  if (!list.length) {
+    wrap.innerHTML = `<span class="muted-note" id="noSavedPet" style="margin:0; font-size:11.5px">${escapeHtml(petI18n().noSaved)}</span>`;
+    return;
+  }
   wrap.innerHTML = '';
-  getCustomPets().forEach(p => {
+  list.forEach(p => {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'chip' + (state.preset === p.id ? ' active' : '');
     btn.dataset.preset = p.id;
     btn.onclick = () => selectCustomPet(p.id);
-    btn.innerHTML = `${p.name} · ${p.weight}kg <span onclick="deleteCustomPet('${p.id}', event)" style="margin-left:4px; opacity:0.55">×</span>`;
+    btn.innerHTML = `${escapeHtml(p.name)} · ${p.weight}kg <span onclick="deleteCustomPet('${p.id}', event)" style="margin-left:4px; opacity:0.55">×</span>`;
     wrap.appendChild(btn);
   });
+}
+
+let lastAutoAiPrompt = '';
+function buildAiDefaultPrompt() {
+  const wTxt = state.weight.toFixed(1).replace(/\.0$/, '');
+  const name = (state.name || '').trim();
+  if (currentLang === 'en') {
+    const traits = { none: '', brachy: 'brachycephalic ', patella: 'patella-care ', allergy: 'allergy-prone ', senior: 'senior ' };
+    const tr = traits[state.health] || '';
+    return `In April, I'm flying to Osaka with my ${name ? name + ' ' : ''}${wTxt}kg ${tr}dog — which airlines allow cabin and what crate do I need?`;
+  }
+  const traits = { none: '', brachy: '단두종 ', patella: '슬개골 주의 ', allergy: '알러지 있는 ', senior: '노령견 ' };
+  const tr = traits[state.health] || '';
+  return `4월에 ${name ? name + ' ' : ''}${wTxt}kg ${tr}강아지랑 오사카 여행 가려는데 기내 탑승 가능한 항공사랑 케이지 알려줘`;
+}
+function applyAiDefaultPrompt(force) {
+  const el = document.getElementById('aiPromptInput');
+  if (!el) return;
+  if (document.activeElement === el && !force) return;
+  const cur = el.value.trim();
+  if (force || !cur || cur === lastAutoAiPrompt) {
+    el.value = buildAiDefaultPrompt();
+    lastAutoAiPrompt = el.value;
+  }
+}
+function syncAiFromProfile(run) {
+  applyAiDefaultPrompt(true);
+  if (run) runAiPlanner();
 }
 
 function fillAiPrompt(txt) { document.getElementById('aiPromptInput').value = txt; runAiPlanner(); }
 
 function runAiPlanner() {
-  const text = document.getElementById('aiPromptInput').value.trim();
+  const el = document.getElementById('aiPromptInput');
+  if (!el) return;
+  const text = el.value.trim();
   if (!text) return;
+  const en = currentLang === 'en';
   const wMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:kg|킬로|키로)/i);
   const w = wMatch ? Math.min(35, Math.max(1.5, parseFloat(wMatch[1]))) : state.weight;
-  let route = 'jp', routeLabel = '일본 (오사카·도쿄 등)';
-  if (/제주|국내|김포|부산/.test(text)) { route = 'dom'; routeLabel = '국내선 (제주 등)'; }
-  else if (/방콕|다낭|태국|베트남|동남아/.test(text)) { route = 'sea'; routeLabel = '동남아'; }
-  let health = 'none', healthLabel = '일반 견종';
-  if (/단두|퍼그|프렌치|불독|시츄/.test(text)) { health = 'brachy'; healthLabel = '단두종 (위탁 제한)'; }
-  else if (/슬개골|관절/.test(text)) { health = 'patella'; healthLabel = '슬개골·관절 주의'; }
-  else if (/알러지|식이/.test(text)) { health = 'allergy'; healthLabel = '알러지·식이민감'; }
+  let route = 'jp';
+  let routeLabel = en ? 'Japan (Osaka · Tokyo, etc.)' : '일본 (오사카·도쿄 등)';
+  if (/제주|국내|김포|부산|jeju|domestic|gimpo|busan/i.test(text)) { route = 'dom'; routeLabel = en ? 'Domestic (Jeju, etc.)' : '국내선 (제주 등)'; }
+  else if (/방콕|다낭|태국|베트남|동남아|bangkok|da nang|thai|vietnam|southeast/i.test(text)) { route = 'sea'; routeLabel = en ? 'Southeast Asia' : '동남아'; }
+  let health = state.health || 'none';
+  const healthLabels = {
+    none: en ? 'General breed' : '일반 견종',
+    brachy: en ? 'Brachycephalic (cargo restricted)' : '단두종 (위탁 제한)',
+    patella: en ? 'Patella / joint care' : '슬개골·관절 주의',
+    allergy: en ? 'Allergy / diet sensitive' : '알러지·식이민감',
+    senior: en ? 'Senior / separation anxiety' : '노령견·분리불안'
+  };
+  if (/단두|퍼그|프렌치|불독|시츄|brachy|pug|frenchie|bulldog|shih/i.test(text)) health = 'brachy';
+  else if (/슬개골|관절|patella|joint/i.test(text)) health = 'patella';
+  else if (/알러지|식이|allerg|diet/i.test(text)) health = 'allergy';
+  else if (/노령|시니어|분리불안|멀미|senior|anxiety/i.test(text)) health = 'senior';
+  const healthLabel = healthLabels[health] || healthLabels.none;
 
   const totalSoft = +(w + 0.8).toFixed(1);
   let track = '', dot = 'dot-ok', airlines = '', gear = '';
   if (totalSoft <= 10.0) {
-    track = '기내 동반 추천';
-    if (totalSoft <= 7.0) airlines = '전 항공사 10곳 기내 가능';
-    else if (totalSoft <= 9.0) airlines = '에어로케이·제주·진에어·에어부산 등 (7kg FSC 제외)';
-    else airlines = '에어로케이 (10kg 이내 유일)';
-    gear = '초경량 소프트 케이지 (0.8kg, 높이 23cm 이내)';
+    track = en ? 'Cabin recommended' : '기내 동반 추천';
+    if (totalSoft <= 7.0) airlines = en ? 'All 10 carriers · cabin OK' : '전 항공사 10곳 기내 가능';
+    else if (totalSoft <= 9.0) airlines = en ? 'Aero K, Jeju Air, Jin Air, Air Busan, etc. (excl. 7kg FSC)' : '에어로케이·제주·진에어·에어부산 등 (7kg FSC 제외)';
+    else airlines = en ? 'Aero K only (up to 10kg)' : '에어로케이 (10kg 이내 유일)';
+    gear = en ? 'Ultralight soft carrier (0.8kg, height ≤23cm)' : '초경량 소프트 케이지 (0.8kg, 높이 23cm 이내)';
   } else if (health === 'brachy') {
-    track = '일반 위탁 제한'; dot = 'dot-no';
-    airlines = '단두종 + 기내 초과로 일반 위탁 불가';
-    gear = '전문 반려동물 항공 운송 상담 필요';
+    track = en ? 'Cargo restricted' : '일반 위탁 제한'; dot = 'dot-no';
+    airlines = en ? 'Cargo not allowed for brachycephalic dogs over the cabin limit' : '단두종 + 기내 초과로 일반 위탁 불가';
+    gear = en ? 'Consult a specialized pet air transport service' : '전문 반려동물 항공 운송 상담 필요';
   } else {
-    track = '위탁 수하물 전환'; dot = 'dot-cargo';
-    airlines = route === 'dom' ? '대한항공·아시아나·진에어(B777)·에어부산' : '대한항공·아시아나·에어프레미아·진에어(B777)';
-    gear = '공항 보관소 IATA 하드 켄넬 렌탈 (M~XL호)';
+    track = en ? 'Switch to cargo hold' : '위탁 수하물 전환'; dot = 'dot-cargo';
+    if (route === 'dom') airlines = en ? 'Korean Air, Asiana, Jin Air (B777), Air Busan' : '대한항공·아시아나·진에어(B777)·에어부산';
+    else airlines = en ? 'Korean Air, Asiana, Air Premia, Jin Air (B777)' : '대한항공·아시아나·에어프레미아·진에어(B777)';
+    gear = en ? 'Airport storage IATA hard kennel rental (M–XL)' : '공항 보관소 IATA 하드 켄넬 렌탈 (M~XL호)';
   }
 
   const box = document.getElementById('aiPlanResult');
   box.style.display = 'block';
   box.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px">
-      <strong style="font-size:13.5px">설계 결과</strong>
+      <strong style="font-size:13.5px">${en ? 'Plan result' : '설계 결과'}</strong>
       <span class="status-pill"><span class="s-dot ${dot}"></span>${track}</span>
     </div>
     <div class="ai-kv">
-      <div class="ai-kv-item"><div class="k">인식된 조건</div><div class="v">${w.toFixed(1)}kg · ${routeLabel}</div></div>
-      <div class="ai-kv-item"><div class="k">특성</div><div class="v">${healthLabel}</div></div>
-      <div class="ai-kv-item"><div class="k">매칭 항공사</div><div class="v">${airlines}</div></div>
-      <div class="ai-kv-item"><div class="k">추천 케이지</div><div class="v">${gear}</div></div>
+      <div class="ai-kv-item"><div class="k">${en ? 'Recognized' : '인식된 조건'}</div><div class="v">${w.toFixed(1)}kg · ${routeLabel}</div></div>
+      <div class="ai-kv-item"><div class="k">${en ? 'Trait' : '특성'}</div><div class="v">${healthLabel}</div></div>
+      <div class="ai-kv-item"><div class="k">${en ? 'Airlines' : '매칭 항공사'}</div><div class="v">${airlines}</div></div>
+      <div class="ai-kv-item"><div class="k">${en ? 'Crate' : '추천 케이지'}</div><div class="v">${gear}</div></div>
     </div>
-    <button class="btn-primary" style="width:100%" onclick="applyAiToBoard(${w}, '${route}', '${health}')">탑승 판정에 바로 적용하기 →</button>
+    <button class="btn-primary" style="width:100%" onclick="applyAiToBoard(${w}, '${route}', '${health}')">${en ? 'Apply to Boarding Check →' : '탑승 판정에 바로 적용하기 →'}</button>
   `;
 }
 
 function applyAiToBoard(w, route, health) {
   state.weight = w; state.route = route; state.health = health;
-  if (w > 9.2) { state.dimW = 52; state.dimL = 71; state.dimH = 55; setCageTypeProgrammatic('hard', 3.5); }
-  else { state.dimW = 35; state.dimL = 44; state.dimH = 23; setCageTypeProgrammatic('soft-light', 0.8); }
-  document.getElementById('petWeight').value = state.weight;
-  document.getElementById('dimW').value = state.dimW;
-  document.getElementById('dimL').value = state.dimL;
-  document.getElementById('dimH').value = state.dimH;
-  document.getElementById('routeSelect').value = state.route;
-  document.getElementById('healthSelect').value = state.health;
-  saveKeys({ weight: state.weight, route: state.route, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
+  applyAutoCageForWeight(w);
+  reconcilePetSelection();
+  const pw = document.getElementById('petWeight'); if (pw) pw.value = state.weight;
+  const rs = document.getElementById('routeSelect'); if (rs) rs.value = state.route;
+  const hs = document.getElementById('healthSelect'); if (hs) hs.value = state.health;
+  saveKeys({ weight: state.weight, route: state.route, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW, preset: state.preset });
   renderAll();
   scrollToSection('sec-board');
 }
@@ -1798,13 +2294,16 @@ function applyPreset(name) {
   else if (name === 'small') { state.weight = 4.5; state.dimW = 32; state.dimL = 42; state.dimH = 19; setCageTypeProgrammatic('soft-light', 0.8); }
   else if (name === 'medium') { state.weight = 14.0; state.dimW = 52; state.dimL = 71; state.dimH = 55; setCageTypeProgrammatic('hard', 3.5); }
   else if (name === 'large') { state.weight = 26.0; state.dimW = 63; state.dimL = 91; state.dimH = 69; setCageTypeProgrammatic('hard', 3.5); }
-  document.getElementById('petWeight').value = state.weight;
+  const pw = document.getElementById('petWeight'); if (pw) pw.value = state.weight;
+  const wl = document.getElementById('profilePetWeight'); if (wl) wl.value = state.weight.toFixed(1);
+  const rl = document.getElementById('profilePetWeightRange'); if (rl) rl.value = state.weight;
   document.getElementById('dimW').value = state.dimW;
   document.getElementById('dimL').value = state.dimL;
   document.getElementById('dimH').value = state.dimH;
   document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === name));
   saveKeys({ preset: state.preset, weight: state.weight, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
   renderAll();
+  syncAiFromProfile(true);
 }
 
 function setCageTypeProgrammatic(type, w) {
@@ -1827,8 +2326,10 @@ function onInputChange() {
   state.dimH = parseInt(document.getElementById('dimH').value || '23', 10);
   state.health = document.getElementById('healthSelect').value;
   state.route = document.getElementById('routeSelect').value;
-  saveKeys({ weight: state.weight, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, health: state.health, route: state.route });
+  reconcilePetSelection();
+  saveKeys({ weight: state.weight, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, health: state.health, route: state.route, preset: state.preset });
   renderAll();
+  syncAiFromProfile(true);
 }
 
 function onDestChange() { state.dest = document.getElementById('destSelect').value; saveKeys({ dest: state.dest }); renderQuarantine(); }
@@ -2026,11 +2527,43 @@ function renderQuarantine() {
   document.getElementById('qProgress').textContent = `${doneCount}/${items.length}`;
 }
 
+function renderGearRecommendation() {
+  const el = document.getElementById('gearPetRecommend');
+  if (!el) return;
+  const en = currentLang === 'en';
+  const dog = getDogDisplayName();
+  const wText = state.weight.toFixed(1);
+  const mode = getDogTravelMode();
+  const size = kennelSizeForWeight(state.weight);
+  el.classList.remove('mode-cabin', 'mode-cargo', 'mode-restricted');
+  if (mode === 'cabin') {
+    el.classList.add('mode-cabin');
+    el.innerHTML = en
+      ? `<div class="pr-kicker mono">CRATE MATCH</div><div class="pr-title">🐾 ${escapeHtml(dog)} (${wText}kg) · Cabin soft carrier recommended</div><div class="pr-desc">Prepare an ultralight soft carrier (0.8kg · height ${state.dimH}cm). Airport hard-kennel rental is only needed if you exceed the cabin limit.</div>`
+      : `<div class="pr-kicker mono">CRATE MATCH</div><div class="pr-title">🐾 ${escapeHtml(dog)} (${wText}kg) 기준 · 기내 소프트 케이지 추천</div><div class="pr-desc">초경량 소프트 케이지(0.8kg · 높이 ${state.dimH}cm)로 기내 동반을 준비하세요. 아래 하드 켄넬 렌탈은 기내 한도 초과 시에만 이용합니다.</div>`;
+  } else if (mode === 'restricted') {
+    el.classList.add('mode-restricted');
+    el.innerHTML = en
+      ? `<div class="pr-kicker mono">CRATE MATCH</div><div class="pr-title">🐾 ${escapeHtml(dog)} (${wText}kg · brachycephalic) · Cargo restricted</div><div class="pr-desc">Brachycephalic dogs cannot fly in the cargo hold once over the cabin limit. Fit the cabin limits (weight & height) or consult a specialized pet air transport service.</div>`
+      : `<div class="pr-kicker mono">CRATE MATCH</div><div class="pr-title">🐾 ${escapeHtml(dog)} (${wText}kg · 단두종) 기준 · 위탁 제한</div><div class="pr-desc">단두종은 기내 한도를 넘으면 일반 화물칸 위탁이 불가합니다. 기내 동반 기준(몸무게·높이)을 맞추거나 전문 반려동물 항공 운송 상담이 필요합니다.</div>`;
+  } else {
+    el.classList.add('mode-cargo');
+    el.innerHTML = en
+      ? `<div class="pr-kicker mono">CRATE MATCH</div><div class="pr-title">🐾 ${escapeHtml(dog)} (${wText}kg) · Cargo hard kennel ${size.code} recommended</div><div class="pr-desc">Over the cabin limit (10kg incl. soft carrier) — switching to the cargo hold. Reserve an IATA hard kennel size ${size.code} (${size.range}) at the airport storage.</div>`
+      : `<div class="pr-kicker mono">CRATE MATCH</div><div class="pr-title">🐾 ${escapeHtml(dog)} (${wText}kg) 기준 · 위탁 하드 켄넬 ${size.code}호 추천</div><div class="pr-desc">기내 한도(소프트 0.8kg 포함 10kg)를 넘어 화물칸 위탁으로 전환됩니다. 공항 보관소에서 IATA 하드 켄넬 ${size.code}호(${size.range})를 예약하세요.</div>`;
+  }
+}
+
 function renderGear() {
   const w = state.weight;
-  let kSize = 'S (~8kg)';
-  if (w > 22) kSize = 'XL (22~35kg)'; else if (w > 14) kSize = 'L (14~22kg)'; else if (w > 8) kSize = 'M (8~14kg)';
-  document.getElementById('kennelSizeBadge').innerHTML = `<span class="s-dot dot-cargo"></span>추천 ${kSize}`;
+  const size = kennelSizeForWeight(w);
+  const mode = getDogTravelMode();
+  const en = currentLang === 'en';
+  let badgeHtml;
+  if (mode === 'cabin') badgeHtml = `<span class="s-dot dot-ok"></span>${en ? 'Cabin soft carrier' : '기내 소프트 추천'}`;
+  else if (mode === 'restricted') badgeHtml = `<span class="s-dot dot-no"></span>${en ? 'Cargo restricted' : '위탁 제한'}`;
+  else badgeHtml = `<span class="s-dot dot-cargo"></span>${en ? `Hard kennel ${size.code} (${size.range})` : `추천 하드 켄넬 ${size.code}호 (${size.range})`}`;
+  document.getElementById('kennelSizeBadge').innerHTML = badgeHtml;
   document.getElementById('myHeightLabel').textContent = `${state.dimH} cm`;
 
   const isSoft = state.cageType !== 'hard';
@@ -2059,6 +2592,7 @@ function renderGear() {
     list.appendChild(row);
   });
   document.getElementById('gProgress').textContent = `${doneCount}/${GEAR_ITEMS.length}`;
+  renderGearRecommendation();
 }
 
 function renderBiz() {
@@ -2080,10 +2614,12 @@ function renderBiz() {
 function saveBizNotes() { localStorage.setItem('td_bizNotes', document.getElementById('bizNotes').value); }
 
 function renderAll() {
+  renderPetProfileUI();
   renderAirlines();
   renderQuarantine();
   renderGear();
   renderBiz();
+  updateMarketPetUI();
   if (typeof currentLang !== 'undefined' && currentLang === 'en') applyLang();
 }
 
@@ -2099,7 +2635,7 @@ const I18N_EN = {
   myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
   cats: ['AI Planner', 'Pet Market', 'Flight Check', 'Quarantine & Docs', 'Crate & Rental'],
   secAiTitle: 'AI Planner',
-  secAiDesc: 'Pick your dog’s weight and traits, then describe the trip in one line. Pet market, boarding check, quarantine and crate flow on one page.',
+  secAiDesc: 'Enter your dog’s weight and traits first — the AI planner and steps 02 Pet Market, 03 Boarding Check, 04 Quarantine and 05 Crate all update instantly.',
   secBoardTitle: 'Boarding Check',
   secBoardDesc: 'Your dog’s weight and traits carry over from above. Check cabin or cargo options and one-way fees across 10 Korean carriers.',
   secQuarTitle: 'Quarantine & Docs',
@@ -2137,6 +2673,8 @@ function toggleLang() {
   localStorage.setItem('td_lang', currentLang);
   if (currentLang === 'ko') { location.reload(); return; }
   applyLang();
+  const box = document.getElementById('aiPlanResult');
+  if (box && box.style.display !== 'none' && box.innerHTML.trim()) runAiPlanner();
 }
 
 function applyLang() {
@@ -2151,15 +2689,7 @@ function applyLang() {
   if (ht) ht.innerHTML = t.heroTitle;
   if (st) st.innerHTML = t.heroTitle;
   if (hs) hs.textContent = t.heroSub;
-  const labels = document.querySelectorAll('.strip-label');
-  if (labels[0]) labels[0].textContent = t.myDog;
-  if (labels[1]) labels[1].textContent = t.sizeEx;
-  const addBtn = document.querySelector('.chip.add');
-  if (addBtn) addBtn.textContent = t.addDog;
-  ['small','smallmed','medium','large'].forEach((k, i) => {
-    const b = document.querySelector(`.chip[data-preset="${k}"]`);
-    if (b) b.textContent = t.presets[i];
-  });
+  localizePetStatic();
   document.querySelectorAll('.cat-btn .cat-label').forEach((el, i) => { if (t.cats[i]) el.textContent = t.cats[i]; });
   const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   setTxt('secAiTitle', t.secAiTitle); setTxt('secAiDesc', t.secAiDesc);
@@ -2216,6 +2746,11 @@ function applyLang() {
     const a = AIRLINES[idx];
     if (a && AL_EN[a.id]) el.textContent = AL_EN[a.id];
   });
+  renderPetProfileUI();
+  updateMarketPetUI();
+  renderGearRecommendation();
+  renderCustomPets();
+  applyAiDefaultPrompt(true);
 }
 
 document.getElementById('bizNotes').value = localStorage.getItem('td_bizNotes') || '';
@@ -2227,12 +2762,14 @@ document.getElementById('healthSelect').value = state.health;
 document.getElementById('routeSelect').value = state.route;
 document.getElementById('destSelect').value = state.dest;
 document.getElementById('depDate').value = state.depDate;
+reconcilePetSelection();
 renderCustomPets();
 renderMarket();
 document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle('active', c.dataset.preset === state.preset));
 document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === state.cageType));
 renderAll();
 applyLang();
+applyAiDefaultPrompt(true);
 setActiveCat('sec-ai');
 updateScrollSpy();
 setTimeout(() => {
