@@ -1,16 +1,16 @@
-const CACHE = 'tripdog-v4';
+const CACHE = 'tripdog-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest'
 ];
 const IMAGE_ASSETS = [
-  './assets/market-osaka-allinone.jpg?v=4',
-  './assets/market-ryokan.jpg?v=4',
-  './assets/market-charter.jpg?v=4',
-  './assets/market-pickup.jpg?v=4',
-  './assets/market-jeju.jpg?v=4',
-  './assets/market-carrier.jpg?v=4'
+  './assets/market-osaka-allinone.jpg?v=5',
+  './assets/market-ryokan.jpg?v=5',
+  './assets/market-charter.jpg?v=5',
+  './assets/market-pickup.jpg?v=5',
+  './assets/market-jeju.jpg?v=5',
+  './assets/market-carrier.jpg?v=5'
 ];
 
 self.addEventListener('install', (e) => {

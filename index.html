@@ -886,10 +886,10 @@
   <nav class="cat-nav" id="catNav" aria-label="트립독 단계별 메뉴">
     <div class="cat-scroll" id="catScroll" role="tablist">
       <button class="cat-btn active" role="tab" aria-current="true" data-target="sec-ai" onclick="scrollToSection('sec-ai', this)"><span class="cat-num mono">01</span><span class="cat-label">AI 플래너</span></button>
-      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-board" onclick="scrollToSection('sec-board', this)"><span class="cat-num mono">02</span><span class="cat-label">탑승 판정</span></button>
-      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-quarantine" onclick="scrollToSection('sec-quarantine', this)"><span class="cat-num mono">03</span><span class="cat-label">검역·서류</span></button>
-      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-gear" onclick="scrollToSection('sec-gear', this)"><span class="cat-num mono">04</span><span class="cat-label">케이지·렌탈</span></button>
-      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-market" onclick="scrollToSection('sec-market', this)"><span class="cat-num mono">05</span><span class="cat-label">펫 마켓</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-market" onclick="scrollToSection('sec-market', this)"><span class="cat-num mono">02</span><span class="cat-label">펫 마켓</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-board" onclick="scrollToSection('sec-board', this)"><span class="cat-num mono">03</span><span class="cat-label">탑승 판정</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-quarantine" onclick="scrollToSection('sec-quarantine', this)"><span class="cat-num mono">04</span><span class="cat-label">검역·서류</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-gear" onclick="scrollToSection('sec-gear', this)"><span class="cat-num mono">05</span><span class="cat-label">케이지·렌탈</span></button>
     </div>
   </nav>
 
@@ -898,7 +898,7 @@
     <div class="sec-head">
       <div class="sec-kicker mono">STEP 01 — AI PLANNER</div>
       <h2 class="sec-title" id="secAiTitle">AI 플래너</h2>
-      <p class="sec-desc" id="secAiDesc">내 강아지의 몸무게·견종 특성을 고르고, 여행을 한 줄로 적어보세요. 탑승 판정부터 검역·케이지·펫 마켓까지 한 페이지로 이어집니다.</p>
+      <p class="sec-desc" id="secAiDesc">내 강아지의 몸무게·견종 특성을 고르고, 여행을 한 줄로 적어보세요. 펫 마켓부터 탑승 판정·검역·케이지까지 한 페이지로 이어집니다.</p>
     </div>
 
     <div class="profile-strip">
@@ -950,10 +950,43 @@
     </div>
   </section>
 
-  <!-- STEP 02: BOARD CHECK -->
+  <!-- STEP 02: PET TRAVEL MARKET -->
+  <section id="sec-market" class="page-section">
+    <div class="sec-head">
+      <div class="sec-kicker mono">STEP 02 — PET TRAVEL MARKET</div>
+      <h2 class="sec-title" id="marketTitle">펫 마켓</h2>
+      <p class="sec-desc" id="marketSub">검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.</p>
+    </div>
+
+    <div class="market" id="marketSection">
+      <div class="market-toolbar">
+        <div class="market-filters" id="marketFilters" role="tablist" aria-label="상품 카테고리">
+          <button class="chip active" data-cat="all" onclick="setMarketCat('all', this)">전체</button>
+          <button class="chip" data-cat="package" onclick="setMarketCat('package', this)">올인원 패키지</button>
+          <button class="chip" data-cat="stay" onclick="setMarketCat('stay', this)">숙소·료칸</button>
+          <button class="chip" data-cat="tour" onclick="setMarketCat('tour', this)">투어·차량</button>
+          <button class="chip" data-cat="gear" onclick="setMarketCat('gear', this)">기내·검역 키트</button>
+        </div>
+        <button class="waitlist-pill" onclick="openWaitlist('')"><span class="s-dot"></span><span id="marketWaitlistLabel">사전 신청</span> →</button>
+      </div>
+      <div class="market-grid" id="marketGrid"></div>
+      <p class="market-note" id="marketNote">* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.</p>
+    </div>
+
+    <div class="waitlist-banner" id="waitlistBanner">
+      <div>
+        <div class="hero-kicker">EARLY-BIRD WAITLIST</div>
+        <div class="wl-ttl" id="wlBannerTitle">2027 봄 벚꽃 시즌 얼리버드 사전 신청</div>
+        <div class="wl-desc" id="wlBannerDesc">반려견 몸무게·희망 여행지만 남겨주시면 맞춤 패키지 견적을 보내드립니다.</div>
+      </div>
+      <button class="cta-btn" id="wlBannerBtn" onclick="openWaitlist('')">사전 신청하기 →</button>
+    </div>
+  </section>
+
+  <!-- STEP 03: BOARD CHECK -->
   <section id="sec-board" class="page-section">
     <div class="sec-head">
-      <div class="sec-kicker mono">STEP 02 — BOARDING CHECK</div>
+      <div class="sec-kicker mono">STEP 03 — BOARDING CHECK</div>
       <h2 class="sec-title" id="secBoardTitle">탑승 판정</h2>
       <p class="sec-desc" id="secBoardDesc">위에서 고른 몸무게·견종이 그대로 이어집니다. 국내 항공사 10곳의 기내·위탁 가능 여부와 편도 요금을 확인하세요.</p>
     </div>
@@ -1077,10 +1110,10 @@
     </div>
   </section>
 
-  <!-- STEP 03: QUARANTINE & DOCS -->
+  <!-- STEP 04: QUARANTINE & DOCS -->
   <section id="sec-quarantine" class="page-section">
     <div class="sec-head">
-      <div class="sec-kicker mono">STEP 03 — QUARANTINE &amp; DOCS</div>
+      <div class="sec-kicker mono">STEP 04 — QUARANTINE &amp; DOCS</div>
       <h2 class="sec-title" id="secQuarTitle">검역·서류</h2>
       <p class="sec-desc" id="secQuarDesc">목표 출국일만 넣으면 항체가 검사·신고·임상검사 마감일을 D-Day로 역산합니다. 접종수첩·성적서 사진은 AI가 미리 판독합니다.</p>
     </div>
@@ -1133,10 +1166,10 @@
     </div>
   </section>
 
-  <!-- STEP 04: GEAR & RENTAL -->
+  <!-- STEP 05: GEAR & RENTAL -->
   <section id="sec-gear" class="page-section">
     <div class="sec-head">
-      <div class="sec-kicker mono">STEP 04 — CRATE &amp; RENTAL</div>
+      <div class="sec-kicker mono">STEP 05 — CRATE &amp; RENTAL</div>
       <h2 class="sec-title" id="secGearTitle">케이지·렌탈</h2>
       <p class="sec-desc" id="secGearDesc">기내는 항공사 규격에 맞는 소프트 케이지, 기내 한도를 넘으면 공항 보관소 IATA 하드 켄넬 렌탈 4단계로 이어집니다.</p>
     </div>
@@ -1190,39 +1223,6 @@
         <span class="mono" id="gProgress" style="font-size:12.5px; color:var(--ink-muted)">0/0</span>
       </div>
       <div class="check-list" id="gChecklist"></div>
-    </div>
-  </section>
-
-  <!-- STEP 05: PET TRAVEL MARKET -->
-  <section id="sec-market" class="page-section">
-    <div class="sec-head">
-      <div class="sec-kicker mono">STEP 05 — PET TRAVEL MARKET</div>
-      <h2 class="sec-title" id="marketTitle">펫 마켓</h2>
-      <p class="sec-desc" id="marketSub">검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.</p>
-    </div>
-
-    <div class="market" id="marketSection">
-      <div class="market-toolbar">
-        <div class="market-filters" id="marketFilters" role="tablist" aria-label="상품 카테고리">
-          <button class="chip active" data-cat="all" onclick="setMarketCat('all', this)">전체</button>
-          <button class="chip" data-cat="package" onclick="setMarketCat('package', this)">올인원 패키지</button>
-          <button class="chip" data-cat="stay" onclick="setMarketCat('stay', this)">숙소·료칸</button>
-          <button class="chip" data-cat="tour" onclick="setMarketCat('tour', this)">투어·차량</button>
-          <button class="chip" data-cat="gear" onclick="setMarketCat('gear', this)">기내·검역 키트</button>
-        </div>
-        <button class="waitlist-pill" onclick="openWaitlist('')"><span class="s-dot"></span><span id="marketWaitlistLabel">사전 신청</span> →</button>
-      </div>
-      <div class="market-grid" id="marketGrid"></div>
-      <p class="market-note" id="marketNote">* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.</p>
-    </div>
-
-    <div class="waitlist-banner" id="waitlistBanner">
-      <div>
-        <div class="hero-kicker">EARLY-BIRD WAITLIST</div>
-        <div class="wl-ttl" id="wlBannerTitle">2027 봄 벚꽃 시즌 얼리버드 사전 신청</div>
-        <div class="wl-desc" id="wlBannerDesc">반려견 몸무게·희망 여행지만 남겨주시면 맞춤 패키지 견적을 보내드립니다.</div>
-      </div>
-      <button class="cta-btn" id="wlBannerBtn" onclick="openWaitlist('')">사전 신청하기 →</button>
     </div>
   </section>
 
@@ -1450,7 +1450,7 @@ function renderMarket() {
     return `
       <article class="m-card${p.featured ? ' featured' : ''}">
         <div class="m-media">
-          <img src="${p.img}?v=4" data-base="${p.img}" alt="${title}" loading="lazy" decoding="async" onerror="handleMarketImgError(this)">
+          <img src="${p.img}?v=5" data-base="${p.img}" alt="${title}" loading="lazy" decoding="async" onerror="handleMarketImgError(this)">
           <span class="m-badge">${p.badge}</span>
           <span class="m-num mono">${String(idx).padStart(2, '0')} / 0${MARKET_PRODUCTS.length}</span>
         </div>
@@ -1475,7 +1475,7 @@ function handleMarketImgError(img) {
   const tries = parseInt(img.dataset.retry || '0', 10);
   if (tries < 2) {
     img.dataset.retry = String(tries + 1);
-    img.src = base + '?v=4&retry=' + (tries + 1) + '&t=' + Date.now();
+    img.src = base + '?v=5&retry=' + (tries + 1) + '&t=' + Date.now();
   } else {
     img.classList.add('is-failed');
     const media = img.closest('.m-media');
@@ -1490,7 +1490,7 @@ function setMarketCat(cat, btn) {
 }
 
 /* ===== ONE-PAGE NAVIGATION & SCROLL-SPY ===== */
-const SECTION_IDS = ['sec-ai', 'sec-board', 'sec-quarantine', 'sec-gear', 'sec-market'];
+const SECTION_IDS = ['sec-ai', 'sec-market', 'sec-board', 'sec-quarantine', 'sec-gear'];
 let activeSectionId = 'sec-ai';
 let spyTicking = false;
 
@@ -2097,9 +2097,9 @@ const I18N_EN = {
   aiBadge: 'Instant',
   docBadge: 'Korea Lab Ready',
   myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
-  cats: ['AI Planner', 'Flight Check', 'Quarantine & Docs', 'Crate & Rental', 'Pet Market'],
+  cats: ['AI Planner', 'Pet Market', 'Flight Check', 'Quarantine & Docs', 'Crate & Rental'],
   secAiTitle: 'AI Planner',
-  secAiDesc: 'Pick your dog’s weight and traits, then describe the trip in one line. Boarding check, quarantine, crate and pet market flow on one page.',
+  secAiDesc: 'Pick your dog’s weight and traits, then describe the trip in one line. Pet market, boarding check, quarantine and crate flow on one page.',
   secBoardTitle: 'Boarding Check',
   secBoardDesc: 'Your dog’s weight and traits carry over from above. Check cabin or cargo options and one-way fees across 10 Korean carriers.',
   secQuarTitle: 'Quarantine & Docs',
