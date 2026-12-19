@@ -330,10 +330,10 @@
   .pet-weight-input input { font-weight: 800; font-size: 16px; padding: 9px 10px; }
   .pet-weight-input span { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
   .pet-weight-range { margin-top: 10px; }
-  .trait-seg { grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 2px; }
+  .seg.trait-seg { grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 2px; }
   .trait-seg button { padding: 8px 2px; font-size: 11px; white-space: nowrap; }
   @media (max-width: 520px) {
-    .trait-seg { grid-template-columns: repeat(3, 1fr); }
+    .seg.trait-seg { grid-template-columns: repeat(3, 1fr); }
     .pet-profile-title { font-size: 17px; }
   }
   .pet-chip-row {
@@ -376,7 +376,7 @@
     font-size: 12px; color: var(--ink-muted); line-height: 1.55;
   }
   .market-pet-banner {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    display: block;
     padding: 10px 14px; border-radius: 12px; margin-bottom: 12px;
     background: var(--accent-soft); border: 1px solid rgba(255, 77, 40, 0.22);
     font-size: 12px; font-weight: 600; color: var(--ink-2); line-height: 1.5;
@@ -1433,6 +1433,14 @@ const HEALTH_TIPS = {
   senior: '<strong>노령견·불안 주의:</strong> 수면제·안정제 투여 시 탑승이 거절될 수 있습니다. 탑승 4시간 전 금식하고 익숙한 담요를 넣어주세요.'
 };
 
+const HEALTH_TIPS_EN = {
+  none: '',
+  brachy: '<strong>Brachycephalic notice:</strong> Major carriers prohibit cargo-hold transport for flat-faced breeds. Fit the cabin limits or check specialized pet transport.',
+  patella: '<strong>Patella / joint care:</strong> Place a non-slip mat in the carrier and use a stroller or carrier cart inside the airport.',
+  allergy: '<strong>Allergy / diet notice:</strong> Carry portioned, sealed regular food and check local rules on meat treats.',
+  senior: '<strong>Senior / anxiety notice:</strong> Sedatives may cause boarding denial. Fast 4 hours before departure and include a familiar blanket.'
+};
+
 const Q_ITEMS_JP = [
   { id: 'jp_chip', tag: 'AI 검수 1', title: 'ISO 15자리 마이크로칩 번호와 접종서류 일치 확인', desc: '1차 광견병 접종 전에 이식 완료 필수' },
   { id: 'jp_vax', tag: 'AI 검수 2', title: '광견병 예방접종 2회 이상 · 접종 간격 30일 이상', desc: '생후 91일령 이후 · 불활성/재조합 백신만 인정' },
@@ -1782,7 +1790,7 @@ function escapeHtml(s) {
 
 const PET_I18N = {
   ko: {
-    eyebrow: 'MY DOG · 입력하면 아래 모든 단계에 자동 반영',
+    eyebrow: 'MY DOG · 01~05 단계에 자동 반영',
     title: '🐾 내 강아지 정보',
     nameLabel: '강아지 이름 <em>(선택)</em>',
     namePlaceholder: '예: 배추',
@@ -1800,7 +1808,7 @@ const PET_I18N = {
     healthOptions: ['특이사항 없음 (일반)', '단두종 (퍼그·프렌치불독·시츄 등)', '슬개골 탈구 · 관절 주의', '알러지 · 식이 민감', '노령견 · 분리불안 / 멀미']
   },
   en: {
-    eyebrow: 'MY DOG · DRIVES EVERY STEP BELOW',
+    eyebrow: 'MY DOG · POWERS STEPS 01–05',
     title: '🐾 My Dog Profile',
     nameLabel: 'Dog name <em>(optional)</em>',
     namePlaceholder: 'e.g. Baechu',
@@ -1901,11 +1909,11 @@ function updateMarketPetUI() {
   const banner = document.getElementById('marketPetBanner');
   if (banner) {
     const tail = mode === 'cabin'
-      ? (en ? 'Prioritizing cabin-friendly products.' : '기내 동반 가능 상품을 우선 표시합니다.')
+      ? (en ? 'prioritizing cabin-friendly products.' : '기내 동반 가능 상품을 우선 표시합니다.')
       : mode === 'restricted'
-        ? (en ? 'Cargo restricted for brachycephalic dogs — prioritizing private van & stay options.' : '단두종 위탁 제한으로 전용차량·숙소 상품을 우선 표시합니다.')
-        : (en ? 'Over the cabin limit — prioritizing cargo-friendly & private van options.' : '기내 한도 초과로 위탁·전용차량 상품을 우선 표시합니다.');
-    banner.innerHTML = `<span aria-hidden="true">🐾</span><span><b>${escapeHtml(dog)} (${wTxt}kg${state.health !== 'none' ? ' · ' + trait : ''})</b>${en ? ' — ' : ' 기준 · '}${tail}</span>`;
+        ? (en ? 'cargo restricted for brachycephalic dogs — prioritizing private van & stay options.' : '단두종 위탁 제한으로 전용차량·숙소 상품을 우선 표시합니다.')
+        : (en ? 'over the cabin limit, so prioritizing cargo-friendly & private van options.' : '기내 한도 초과로 위탁·전용차량 상품을 우선 표시합니다.');
+    banner.innerHTML = `🐾 <b>${escapeHtml(dog)} (${wTxt}kg${state.health !== 'none' ? ' · ' + trait : ''})</b>${en ? ' — ' : ' 기준 · '}${tail}`;
   }
   document.querySelectorAll('#marketGrid .m-card').forEach(card => {
     const p = MARKET_PRODUCTS.find(x => x.id === card.dataset.pid);
@@ -2336,10 +2344,12 @@ function onDestChange() { state.dest = document.getElementById('destSelect').val
 function onDateChange() { state.depDate = document.getElementById('depDate').value; saveKeys({ depDate: state.depDate }); renderQuarantine(); }
 
 function renderAirlines() {
+  const en = currentLang === 'en';
   const totalW = +(state.weight + state.cageW).toFixed(1);
   const sumDim = state.dimW + state.dimL + state.dimH;
   const isSoft = state.cageType !== 'hard';
   const isBrachy = state.health === 'brachy';
+  const feeFx = s => (en && typeof s === 'string') ? s.replace(/원/g, ' KRW') : s;
 
   document.getElementById('petWeightText').textContent = state.weight.toFixed(1) + ' kg';
   document.getElementById('cageWeightText').textContent = '+' + state.cageW.toFixed(1) + ' kg';
@@ -2347,7 +2357,8 @@ function renderAirlines() {
   document.getElementById('sumDimText').textContent = sumDim + ' cm';
 
   const hBox = document.getElementById('healthTipBox');
-  if (HEALTH_TIPS[state.health]) { hBox.style.display = 'block'; hBox.innerHTML = HEALTH_TIPS[state.health]; }
+  const tip = en ? HEALTH_TIPS_EN[state.health] : HEALTH_TIPS[state.health];
+  if (tip) { hBox.style.display = 'block'; hBox.innerHTML = tip; }
   else { hBox.style.display = 'none'; }
 
   let cabinOkCount = 0, cargoOkCount = 0;
@@ -2361,53 +2372,74 @@ function renderAirlines() {
     const dimOk = state.dimH <= hLimit && sumDim <= a.sumMax;
     const cargoRouteOk = a.cargoMax > 0 && (!a.cargoDomOnly || state.route === 'dom');
     const cFee = a.cargoFee ? a.cargoFee[state.route] : null;
+    const alName = (en && AL_EN[a.id]) ? AL_EN[a.id] : a.name;
 
-    let dot = 'dot-no', badgeText = '탑승 불가', canFly = false;
+    let dot = 'dot-no';
+    let badgeText = en ? 'Not allowed' : '탑승 불가';
+    let canFly = false;
     let extraLine = `<div class="airline-meta">${a.note}</div>`;
 
     if (fee === '국내선 없음') {
-      badgeText = '노선 미운항';
+      badgeText = en ? 'Route not served' : '노선 미운항';
     } else if (weightOk && dimOk) {
-      dot = 'dot-ok'; badgeText = '기내 가능'; cabinOkCount++; canFly = true;
+      dot = 'dot-ok'; badgeText = en ? 'Cabin OK' : '기내 가능'; cabinOkCount++; canFly = true;
     } else if (weightOk && !dimOk) {
-      dot = 'dot-warn'; badgeText = '규격 주의'; cabinOkCount++; canFly = true;
-      extraLine = `<div class="airline-note">무게는 충족 · 높이(${state.dimH}cm vs ${hLimit}cm) 또는 3변 합(${sumDim}cm vs ${a.sumMax}cm) 조절 필요</div>`;
+      dot = 'dot-warn'; badgeText = en ? 'Size check' : '규격 주의'; cabinOkCount++; canFly = true;
+      extraLine = en
+        ? `<div class="airline-note">Weight OK · adjust height (${state.dimH}cm vs ${hLimit}cm) or 3-side sum (${sumDim}cm vs ${a.sumMax}cm)</div>`
+        : `<div class="airline-note">무게는 충족 · 높이(${state.dimH}cm vs ${hLimit}cm) 또는 3변 합(${sumDim}cm vs ${a.sumMax}cm) 조절 필요</div>`;
     } else if (cargoRouteOk && totalW <= a.cargoMax) {
       if (isBrachy && !a.brachyCargoOk) {
-        badgeText = '단두종 불가';
-        extraLine = `<div class="airline-note">기내 한도(${a.cabinMax}kg) 초과 · 단두종은 위탁 금지</div>`;
+        badgeText = en ? 'Brachy: no cargo' : '단두종 불가';
+        extraLine = en
+          ? `<div class="airline-note">Over cabin limit (${a.cabinMax}kg) · cargo not allowed for brachycephalic dogs</div>`
+          : `<div class="airline-note">기내 한도(${a.cabinMax}kg) 초과 · 단두종은 위탁 금지</div>`;
       } else {
-        dot = 'dot-cargo'; badgeText = '위탁 가능'; cargoOkCount++; canFly = true;
-        extraLine = `<div class="airline-note">기내(${a.cabinMax}kg) 초과 → 화물칸 위탁 전환 (최대 ${a.cargoMax}kg · 편도 ${cFee || fee})</div>`;
+        dot = 'dot-cargo'; badgeText = en ? 'Cargo OK' : '위탁 가능'; cargoOkCount++; canFly = true;
+        extraLine = en
+          ? `<div class="airline-note">Over cabin (${a.cabinMax}kg) → switch to cargo hold (max ${a.cargoMax}kg · one-way ${feeFx(cFee || fee)})</div>`
+          : `<div class="airline-note">기내(${a.cabinMax}kg) 초과 → 화물칸 위탁 전환 (최대 ${a.cargoMax}kg · 편도 ${cFee || fee})</div>`;
       }
     } else {
-      badgeText = a.cargoMax > 0 && a.cargoDomOnly && state.route !== 'dom' ? '국제선 위탁 불가' : '탑승 불가';
-      extraLine = `<div class="airline-meta">기내(${a.cabinMax}kg) 초과 · ${cargoRouteOk ? `위탁(${a.cargoMax}kg) 초과` : '위탁 미운영'}</div>`;
+      const intlCargoBlocked = a.cargoMax > 0 && a.cargoDomOnly && state.route !== 'dom';
+      badgeText = intlCargoBlocked ? (en ? 'No intl cargo' : '국제선 위탁 불가') : (en ? 'Not allowed' : '탑승 불가');
+      extraLine = en
+        ? `<div class="airline-meta">Over cabin (${a.cabinMax}kg) · ${cargoRouteOk ? `over cargo limit (${a.cargoMax}kg)` : 'no cargo service'}</div>`
+        : `<div class="airline-meta">기내(${a.cabinMax}kg) 초과 · ${cargoRouteOk ? `위탁(${a.cargoMax}kg) 초과` : '위탁 미운영'}</div>`;
     }
 
     const item = document.createElement('div');
     item.className = 'airline-item';
     item.innerHTML = `
-      <div class="airline-name">${a.name}</div>
+      <div class="airline-name">${alName}</div>
       <span class="status-pill"><span class="s-dot ${dot}"></span>${badgeText}</span>
-      <div class="airline-meta mono">기내 ≤ ${a.cabinMax}kg (${hLimit}cm) ${cargoRouteOk ? `· 위탁 ≤ ${a.cargoMax}kg` : ''} · 편도 ${fee}</div>
+      <div class="airline-meta mono">${en ? 'Cabin' : '기내'} ≤ ${a.cabinMax}kg (${hLimit}cm) ${cargoRouteOk ? (en ? `· Cargo ≤ ${a.cargoMax}kg` : `· 위탁 ≤ ${a.cargoMax}kg`) : ''} · ${en ? 'one-way' : '편도'} ${feeFx(fee)}</div>
       ${extraLine}
-      ${canFly && a.url ? `<div style="grid-column:1/-1; margin-top:4px"><a class="airline-link" href="${a.url}">예매 및 규정 확인 →</a></div>` : ''}
+      ${canFly && a.url ? `<div style="grid-column:1/-1; margin-top:4px"><a class="airline-link" href="${a.url}">${en ? 'Booking & rules →' : '예매 및 규정 확인 →'}</a></div>` : ''}
     `;
     listEl.appendChild(item);
   });
 
   const banner = document.getElementById('trackBanner');
   if (cabinOkCount > 0) {
-    banner.innerHTML = `<div class="track-kicker">CABIN TRACK</div><div class="track-title">기내 동반 가능 · ${cabinOkCount}곳</div><div class="track-desc">좌석 하단 수납이 가능한 초경량 소프트 케이지와 함께 탑승할 수 있습니다.</div>`;
+    banner.innerHTML = en
+      ? `<div class="track-kicker">CABIN TRACK</div><div class="track-title">Cabin OK · ${cabinOkCount} carriers</div><div class="track-desc">Board with an ultralight soft carrier that fits under the seat.</div>`
+      : `<div class="track-kicker">CABIN TRACK</div><div class="track-title">기내 동반 가능 · ${cabinOkCount}곳</div><div class="track-desc">좌석 하단 수납이 가능한 초경량 소프트 케이지와 함께 탑승할 수 있습니다.</div>`;
   } else if (cargoOkCount > 0) {
-    banner.innerHTML = `<div class="track-kicker">CARGO TRACK</div><div class="track-title">위탁 수하물 자동 전환 · ${cargoOkCount}곳</div><div class="track-desc">기내 한도를 넘어 화물칸 위탁으로 매칭했습니다. 케이지·렌탈 탭에서 공항 하드 켄넬 규격을 확인하세요.</div>`;
+    banner.innerHTML = en
+      ? `<div class="track-kicker">CARGO TRACK</div><div class="track-title">Switched to cargo hold · ${cargoOkCount} carriers</div><div class="track-desc">Over the cabin limit — matched to the cargo hold. Check airport hard-kennel specs in Crate &amp; Rental.</div>`
+      : `<div class="track-kicker">CARGO TRACK</div><div class="track-title">위탁 수하물 자동 전환 · ${cargoOkCount}곳</div><div class="track-desc">기내 한도를 넘어 화물칸 위탁으로 매칭했습니다. 케이지·렌탈 탭에서 공항 하드 켄넬 규격을 확인하세요.</div>`;
   } else {
-    banner.innerHTML = `<div class="track-kicker">RESTRICTED</div><div class="track-title">일반 여객기 탑승 불가</div><div class="track-desc">${isBrachy ? '단두종은 위탁이 제한됩니다. 기내 기준을 맞추거나 전문 펫 운송을 이용해 주세요.' : '현재 노선에서 위탁 가능 항공사가 없거나 한도를 초과했습니다.'}</div>`;
+    const restrictedDesc = isBrachy
+      ? (en ? 'Cargo is restricted for brachycephalic dogs. Fit the cabin limits or use specialized pet transport.' : '단두종은 위탁이 제한됩니다. 기내 기준을 맞추거나 전문 펫 운송을 이용해 주세요.')
+      : (en ? 'No carrier allows cargo hold on this route, or the limit is exceeded.' : '현재 노선에서 위탁 가능 항공사가 없거나 한도를 초과했습니다.');
+    banner.innerHTML = en
+      ? `<div class="track-kicker">RESTRICTED</div><div class="track-title">Not allowed on standard flights</div><div class="track-desc">${restrictedDesc}</div>`
+      : `<div class="track-kicker">RESTRICTED</div><div class="track-title">일반 여객기 탑승 불가</div><div class="track-desc">${restrictedDesc}</div>`;
   }
 
-  document.getElementById('passCountBadge').textContent = currentLang === 'en' ? `Cabin ${cabinOkCount} · Cargo ${cargoOkCount}` : `기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
-  document.getElementById('ctaSummary').textContent = currentLang === 'en' ? `${totalW.toFixed(1)}kg · Cabin ${cabinOkCount} · Cargo ${cargoOkCount}` : `${totalW.toFixed(1)}kg · 기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
+  document.getElementById('passCountBadge').textContent = en ? `Cabin ${cabinOkCount} · Cargo ${cargoOkCount}` : `기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
+  document.getElementById('ctaSummary').textContent = en ? `${totalW.toFixed(1)}kg · Cabin ${cabinOkCount} · Cargo ${cargoOkCount}` : `${totalW.toFixed(1)}kg · 기내 ${cabinOkCount} · 위탁 ${cargoOkCount}`;
 }
 
 function getEligibleAirlines() {
@@ -2575,7 +2607,8 @@ function renderGear() {
     const over = state.dimH > limit;
     const row = document.createElement('div');
     row.className = 'bar-row';
-    row.innerHTML = `<div class="bar-head"><span>${a.name}</span><span class="mono" style="color:${over ? 'var(--no-dot)' : 'var(--ink)'}">≤ ${limit}cm</span></div><div class="bar-track"><div class="bar-fill ${over ? 'over' : ''}" style="width:${pct}%"></div></div>`;
+    const barName = (en && AL_EN[a.id]) ? AL_EN[a.id] : a.name;
+    row.innerHTML = `<div class="bar-head"><span>${barName}</span><span class="mono" style="color:${over ? 'var(--no-dot)' : 'var(--ink)'}">≤ ${limit}cm</span></div><div class="bar-track"><div class="bar-fill ${over ? 'over' : ''}" style="width:${pct}%"></div></div>`;
     barsEl.appendChild(row);
   });
 
@@ -2748,7 +2781,7 @@ function applyLang() {
   });
   renderPetProfileUI();
   updateMarketPetUI();
-  renderGearRecommendation();
+  renderGear();
   renderCustomPets();
   applyAiDefaultPrompt(true);
 }
