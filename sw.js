@@ -1,25 +1,56 @@
-const CACHE = 'tripdog-v3';
+const CACHE = 'tripdog-v4';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest'
+];
+const IMAGE_ASSETS = [
+  './assets/market-osaka-allinone.jpg?v=4',
+  './assets/market-ryokan.jpg?v=4',
+  './assets/market-charter.jpg?v=4',
+  './assets/market-pickup.jpg?v=4',
+  './assets/market-jeju.jpg?v=4',
+  './assets/market-carrier.jpg?v=4'
+];
+
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll([
-    './', './index.html', './manifest.webmanifest',
-    './assets/market-osaka-allinone.jpg', './assets/market-ryokan.jpg', './assets/market-charter.jpg',
-    './assets/market-pickup.jpg', './assets/market-jeju.jpg', './assets/market-carrier.jpg'
-  ])));
+  e.waitUntil(
+    caches.open(CACHE).then(c =>
+      Promise.all(
+        [...CORE_ASSETS, ...IMAGE_ASSETS].map(url =>
+          c.add(new Request(url, { cache: 'reload' })).catch(() => {})
+        )
+      )
+    )
+  );
 });
+
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
+
   e.respondWith(
     fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      // Only cache successful responses so a transient error never sticks in the cache.
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match(e.request))
+    }).catch(() =>
+      caches.match(e.request)
+        .then(r => r || caches.match(e.request, { ignoreSearch: true }))
+        .then(r => r || (e.request.mode === 'navigate' ? caches.match('./index.html') : null))
+        .then(r => r || Response.error())
+    )
   );
 });

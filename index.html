@@ -215,8 +215,8 @@
     position: relative;
     overflow: hidden;
     border-radius: 20px;
-    padding: 22px 22px;
-    margin-bottom: 16px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
     border: 1px solid var(--line);
     background:
       radial-gradient(circle at 88% 18%, rgba(255, 115, 76, 0.22), transparent 46%),
@@ -236,16 +236,16 @@
     margin-bottom: 6px;
   }
   .hero-title {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 1.25;
     margin: 0;
   }
   .hero-sub {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-muted);
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .hero-graphic {
     flex-shrink: 0;
@@ -303,20 +303,31 @@
     color: var(--ink);
   }
 
-  /* Clean Underline Tabs */
-  .tabs-wrap { min-width: 0; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
-  .tabs {
+  /* Sticky Category Bar (Scroll-Spy) */
+  .cat-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    margin: 0 0 20px;
+    background: var(--glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-scroll {
     display: flex;
-    gap: 20px;
+    gap: 22px;
     overflow-x: auto;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn {
+  .cat-scroll::-webkit-scrollbar { display: none; }
+  .cat-btn {
     border: none;
     background: transparent;
     color: var(--ink-muted);
-    padding: 13px 2px;
+    padding: 13px 2px 12px;
     font-size: 13.5px;
     font-weight: 500;
     cursor: pointer;
@@ -324,12 +335,16 @@
     white-space: nowrap;
     position: relative;
     transition: color .15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
-  .tab-btn.active {
-    color: var(--ink);
-    font-weight: 700;
-  }
-  .tab-btn.active::after {
+  .cat-btn .cat-num { font-size: 10.5px; font-weight: 700; opacity: 0.5; letter-spacing: 0.02em; }
+  .cat-btn:hover { color: var(--ink-2); }
+  .cat-btn.active { color: var(--ink); font-weight: 700; }
+  .cat-btn.active .cat-num { color: var(--accent); opacity: 1; }
+  .cat-btn.active::after {
     content: '';
     position: absolute;
     left: 0; right: 0; bottom: -1px;
@@ -337,8 +352,20 @@
     background: var(--accent);
   }
 
-  .panel { display: none; animation: fade .18s ease; }
-  .panel.active { display: block; }
+  .page-section { padding-top: 4px; margin-bottom: 36px; scroll-margin-top: 64px; }
+  .page-section .profile-strip { margin-bottom: 14px; }
+  .sec-head { margin: 0 2px 14px; }
+  .sec-kicker {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+  }
+  .sec-title { font-size: 22px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.25; margin: 0; }
+  .sec-desc { font-size: 12.5px; color: var(--ink-muted); margin: 6px 0 0; line-height: 1.55; max-width: 580px; }
+  @media (max-width: 560px) {
+    .cat-scroll { gap: 18px; }
+    .cat-btn { font-size: 13px; }
+    .sec-title { font-size: 20px; }
+  }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
   /* Editorial Surface */
@@ -708,9 +735,21 @@
     display: inline-flex; align-items: center; gap: 6px;
   }
   .waitlist-pill .s-dot { background: var(--accent); }
-  .market-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 12px; }
+  .market-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .market-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; margin-bottom: 0; flex: 1; min-width: 0; }
   .market-filters::-webkit-scrollbar { display: none; }
   .market-filters .chip { white-space: nowrap; }
+  .market-toolbar .waitlist-pill { margin-bottom: 4px; }
+  .m-media.media-fallback {
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(255, 77, 40, 0.16), transparent 55%),
+      linear-gradient(135deg, var(--surface-2), var(--surface));
+  }
+  .m-media.media-fallback::after {
+    content: 'TRIPDOG'; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; color: var(--ink-muted);
+  }
+  .m-media img.is-failed { display: none; }
   .market-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 760px) { .market-grid { grid-template-columns: 1fr 1fr; align-items: stretch; } }
   .m-card {
@@ -791,6 +830,22 @@
   }
   .wl-frame { flex: 1; width: 100%; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
   .wl-open { display: block; text-align: center; padding: 11px 0 2px; font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none; }
+
+  /* Footer & Biz Board Modal */
+  .site-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 20px 2px 6px; margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-brand { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; }
+  .biz-link {
+    border: 1px solid var(--line); background: transparent; color: var(--ink-muted);
+    font-family: inherit; font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .15s ease;
+  }
+  .biz-link:hover { border-color: var(--ink); color: var(--ink); }
+  .biz-scroll { flex: 1; overflow-y: auto; padding: 2px 4px 10px; -webkit-overflow-scrolling: touch; }
+  .biz-scroll .card { margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -827,78 +882,54 @@
     </div>
   </section>
 
-  <div class="profile-strip">
-    <span class="strip-label">내 강아지</span>
-    <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
-    <button class="chip add" onclick="toggleAddPetForm()">+ 등록</button>
-    <span class="strip-label" style="margin-left:6px">예시</span>
-    <button class="chip" data-preset="small" onclick="applyPreset('small')">소형 4.5kg</button>
-    <button class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">중소형 8kg</button>
-    <button class="chip" data-preset="medium" onclick="applyPreset('medium')">중형 14kg</button>
-    <button class="chip" data-preset="large" onclick="applyPreset('large')">대형 26kg</button>
-  </div>
-
-  <div id="addPetForm" class="card" style="display:none; padding:14px; margin-bottom:14px">
-    <div style="display:grid; grid-template-columns:1fr 90px; gap:8px; margin-bottom:8px">
-      <input type="text" id="newPetName" placeholder="강아지 이름 (예: 구름이)">
-      <input type="number" id="newPetWeight" placeholder="kg" step="0.5" min="1" max="45" value="6.5">
+  <!-- STICKY CATEGORY BAR (SCROLL-SPY) -->
+  <nav class="cat-nav" id="catNav" aria-label="트립독 단계별 메뉴">
+    <div class="cat-scroll" id="catScroll" role="tablist">
+      <button class="cat-btn active" role="tab" aria-current="true" data-target="sec-ai" onclick="scrollToSection('sec-ai', this)"><span class="cat-num mono">01</span><span class="cat-label">AI 플래너</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-board" onclick="scrollToSection('sec-board', this)"><span class="cat-num mono">02</span><span class="cat-label">탑승 판정</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-quarantine" onclick="scrollToSection('sec-quarantine', this)"><span class="cat-num mono">03</span><span class="cat-label">검역·서류</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-gear" onclick="scrollToSection('sec-gear', this)"><span class="cat-num mono">04</span><span class="cat-label">케이지·렌탈</span></button>
+      <button class="cat-btn" role="tab" aria-current="false" data-target="sec-market" onclick="scrollToSection('sec-market', this)"><span class="cat-num mono">05</span><span class="cat-label">펫 마켓</span></button>
     </div>
-    <div style="display:flex; gap:8px; align-items:center">
-      <select id="newPetHealth" style="flex:1">
-        <option value="none">특이사항 없음 (일반)</option>
-        <option value="brachy">단두종 (퍼그·프렌치불독·시츄 등)</option>
-        <option value="patella">슬개골 탈구 · 관절 주의</option>
-        <option value="allergy">알러지 · 식이 민감</option>
-        <option value="senior">노령견 · 분리불안 / 멀미</option>
-      </select>
-      <button class="btn-primary" onclick="saveCustomPet()">저장</button>
+  </nav>
+
+  <!-- STEP 01: AI PLANNER -->
+  <section id="sec-ai" class="page-section">
+    <div class="sec-head">
+      <div class="sec-kicker mono">STEP 01 — AI PLANNER</div>
+      <h2 class="sec-title" id="secAiTitle">AI 플래너</h2>
+      <p class="sec-desc" id="secAiDesc">내 강아지의 몸무게·견종 특성을 고르고, 여행을 한 줄로 적어보세요. 탑승 판정부터 검역·케이지·펫 마켓까지 한 페이지로 이어집니다.</p>
     </div>
-  </div>
 
-  <div class="tabs-wrap">
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="ai" onclick="switchTab('ai', this)">AI 플래너</button>
-      <button class="tab-btn" data-tab="market" onclick="jumpToMarket(this)">펫 마켓</button>
-      <button class="tab-btn" data-tab="board" onclick="switchTab('board', this)">탑승 판정</button>
-      <button class="tab-btn" data-tab="quarantine" onclick="switchTab('quarantine', this)">검역 체크</button>
-      <button class="tab-btn" data-tab="gear" onclick="switchTab('gear', this)">케이지·렌탈</button>
-      <button class="tab-btn" data-tab="biz" onclick="switchTab('biz', this)">기획 보드</button>
-    </nav>
-  </div>
+    <div class="profile-strip">
+      <span class="strip-label">내 강아지</span>
+      <span id="customPetChips" style="display:inline-flex; gap:6px; flex-wrap:wrap"></span>
+      <button class="chip add" onclick="toggleAddPetForm()">+ 등록</button>
+      <span class="strip-label" style="margin-left:6px">예시</span>
+      <button class="chip" data-preset="small" onclick="applyPreset('small')">소형 4.5kg</button>
+      <button class="chip active" data-preset="smallmed" onclick="applyPreset('smallmed')">중소형 8kg</button>
+      <button class="chip" data-preset="medium" onclick="applyPreset('medium')">중형 14kg</button>
+      <button class="chip" data-preset="large" onclick="applyPreset('large')">대형 26kg</button>
+    </div>
 
-  <!-- TAB 0: AI PLANNER & VISION -->
-  <section id="panel-ai" class="panel active">
-    <!-- PET TRAVEL MARKET (first screen, alongside AI planner) -->
-    <div class="market" id="marketSection">
-      <div class="market-head">
-        <div>
-          <div class="hero-kicker" id="marketKicker">PET TRAVEL MARKET</div>
-          <h2 class="market-title" id="marketTitle">펫 패키지 · 숙소 · 투어</h2>
-          <p class="market-sub" id="marketSub">검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.</p>
-        </div>
-        <button class="waitlist-pill" onclick="openWaitlist('')"><span class="s-dot"></span><span id="marketWaitlistLabel">사전 신청</span> →</button>
+    <div id="addPetForm" class="card" style="display:none; padding:14px; margin-bottom:14px">
+      <div style="display:grid; grid-template-columns:1fr 90px; gap:8px; margin-bottom:8px">
+        <input type="text" id="newPetName" placeholder="강아지 이름 (예: 구름이)">
+        <input type="number" id="newPetWeight" placeholder="kg" step="0.5" min="1" max="45" value="6.5">
       </div>
-      <div class="market-filters" id="marketFilters" role="tablist" aria-label="상품 카테고리">
-        <button class="chip active" data-cat="all" onclick="setMarketCat('all', this)">전체</button>
-        <button class="chip" data-cat="package" onclick="setMarketCat('package', this)">올인원 패키지</button>
-        <button class="chip" data-cat="stay" onclick="setMarketCat('stay', this)">숙소·료칸</button>
-        <button class="chip" data-cat="tour" onclick="setMarketCat('tour', this)">투어·차량</button>
-        <button class="chip" data-cat="gear" onclick="setMarketCat('gear', this)">기내·검역 키트</button>
+      <div style="display:flex; gap:8px; align-items:center">
+        <select id="newPetHealth" style="flex:1">
+          <option value="none">특이사항 없음 (일반)</option>
+          <option value="brachy">단두종 (퍼그·프렌치불독·시츄 등)</option>
+          <option value="patella">슬개골 탈구 · 관절 주의</option>
+          <option value="allergy">알러지 · 식이 민감</option>
+          <option value="senior">노령견 · 분리불안 / 멀미</option>
+        </select>
+        <button class="btn-primary" onclick="saveCustomPet()">저장</button>
       </div>
-      <div class="market-grid" id="marketGrid"></div>
-      <p class="market-note" id="marketNote">* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.</p>
     </div>
 
-    <div class="waitlist-banner" id="waitlistBanner">
-      <div>
-        <div class="hero-kicker">EARLY-BIRD WAITLIST</div>
-        <div class="wl-ttl" id="wlBannerTitle">2027 봄 벚꽃 시즌 얼리버드 사전 신청</div>
-        <div class="wl-desc" id="wlBannerDesc">반려견 몸무게·희망 여행지만 남겨주시면 맞춤 패키지 견적을 보내드립니다.</div>
-      </div>
-      <button class="cta-btn" id="wlBannerBtn" onclick="openWaitlist('')">사전 신청하기 →</button>
-    </div>
-
-    <div class="card">
+    <div class="card" id="aiPlannerCard">
       <div class="card-title">
         <span class="ai-title-text">AI 여행 플래너</span>
         <span class="status-pill"><span class="s-dot dot-ok"></span>즉시 설계</span>
@@ -917,33 +948,17 @@
       </div>
       <div id="aiPlanResult" class="ai-result-box" style="display:none"></div>
     </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>AI 검역 서류 검수</span>
-        <span class="status-pill"><span class="s-dot dot-cargo"></span>국내 지정 반영</span>
-      </div>
-      <p class="muted-note">
-        접종수첩이나 광견병 항체가 성적서 사진을 올리면 마이크로칩 번호, 30일 접종 간격, 180일 대기 오류를 판독합니다.
-      </p>
-      <label class="upload-zone">
-        <input type="file" accept="image/*" onchange="handleDocUpload(this)">
-        <div style="font-weight:700; font-size:13.5px">서류·접종수첩 사진 업로드</div>
-        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px">탭해서 촬영하거나 아래 샘플로 판독 결과를 확인하세요</div>
-        <img id="docPreview" class="doc-preview" alt="업로드된 서류 미리보기">
-      </label>
-      <div style="display:flex; gap:8px; flex-wrap:wrap">
-        <button class="btn-ghost" style="flex:1" onclick="runDocAudit('pass')">정상 서류 샘플</button>
-        <button class="btn-ghost" style="flex:1" onclick="runDocAudit('error')">오류 서류 샘플</button>
-      </div>
-      <div id="aiAuditResult" style="margin-top:14px; display:none"></div>
-    </div>
   </section>
 
-  <!-- TAB 1: BOARD CHECK -->
-  <section id="panel-board" class="panel">
+  <!-- STEP 02: BOARD CHECK -->
+  <section id="sec-board" class="page-section">
+    <div class="sec-head">
+      <div class="sec-kicker mono">STEP 02 — BOARDING CHECK</div>
+      <h2 class="sec-title" id="secBoardTitle">탑승 판정</h2>
+      <p class="sec-desc" id="secBoardDesc">위에서 고른 몸무게·견종이 그대로 이어집니다. 국내 항공사 10곳의 기내·위탁 가능 여부와 편도 요금을 확인하세요.</p>
+    </div>
     <div class="grid-2">
-      <div class="card">
+      <div class="card" id="condCard">
         <div class="card-title">
           <span>탑승 조건</span>
           <span class="mono" style="font-size:11px; color:var(--ink-muted)">성인 1인 1마리</span>
@@ -1026,7 +1041,7 @@
       <div>
         <div id="trackBanner" class="track-banner"></div>
 
-        <div class="card">
+        <div class="card" id="liveFlightCard">
           <div class="card-title">
             <span>조건 맞춤 항공편 조회</span>
             <span class="status-pill" id="flightModeBadge"><span class="s-dot dot-cargo"></span>Amadeus</span>
@@ -1062,8 +1077,14 @@
     </div>
   </section>
 
-  <!-- TAB 2: QUARANTINE -->
-  <section id="panel-quarantine" class="panel">
+  <!-- STEP 03: QUARANTINE & DOCS -->
+  <section id="sec-quarantine" class="page-section">
+    <div class="sec-head">
+      <div class="sec-kicker mono">STEP 03 — QUARANTINE &amp; DOCS</div>
+      <h2 class="sec-title" id="secQuarTitle">검역·서류</h2>
+      <p class="sec-desc" id="secQuarDesc">목표 출국일만 넣으면 항체가 검사·신고·임상검사 마감일을 D-Day로 역산합니다. 접종수첩·성적서 사진은 AI가 미리 판독합니다.</p>
+    </div>
+
     <div class="card">
       <div class="card-title">
         <span>출국일 기준 검역 타임라인</span>
@@ -1089,10 +1110,37 @@
       </div>
       <div class="check-list" id="qChecklist"></div>
     </div>
+
+    <div class="card" id="docAuditCard">
+      <div class="card-title">
+        <span>AI 검역 서류 검수</span>
+        <span class="status-pill"><span class="s-dot dot-cargo"></span>국내 지정 반영</span>
+      </div>
+      <p class="muted-note">
+        접종수첩이나 광견병 항체가 성적서 사진을 올리면 마이크로칩 번호, 30일 접종 간격, 180일 대기 오류를 판독합니다.
+      </p>
+      <label class="upload-zone">
+        <input type="file" accept="image/*" onchange="handleDocUpload(this)">
+        <div style="font-weight:700; font-size:13.5px">서류·접종수첩 사진 업로드</div>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:3px">탭해서 촬영하거나 아래 샘플로 판독 결과를 확인하세요</div>
+        <img id="docPreview" class="doc-preview" alt="업로드된 서류 미리보기">
+      </label>
+      <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <button class="btn-ghost" style="flex:1" onclick="runDocAudit('pass')">정상 서류 샘플</button>
+        <button class="btn-ghost" style="flex:1" onclick="runDocAudit('error')">오류 서류 샘플</button>
+      </div>
+      <div id="aiAuditResult" style="margin-top:14px; display:none"></div>
+    </div>
   </section>
 
-  <!-- TAB 3: GEAR & RENTAL -->
-  <section id="panel-gear" class="panel">
+  <!-- STEP 04: GEAR & RENTAL -->
+  <section id="sec-gear" class="page-section">
+    <div class="sec-head">
+      <div class="sec-kicker mono">STEP 04 — CRATE &amp; RENTAL</div>
+      <h2 class="sec-title" id="secGearTitle">케이지·렌탈</h2>
+      <p class="sec-desc" id="secGearDesc">기내는 항공사 규격에 맞는 소프트 케이지, 기내 한도를 넘으면 공항 보관소 IATA 하드 켄넬 렌탈 4단계로 이어집니다.</p>
+    </div>
+
     <div class="card" id="cargoRentalCard">
       <div class="card-title">
         <span>공항 하드 켄넬 렌탈 & 반납 사이클</span>
@@ -1145,24 +1193,43 @@
     </div>
   </section>
 
-  <!-- TAB 4: BIZ & LAUNCH BOARD -->
-  <section id="panel-biz" class="panel">
-    <div class="card">
-      <div class="card-title">
-        <span>트립독 2026 사업·고도화 로드맵</span>
-        <span class="mono" id="bProgress" style="font-size:12.5px; color:var(--ink-muted)">0/0</span>
-      </div>
-      <div class="check-list" id="bChecklist"></div>
+  <!-- STEP 05: PET TRAVEL MARKET -->
+  <section id="sec-market" class="page-section">
+    <div class="sec-head">
+      <div class="sec-kicker mono">STEP 05 — PET TRAVEL MARKET</div>
+      <h2 class="sec-title" id="marketTitle">펫 마켓</h2>
+      <p class="sec-desc" id="marketSub">검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.</p>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>기획 메모 & 파트너 아이디어</span>
-        <span class="mono" style="font-size:11px; color:var(--ink-muted)">자동 저장</span>
+    <div class="market" id="marketSection">
+      <div class="market-toolbar">
+        <div class="market-filters" id="marketFilters" role="tablist" aria-label="상품 카테고리">
+          <button class="chip active" data-cat="all" onclick="setMarketCat('all', this)">전체</button>
+          <button class="chip" data-cat="package" onclick="setMarketCat('package', this)">올인원 패키지</button>
+          <button class="chip" data-cat="stay" onclick="setMarketCat('stay', this)">숙소·료칸</button>
+          <button class="chip" data-cat="tour" onclick="setMarketCat('tour', this)">투어·차량</button>
+          <button class="chip" data-cat="gear" onclick="setMarketCat('gear', this)">기내·검역 키트</button>
+        </div>
+        <button class="waitlist-pill" onclick="openWaitlist('')"><span class="s-dot"></span><span id="marketWaitlistLabel">사전 신청</span> →</button>
       </div>
-      <textarea id="bizNotes" rows="5" placeholder="제휴할 애견동반 숙소·동물병원·공항 보관소·케이지 브랜드를 적어두세요." oninput="saveBizNotes()"></textarea>
+      <div class="market-grid" id="marketGrid"></div>
+      <p class="market-note" id="marketNote">* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.</p>
+    </div>
+
+    <div class="waitlist-banner" id="waitlistBanner">
+      <div>
+        <div class="hero-kicker">EARLY-BIRD WAITLIST</div>
+        <div class="wl-ttl" id="wlBannerTitle">2027 봄 벚꽃 시즌 얼리버드 사전 신청</div>
+        <div class="wl-desc" id="wlBannerDesc">반려견 몸무게·희망 여행지만 남겨주시면 맞춤 패키지 견적을 보내드립니다.</div>
+      </div>
+      <button class="cta-btn" id="wlBannerBtn" onclick="openWaitlist('')">사전 신청하기 →</button>
     </div>
   </section>
+
+  <footer class="site-footer">
+    <span class="footer-brand">TRIPDOG — Pet Air Concierge</span>
+    <button class="biz-link" id="bizLinkBtn" onclick="openBizModal()">기획 보드 · 파트너 메모 →</button>
+  </footer>
 </div>
 
 <div class="cta-bar">
@@ -1186,6 +1253,36 @@
     </div>
     <iframe id="wlFrame" class="wl-frame" src="about:blank" title="TRIPDOG waitlist Google Form"></iframe>
     <a id="wlOpen" class="wl-open" href="#" target="_blank" rel="noopener">새 창에서 Google Form으로 신청 →</a>
+  </div>
+</div>
+
+<!-- BIZ BOARD MODAL (footer) -->
+<div class="wl-modal" id="bizModal" onclick="if(event.target===this) closeBizModal()">
+  <div class="wl-sheet" role="dialog" aria-modal="true" aria-labelledby="bizTitle" style="height:auto; max-height:84vh">
+    <div class="wl-head">
+      <div>
+        <div class="hero-kicker">INTERNAL ROADMAP</div>
+        <h3 class="wl-title" id="bizTitle">기획 보드 · 파트너 메모</h3>
+        <div class="wl-prod">운영·사업 고도화용 내부 보드입니다.</div>
+      </div>
+      <button class="wl-close" onclick="closeBizModal()" aria-label="닫기">✕</button>
+    </div>
+    <div class="biz-scroll">
+      <div class="card">
+        <div class="card-title">
+          <span>트립독 2026 사업·고도화 로드맵</span>
+          <span class="mono" id="bProgress" style="font-size:12.5px; color:var(--ink-muted)">0/0</span>
+        </div>
+        <div class="check-list" id="bChecklist"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>기획 메모 & 파트너 아이디어</span>
+          <span class="mono" style="font-size:11px; color:var(--ink-muted)">자동 저장</span>
+        </div>
+        <textarea id="bizNotes" rows="5" placeholder="제휴할 애견동반 숙소·동물병원·공항 보관소·케이지 브랜드를 적어두세요." oninput="saveBizNotes()"></textarea>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1353,7 +1450,7 @@ function renderMarket() {
     return `
       <article class="m-card${p.featured ? ' featured' : ''}">
         <div class="m-media">
-          <img src="${p.img}" alt="${title}" loading="lazy" decoding="async">
+          <img src="${p.img}?v=4" data-base="${p.img}" alt="${title}" loading="lazy" decoding="async" onerror="handleMarketImgError(this)">
           <span class="m-badge">${p.badge}</span>
           <span class="m-num mono">${String(idx).padStart(2, '0')} / 0${MARKET_PRODUCTS.length}</span>
         </div>
@@ -1372,20 +1469,86 @@ function renderMarket() {
   }).join('');
 }
 
+function handleMarketImgError(img) {
+  const base = img.dataset.base || img.src.split('?')[0];
+  img.dataset.base = base;
+  const tries = parseInt(img.dataset.retry || '0', 10);
+  if (tries < 2) {
+    img.dataset.retry = String(tries + 1);
+    img.src = base + '?v=4&retry=' + (tries + 1) + '&t=' + Date.now();
+  } else {
+    img.classList.add('is-failed');
+    const media = img.closest('.m-media');
+    if (media) media.classList.add('media-fallback');
+  }
+}
+
 function setMarketCat(cat, btn) {
   marketCat = cat;
   document.querySelectorAll('#marketFilters .chip').forEach(b => b.classList.toggle('active', b === btn));
   renderMarket();
 }
 
-function jumpToMarket(btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('panel-ai').classList.add('active');
-  const sec = document.getElementById('marketSection');
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+/* ===== ONE-PAGE NAVIGATION & SCROLL-SPY ===== */
+const SECTION_IDS = ['sec-ai', 'sec-board', 'sec-quarantine', 'sec-gear', 'sec-market'];
+let activeSectionId = 'sec-ai';
+let spyTicking = false;
+
+function getStickyNavHeight() {
+  const nav = document.getElementById('catNav');
+  return nav ? nav.getBoundingClientRect().height : 0;
 }
+
+function centerCatButton(btn) {
+  const scroller = document.getElementById('catScroll');
+  if (!scroller || scroller.scrollWidth <= scroller.clientWidth + 1) return;
+  const navRect = scroller.getBoundingClientRect();
+  const btnRect = btn.getBoundingClientRect();
+  const target = scroller.scrollLeft + (btnRect.left - navRect.left) - (scroller.clientWidth - btnRect.width) / 2;
+  scroller.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+}
+
+function setActiveCat(id, btn) {
+  activeSectionId = id;
+  let activeBtn = btn || null;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    const on = b.dataset.target === id;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on) activeBtn = b;
+  });
+  if (activeBtn) centerCatButton(activeBtn);
+}
+
+function scrollToSection(id, btn) {
+  const sec = document.getElementById(id);
+  if (!sec) return;
+  const top = sec.getBoundingClientRect().top + window.scrollY - getStickyNavHeight() - 8;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  setActiveCat(id, btn || undefined);
+}
+
+function updateScrollSpy() {
+  if (!SECTION_IDS.every(id => document.getElementById(id))) return;
+  const navH = getStickyNavHeight();
+  const probe = window.scrollY + navH + Math.min(140, window.innerHeight * 0.25);
+  let current = SECTION_IDS[0];
+  SECTION_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top + window.scrollY <= probe) current = id;
+  });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = SECTION_IDS[SECTION_IDS.length - 1];
+  }
+  if (current !== activeSectionId) setActiveCat(current);
+}
+
+window.addEventListener('scroll', () => {
+  if (spyTicking) return;
+  spyTicking = true;
+  requestAnimationFrame(() => { updateScrollSpy(); spyTicking = false; });
+}, { passive: true });
+window.addEventListener('resize', () => requestAnimationFrame(updateScrollSpy));
 
 function buildWaitlistUrl(productId) {
   const p = MARKET_PRODUCTS.find(x => x.id === productId);
@@ -1430,12 +1593,24 @@ function closeWaitlist() {
   if (frame) frame.src = 'about:blank';
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeWaitlist(); });
+function openBizModal() {
+  const modal = document.getElementById('bizModal');
+  if (modal) modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeBizModal() {
+  const modal = document.getElementById('bizModal');
+  if (modal) modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeWaitlist(); closeBizModal(); } });
 
 function applyMarketLang() {
   const en = currentLang === 'en';
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  set('marketTitle', en ? 'Pet Packages · Stay · Tours' : '펫 패키지 · 숙소 · 투어');
+  set('marketTitle', en ? 'Pet Market' : '펫 마켓');
   set('marketSub', en ? 'Curated dog-friendly packages, ryokan stays and private vans in one place. Join the early-bird waitlist first.' : '검증된 반려견 동반 패키지와 료칸, 전용 차량을 한 곳에서. 얼리버드 사전 신청으로 가장 먼저 예약하세요.');
   set('marketWaitlistLabel', en ? 'Waitlist' : '사전 신청');
   set('marketNote', en ? '* Early-bird preview products — prices and schedules may change before final confirmation.' : '* 얼리버드 사전 신청 단계의 예시 상품으로, 가격·일정은 최종 확정 전 조정될 수 있습니다.');
@@ -1590,7 +1765,7 @@ function applyAiToBoard(w, route, health) {
   document.getElementById('healthSelect').value = state.health;
   saveKeys({ weight: state.weight, route: state.route, health: state.health, dimW: state.dimW, dimL: state.dimL, dimH: state.dimH, cageType: state.cageType, cageW: state.cageW });
   renderAll();
-  switchTab('board', document.querySelector('.tab-btn[data-tab="board"]'));
+  scrollToSection('sec-board');
 }
 
 function handleDocUpload(input) {
@@ -1658,13 +1833,6 @@ function onInputChange() {
 
 function onDestChange() { state.dest = document.getElementById('destSelect').value; saveKeys({ dest: state.dest }); renderQuarantine(); }
 function onDateChange() { state.depDate = document.getElementById('depDate').value; saveKeys({ depDate: state.depDate }); renderQuarantine(); }
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.getElementById('panel-' + id).classList.add('active');
-}
 
 function renderAirlines() {
   const totalW = +(state.weight + state.cageW).toFixed(1);
@@ -1929,7 +2097,16 @@ const I18N_EN = {
   aiBadge: 'Instant',
   docBadge: 'Korea Lab Ready',
   myDog: 'My Pets', addDog: '+ Add', sizeEx: 'Presets',
-  tabs: ['AI Planner', 'Pet Market', 'Flight Check', 'Quarantine', 'Crate & Gear', 'Roadmap'],
+  cats: ['AI Planner', 'Flight Check', 'Quarantine & Docs', 'Crate & Rental', 'Pet Market'],
+  secAiTitle: 'AI Planner',
+  secAiDesc: 'Pick your dog’s weight and traits, then describe the trip in one line. Boarding check, quarantine, crate and pet market flow on one page.',
+  secBoardTitle: 'Boarding Check',
+  secBoardDesc: 'Your dog’s weight and traits carry over from above. Check cabin or cargo options and one-way fees across 10 Korean carriers.',
+  secQuarTitle: 'Quarantine & Docs',
+  secQuarDesc: 'Enter your departure date to count back titer test, filing and checkup deadlines. Upload document photos for a quick AI audit.',
+  secGearTitle: 'Crate & Rental',
+  secGearDesc: 'Cabin flights use an airline-fitted soft carrier; over the cabin limit switches to the 4-step airport IATA hard kennel rental cycle.',
+  bizLink: 'Roadmap & Partner Notes →',
   presets: ['Small 4.5kg', 'Med-Small 8kg', 'Medium 14kg', 'Large 26kg'],
   aiTitle: 'AI Trip Planner',
   aiDesc: 'Enter weight, breed, and destination. AI plans cabin/cargo routing, airlines, crate size, and quarantine timeline.',
@@ -1983,31 +2160,38 @@ function applyLang() {
     const b = document.querySelector(`.chip[data-preset="${k}"]`);
     if (b) b.textContent = t.presets[i];
   });
-  document.querySelectorAll('.tab-btn').forEach((b, i) => { if (t.tabs[i]) b.textContent = t.tabs[i]; });
-  const aiCards = document.querySelectorAll('#panel-ai .card');
-  if (aiCards[0]) {
-    const titleEl = aiCards[0].querySelector('.ai-title-text') || aiCards[0].querySelector('.card-title span');
+  document.querySelectorAll('.cat-btn .cat-label').forEach((el, i) => { if (t.cats[i]) el.textContent = t.cats[i]; });
+  const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setTxt('secAiTitle', t.secAiTitle); setTxt('secAiDesc', t.secAiDesc);
+  setTxt('secBoardTitle', t.secBoardTitle); setTxt('secBoardDesc', t.secBoardDesc);
+  setTxt('secQuarTitle', t.secQuarTitle); setTxt('secQuarDesc', t.secQuarDesc);
+  setTxt('secGearTitle', t.secGearTitle); setTxt('secGearDesc', t.secGearDesc);
+  setTxt('bizLinkBtn', t.bizLink);
+  const aiCard = document.getElementById('aiPlannerCard');
+  if (aiCard) {
+    const titleEl = aiCard.querySelector('.ai-title-text') || aiCard.querySelector('.card-title span');
     if (titleEl) titleEl.textContent = t.aiTitle;
-    const badge0 = aiCards[0].querySelector('.status-pill');
+    const badge0 = aiCard.querySelector('.status-pill');
     if (badge0) badge0.innerHTML = `<span class="s-dot dot-ok"></span>${t.aiBadge}`;
-    aiCards[0].querySelector('p').textContent = t.aiDesc;
-    aiCards[0].querySelectorAll('.chip').forEach((c, i) => { if (t.aiChips[i]) c.textContent = t.aiChips[i]; });
-    aiCards[0].querySelector('.btn-primary').textContent = t.aiBtn;
+    aiCard.querySelector('p').textContent = t.aiDesc;
+    aiCard.querySelectorAll('.chip').forEach((c, i) => { if (t.aiChips[i]) c.textContent = t.aiChips[i]; });
+    aiCard.querySelector('.btn-primary').textContent = t.aiBtn;
     document.getElementById('aiPromptInput').placeholder = t.aiPlaceholder;
   }
-  if (aiCards[1]) {
-    aiCards[1].querySelector('.card-title span').textContent = t.docTitle;
-    const badge1 = aiCards[1].querySelector('.status-pill');
+  const docCard = document.getElementById('docAuditCard');
+  if (docCard) {
+    docCard.querySelector('.card-title span').textContent = t.docTitle;
+    const badge1 = docCard.querySelector('.status-pill');
     if (badge1) badge1.innerHTML = `<span class="s-dot dot-cargo"></span>${t.docBadge}`;
-    aiCards[1].querySelector('p').textContent = t.docDesc;
-    const uz = aiCards[1].querySelectorAll('.upload-zone div');
+    docCard.querySelector('p').textContent = t.docDesc;
+    const uz = docCard.querySelectorAll('.upload-zone div');
     if (uz[0]) uz[0].textContent = t.docUpload;
     if (uz[1]) uz[1].textContent = t.docUploadSub;
-    const sBtns = aiCards[1].querySelectorAll('.btn-ghost');
+    const sBtns = docCard.querySelectorAll('.btn-ghost');
     if (sBtns[0]) sBtns[0].textContent = t.docPass;
     if (sBtns[1]) sBtns[1].textContent = t.docErr;
   }
-  const boardCards = document.querySelectorAll('#panel-board .card');
+  const boardCards = [document.getElementById('condCard'), document.getElementById('liveFlightCard')];
   if (boardCards[0]) {
     boardCards[0].querySelector('.card-title span').textContent = t.condTitle;
     const fHeads = boardCards[0].querySelectorAll('.field-head span:first-child');
@@ -2049,6 +2233,8 @@ document.querySelectorAll('.chip[data-preset]').forEach(c => c.classList.toggle(
 document.querySelectorAll('#cageTypeSeg button').forEach(b => b.classList.toggle('active', b.dataset.type === state.cageType));
 renderAll();
 applyLang();
+setActiveCat('sec-ai');
+updateScrollSpy();
 setTimeout(() => {
   const sp = document.getElementById('splashScreen');
   if (sp) sp.classList.add('hide');
@@ -2066,7 +2252,9 @@ function updateLiveFlightUrl() {
   el.href = 'https://www.google.com/travel/flights?q=' + encodeURIComponent(q);
 }
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+    .then(reg => { if (reg && reg.update) reg.update().catch(() => {}); })
+    .catch(() => {}));
 }
 </script>
 </body>
